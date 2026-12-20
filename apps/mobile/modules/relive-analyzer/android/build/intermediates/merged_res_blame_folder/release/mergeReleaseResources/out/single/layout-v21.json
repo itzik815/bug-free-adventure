@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "app.relive.analyzer.relive-analyzer-release-2:/layout-v21/notification_template_custom_big.xml",
+        "source": "app.relive.analyzer.relive-analyzer-core-1.13.1-6:/layout-v21/notification_template_custom_big.xml"
+    },
+    {
+        "merged": "app.relive.analyzer.relive-analyzer-release-2:/layout-v21/notification_template_icon_group.xml",
+        "source": "app.relive.analyzer.relive-analyzer-core-1.13.1-6:/layout-v21/notification_template_icon_group.xml"
+    },
+    {
+        "merged": "app.relive.analyzer.relive-analyzer-release-2:/layout-v21/notification_action_tombstone.xml",
+        "source": "app.relive.analyzer.relive-analyzer-core-1.13.1-6:/layout-v21/notification_action_tombstone.xml"
+    },
+    {
+        "merged": "app.relive.analyzer.relive-analyzer-release-2:/layout-v21/notification_action.xml",
+        "source": "app.relive.analyzer.relive-analyzer-core-1.13.1-6:/layout-v21/notification_action.xml"
+    }
+]

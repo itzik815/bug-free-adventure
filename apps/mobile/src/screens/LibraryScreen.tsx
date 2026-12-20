@@ -16,14 +16,14 @@ import {
   AlbumRow,
   LibraryStats,
   MediaRow,
-  fillLocations,
   getAlbums,
   getRecentMedia,
   getStats,
   setAlbumSelected,
   setExcluded,
-  syncLibrary,
 } from '../services/library';
+import { refreshAll, onLibraryChanged, notifyLibraryChanged } from '../services/pipeline';
+import { rebuildEvents } from '../services/events';
 import { requestVideoAccess } from '../services/permissions';
 import { countLabel, formatBytes, formatDate, formatDuration, formatTotalDuration, timeAgo } from '../core/format/format';
 import { Body, Button, Card, H1, H2, Logo } from '../ui/components';
@@ -61,7 +61,7 @@ export function LibraryScreen({
       setScanning(true);
       setError(null);
       try {
-        const r = await syncLibrary({ forceFull });
+        const r = await refreshAll({ forceFull });
         const changes = r.inserted + r.updated + r.deleted;
         setStatus(
           changes === 0
@@ -69,12 +69,6 @@ export function LibraryScreen({
             : `${r.inserted} חדשים, ${r.deleted} הוסרו · ${(r.ms / 1000).toFixed(1)} שניות`
         );
         await reload();
-        // Locations are slower (they open each file), so fill them after the list is on screen.
-        fillLocations()
-          .then((n) => {
-            if (n > 0) return reload();
-          })
-          .catch(() => {});
       } catch (e) {
         setError(String(e));
       } finally {
@@ -88,14 +82,23 @@ export function LibraryScreen({
     reload().then(() => scan());
   }, [reload, scan, access]);
 
+  // Locations and analysis finish after the scan; refresh when they report changes.
+  useEffect(() => onLibraryChanged(() => reload()), [reload]);
+
   async function toggleAlbum(a: AlbumRow) {
     await setAlbumSelected(a.id, !a.selected);
     if (!a.selected) await scan(true);
-    else await reload();
+    else {
+      await rebuildEvents();
+      notifyLibraryChanged();
+      await reload();
+    }
   }
 
   async function toggleExcluded(m: MediaRow) {
     await setExcluded(m.id, !m.excluded);
+    await rebuildEvents();
+    notifyLibraryChanged();
     await reload();
   }
 

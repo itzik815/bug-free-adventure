@@ -20,6 +20,7 @@ describe('format', () => {
   it('uses the singular for one item', () => {
     expect(countLabel(1, 'סרטון', 'סרטונים')).toBe('סרטון אחד');
     expect(countLabel(0, 'סרטון', 'סרטונים')).toBe('0 סרטונים');
+    expect(countLabel(1, 'יציאה', 'יציאות', true)).toBe('יציאה אחת');
   });
 
   it('formats sizes and day-first dates', () => {

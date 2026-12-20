@@ -31,9 +31,12 @@ export function formatBytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1e3))} KB`;
 }
 
-/** Hebrew count with correct singular: (1, 'סרטון', 'סרטונים') → "סרטון אחד". */
-export function countLabel(n: number, one: string, many: string): string {
-  if (n === 1) return `${one} אחד`;
+/**
+ * Hebrew count with correct singular and gender:
+ * (1, 'סרטון', 'סרטונים') → "סרטון אחד", (1, 'יציאה', 'יציאות', true) → "יציאה אחת".
+ */
+export function countLabel(n: number, one: string, many: string, feminine = false): string {
+  if (n === 1) return `${one} ${feminine ? 'אחת' : 'אחד'}`;
   return `${n.toLocaleString('he-IL')} ${many}`;
 }
 

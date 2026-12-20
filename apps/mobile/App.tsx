@@ -11,7 +11,7 @@ import { Heebo_700Bold } from '@expo-google-fonts/heebo/700Bold';
 import type { AccessLevel } from './modules/relive-media';
 import { getAccessLevel } from './src/services/permissions';
 import { WelcomeScreen } from './src/screens/WelcomeScreen';
-import { LibraryScreen } from './src/screens/LibraryScreen';
+import { MainScreen } from './src/screens/MainScreen';
 import { useTheme } from './src/ui/theme';
 
 export default function App() {
@@ -43,7 +43,7 @@ export default function App() {
       ) : access === 'none' ? (
         <WelcomeScreen onAccessChanged={setAccess} />
       ) : (
-        <LibraryScreen access={access} onAccessChanged={setAccess} />
+        <MainScreen access={access} onAccessChanged={setAccess} />
       )}
     </SafeAreaProvider>
   );

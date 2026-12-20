@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "app.relive.analyzer.relive-analyzer-release-2:/layout-watch-v20/abc_alert_dialog_title_material.xml",
+        "source": "app.relive.analyzer.relive-analyzer-appcompat-1.7.0-22:/layout-watch-v20/abc_alert_dialog_title_material.xml"
+    },
+    {
+        "merged": "app.relive.analyzer.relive-analyzer-release-2:/layout-watch-v20/abc_alert_dialog_button_bar_material.xml",
+        "source": "app.relive.analyzer.relive-analyzer-appcompat-1.7.0-22:/layout-watch-v20/abc_alert_dialog_button_bar_material.xml"
+    }
+]
