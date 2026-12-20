@@ -1,9 +1,0 @@
-app.relive.analyzer.relive-analyzer-pngs-0 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/build/generated/res/pngs/release
-app.relive.analyzer.relive-analyzer-updated_navigation_xml-1 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/build/generated/updated_navigation_xml/release
-app.relive.analyzer.relive-analyzer-mergeReleaseResources-2 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
-app.relive.analyzer.relive-analyzer-mergeReleaseResources-3 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
-app.relive.analyzer.relive-analyzer-release-4 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/build/intermediates/merged_res/release/mergeReleaseResources
-app.relive.analyzer.relive-analyzer-release-5 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/build/intermediates/packaged_res/release/packageReleaseResources
-app.relive.analyzer.relive-analyzer-main-6 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/src/main/res
-app.relive.analyzer.relive-analyzer-release-7 /home/user/bug-free-adventure/apps/mobile/modules/relive-analyzer/android/src/release/res
-gradleHome-0 /root/.gradle

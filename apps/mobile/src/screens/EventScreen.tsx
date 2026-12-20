@@ -1,17 +1,43 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BackHandler, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, BackHandler, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { EventRow, EventVideo, getEventVideos, setEventHidden } from '../services/events';
 import { notifyLibraryChanged } from '../services/pipeline';
+import { ReelRow, createReel, onReelProgress } from '../services/reels';
+import { ReelStyle, STYLES, STYLE_ORDER } from '../core/storyboard/styles';
 import { KIND_LABEL, eventDateLine, eventTitle } from '../core/events/title';
 import { formatDuration } from '../core/format/format';
 import { Body, Button, Card, H1, H2 } from '../ui/components';
 import { Thumb } from '../ui/Thumb';
 import { fonts, palette, useTheme } from '../ui/theme';
 
-export function EventScreen({ event, onBack }: { event: EventRow; onBack: () => void }) {
+export function EventScreen({
+  event,
+  onBack,
+  onPlay,
+}: {
+  event: EventRow;
+  onBack: () => void;
+  onPlay: (r: ReelRow) => void;
+}) {
   const t = useTheme();
   const [videos, setVideos] = useState<EventVideo[]>([]);
+  const [style, setStyle] = useState<ReelStyle>('cinematic');
+  const [progress, setProgress] = useState<number | null>(null);
+
+  useEffect(() => onReelProgress((_id, p) => setProgress(p)), []);
+
+  async function makeReel() {
+    setProgress(0);
+    try {
+      const reel = await createReel(event.id, style);
+      onPlay(reel);
+    } catch (e) {
+      Alert.alert('לא נוצר ריל', String((e as Error)?.message ?? e));
+    } finally {
+      setProgress(null);
+    }
+  }
 
   useEffect(() => {
     getEventVideos(event.id).then(setVideos);
@@ -59,6 +85,39 @@ export function EventScreen({ event, onBack }: { event: EventRow; onBack: () => 
         <Stat value={formatDuration(event.total_ms)} label="אורך כולל" ltr />
         <Stat value={facesMax ? String(facesMax) : '–'} label="אנשים בפריים" />
         {event.away_km != null && <Stat value={`${Math.round(event.away_km)}`} label='ק"מ מהבית' />}
+      </Card>
+
+      <Card style={{ gap: 12 }}>
+        <H2>יצירת ריל</H2>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {STYLE_ORDER.map((k) => {
+            const on = k === style;
+            return (
+              <Pressable
+                key={k}
+                onPress={() => progress == null && setStyle(k)}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: on }}
+                style={[s.chip, { backgroundColor: on ? t.ink : 'transparent', borderColor: on ? t.ink : t.line }]}
+              >
+                <Text style={{ fontFamily: fonts.bold, fontSize: 14, color: on ? t.bg : t.ink }}>{STYLES[k].label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Body soft style={{ fontSize: 14 }}>
+          {STYLES[style].description} · עד <Text style={{ writingDirection: 'ltr' }}>{Math.round(STYLES[style].targetMs / 1000)}</Text> שניות
+        </Body>
+        {progress != null ? (
+          <View style={{ gap: 6 }}>
+            <View style={{ height: 8, borderRadius: 4, backgroundColor: t.line, overflow: 'hidden' }}>
+              <View style={{ width: `${Math.round(progress * 100)}%`, height: 8, backgroundColor: palette.coral }} />
+            </View>
+            <Body soft style={{ fontSize: 14 }}>{`עורכים את הריל… ${Math.round(progress * 100)}%`}</Body>
+          </View>
+        ) : (
+          <Button label={event.reel_count ? 'עוד ריל מהאירוע' : 'יצירת ריל'} onPress={makeReel} />
+        )}
       </Card>
 
       <View style={{ gap: 2 }}>
@@ -162,5 +221,6 @@ const s = StyleSheet.create({
   hero: { width: '100%', aspectRatio: 4 / 3, borderRadius: 24 },
   row: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
   thumb: { width: 72, height: 96, borderRadius: 10 },
+  chip: { borderWidth: 1.5, borderRadius: 99, paddingHorizontal: 14, minHeight: 40, justifyContent: 'center' },
   star: { backgroundColor: palette.sun, borderRadius: 99, paddingHorizontal: 8, paddingVertical: 1 },
 });

@@ -99,6 +99,29 @@ export const MIGRATIONS: string[] = [
   );
   CREATE INDEX event_media_media ON event_media(media_id);
   `,
+
+  // v3 — reels
+  `
+  CREATE TABLE reels (
+    id           TEXT PRIMARY KEY,
+    event_id     TEXT,                    -- no FK: a reel outlives a regrouped event
+    style        TEXT NOT NULL,
+    title        TEXT NOT NULL,
+    subtitle     TEXT,
+    status       TEXT NOT NULL,           -- rendering | ready | failed
+    error        TEXT,
+    segments     TEXT NOT NULL,           -- JSON Segment[] (used to avoid repeats)
+    cover_media_id TEXT,
+    file_path    TEXT,
+    duration_ms  INTEGER,
+    size_bytes   INTEGER,
+    gallery_uri  TEXT,                    -- set once saved to the gallery
+    created_at   INTEGER NOT NULL,
+    render_ms    INTEGER
+  );
+  CREATE INDEX reels_event ON reels(event_id);
+  CREATE INDEX reels_created ON reels(created_at);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

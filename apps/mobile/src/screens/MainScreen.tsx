@@ -7,9 +7,12 @@ import { pauseWork, refreshAll } from '../services/pipeline';
 import { MemoriesScreen } from './MemoriesScreen';
 import { LibraryScreen } from './LibraryScreen';
 import { EventScreen } from './EventScreen';
+import { ReelsScreen } from './ReelsScreen';
+import { ReelPlayer } from './ReelPlayer';
+import type { ReelRow } from '../services/reels';
 import { fonts, palette, useTheme } from '../ui/theme';
 
-type Tab = 'memories' | 'library';
+type Tab = 'memories' | 'reels' | 'library';
 
 export function MainScreen({
   access,
@@ -22,6 +25,7 @@ export function MainScreen({
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('memories');
   const [open, setOpen] = useState<EventRow | null>(null);
+  const [playing, setPlaying] = useState<ReelRow | null>(null);
 
   // Scan + analyze while the app is open; pause heavy work in the background.
   useEffect(() => {
@@ -34,22 +38,27 @@ export function MainScreen({
   }, [access]);
 
   const close = useCallback(() => setOpen(null), []);
+  const closePlayer = useCallback(() => setPlaying(null), []);
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <View style={{ flex: 1, display: tab === 'memories' && !open ? 'flex' : 'none' }}>
         <MemoriesScreen onOpen={setOpen} />
       </View>
+      <View style={{ flex: 1, display: tab === 'reels' && !open ? 'flex' : 'none' }}>
+        <ReelsScreen onPlay={setPlaying} />
+      </View>
       <View style={{ flex: 1, display: tab === 'library' && !open ? 'flex' : 'none' }}>
         <LibraryScreen access={access} onAccessChanged={onAccessChanged} />
       </View>
-      {open && <EventScreen event={open} onBack={close} />}
+      {open && <EventScreen event={open} onBack={close} onPlay={setPlaying} />}
 
       {!open && (
         <View style={[s.tabs, { backgroundColor: t.bg, borderTopColor: t.line, paddingBottom: Math.max(insets.bottom, 8) }]}>
           {(
             [
               { key: 'memories', label: 'זיכרונות' },
+              { key: 'reels', label: 'רילסים' },
               { key: 'library', label: 'ספרייה' },
             ] as const
           ).map((x) => {
@@ -71,6 +80,7 @@ export function MainScreen({
           })}
         </View>
       )}
+      {playing && <ReelPlayer key={playing.id} reel={playing} onClose={closePlayer} />}
     </View>
   );
 }
