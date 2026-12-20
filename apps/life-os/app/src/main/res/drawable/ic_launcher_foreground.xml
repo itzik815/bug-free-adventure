@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- gold ring -->
+    <path android:strokeColor="#C9A54A" android:strokeWidth="3.5" android:fillColor="#00000000"
+        android:pathData="M54,30a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <!-- L mark -->
+    <path android:fillColor="#F6F4EF" android:pathData="M46,41h6v22h12v6h-18z" />
+    <!-- small gold dot (the "OS") -->
+    <path android:fillColor="#C9A54A" android:pathData="M64,43a3.5,3.5 0,1 1,0 7a3.5,3.5 0,1 1,0 -7z" />
+</vector>

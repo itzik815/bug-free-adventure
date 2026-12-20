@@ -1,0 +1,4500 @@
+DI	2024-01-06	parashat		Parashat Shemot
+DI	2024-01-11	roshchodesh		Rosh Chodesh Sh’vat
+DI	2024-01-13	parashat		Parashat Vaera
+DI	2024-01-20	parashat		Parashat Bo
+DI	2024-01-25	holiday	minor	Tu BiShvat
+DI	2024-01-27	parashat		Parashat Beshalach
+DI	2024-01-27	holiday	shabbat	Shabbat Shirah
+DI	2024-02-03	parashat		Parashat Yitro
+DI	2024-02-09	roshchodesh		Rosh Chodesh Adar I
+DI	2024-02-10	parashat		Parashat Mishpatim
+DI	2024-02-10	roshchodesh		Rosh Chodesh Adar I
+DI	2024-02-17	parashat		Parashat Terumah
+DI	2024-02-23	holiday	minor	Purim Katan
+DI	2024-02-24	parashat		Parashat Tetzaveh
+DI	2024-02-24	holiday	minor	Shushan Purim Katan
+DI	2024-03-02	parashat		Parashat Ki Tisa
+DI	2024-03-09	parashat		Parashat Vayakhel
+DI	2024-03-09	holiday	shabbat	Shabbat Shekalim
+DI	2024-03-10	roshchodesh		Rosh Chodesh Adar II
+DI	2024-03-11	roshchodesh		Rosh Chodesh Adar II
+DI	2024-03-16	parashat		Parashat Pekudei
+DI	2024-03-21	holiday	fast	Ta’anit Esther
+DI	2024-03-23	parashat		Parashat Vayikra
+DI	2024-03-23	holiday	shabbat	Shabbat Zachor
+DI	2024-03-23	holiday	major	Erev Purim
+DI	2024-03-24	holiday	major	Purim
+DI	2024-03-25	holiday	minor	Shushan Purim
+DI	2024-03-30	parashat		Parashat Tzav
+DI	2024-03-30	holiday	shabbat	Shabbat Parah
+DI	2024-04-06	parashat		Parashat Shmini
+DI	2024-04-06	holiday	shabbat	Shabbat HaChodesh
+DI	2024-04-09	roshchodesh		Rosh Chodesh Nisan
+DI	2024-04-13	parashat		Parashat Tazria
+DI	2024-04-18	holiday	modern	Yom HaAliyah
+DI	2024-04-20	parashat		Parashat Metzora
+DI	2024-04-20	holiday	shabbat	Shabbat HaGadol
+DI	2024-04-22	holiday	fast	Ta’anit Bechorot
+DI	2024-04-22	holiday	major	Erev Pesach
+DI	2024-04-23	holiday	major	Pesach I
+DI	2024-04-24	holiday	major	Pesach II
+DI	2024-04-24	omer		1st day of the Omer
+DI	2024-04-25	holiday	major	Pesach III (CH’’M)
+DI	2024-04-25	omer		2nd day of the Omer
+DI	2024-04-26	holiday	major	Pesach IV (CH’’M)
+DI	2024-04-26	omer		3rd day of the Omer
+DI	2024-04-27	holiday	major	Pesach V (CH’’M)
+DI	2024-04-27	omer		4th day of the Omer
+DI	2024-04-28	holiday	major	Pesach VI (CH’’M)
+DI	2024-04-28	omer		5th day of the Omer
+DI	2024-04-29	holiday	major	Pesach VII
+DI	2024-04-29	omer		6th day of the Omer
+DI	2024-04-30	holiday	major	Pesach VIII
+DI	2024-04-30	omer		7th day of the Omer
+DI	2024-05-01	omer		8th day of the Omer
+DI	2024-05-02	omer		9th day of the Omer
+DI	2024-05-03	omer		10th day of the Omer
+DI	2024-05-04	parashat		Parashat Achrei Mot
+DI	2024-05-04	omer		11th day of the Omer
+DI	2024-05-05	omer		12th day of the Omer
+DI	2024-05-06	holiday	modern	Yom HaShoah
+DI	2024-05-06	omer		13th day of the Omer
+DI	2024-05-07	omer		14th day of the Omer
+DI	2024-05-08	roshchodesh		Rosh Chodesh Iyyar
+DI	2024-05-08	omer		15th day of the Omer
+DI	2024-05-09	roshchodesh		Rosh Chodesh Iyyar
+DI	2024-05-09	omer		16th day of the Omer
+DI	2024-05-10	omer		17th day of the Omer
+DI	2024-05-11	parashat		Parashat Kedoshim
+DI	2024-05-11	omer		18th day of the Omer
+DI	2024-05-12	omer		19th day of the Omer
+DI	2024-05-13	holiday	modern	Yom HaZikaron
+DI	2024-05-13	omer		20th day of the Omer
+DI	2024-05-14	holiday	modern	Yom HaAtzma’ut
+DI	2024-05-14	omer		21st day of the Omer
+DI	2024-05-15	omer		22nd day of the Omer
+DI	2024-05-16	omer		23rd day of the Omer
+DI	2024-05-17	omer		24th day of the Omer
+DI	2024-05-18	parashat		Parashat Emor
+DI	2024-05-18	omer		25th day of the Omer
+DI	2024-05-19	omer		26th day of the Omer
+DI	2024-05-20	omer		27th day of the Omer
+DI	2024-05-21	omer		28th day of the Omer
+DI	2024-05-22	holiday	minor	Pesach Sheni
+DI	2024-05-22	omer		29th day of the Omer
+DI	2024-05-23	omer		30th day of the Omer
+DI	2024-05-24	omer		31st day of the Omer
+DI	2024-05-25	parashat		Parashat Behar
+DI	2024-05-25	omer		32nd day of the Omer
+DI	2024-05-26	holiday	minor	Lag BaOmer
+DI	2024-05-26	omer		33rd day of the Omer
+DI	2024-05-27	omer		34th day of the Omer
+DI	2024-05-28	omer		35th day of the Omer
+DI	2024-05-29	omer		36th day of the Omer
+DI	2024-05-30	omer		37th day of the Omer
+DI	2024-05-31	omer		38th day of the Omer
+DI	2024-06-01	parashat		Parashat Bechukotai
+DI	2024-06-01	omer		39th day of the Omer
+DI	2024-06-02	omer		40th day of the Omer
+DI	2024-06-03	omer		41st day of the Omer
+DI	2024-06-04	omer		42nd day of the Omer
+DI	2024-06-05	holiday	modern	Yom Yerushalayim
+DI	2024-06-05	omer		43rd day of the Omer
+DI	2024-06-06	omer		44th day of the Omer
+DI	2024-06-07	roshchodesh		Rosh Chodesh Sivan
+DI	2024-06-07	omer		45th day of the Omer
+DI	2024-06-08	parashat		Parashat Bamidbar
+DI	2024-06-08	omer		46th day of the Omer
+DI	2024-06-09	omer		47th day of the Omer
+DI	2024-06-10	omer		48th day of the Omer
+DI	2024-06-11	omer		49th day of the Omer
+DI	2024-06-11	holiday	major	Erev Shavuot
+DI	2024-06-12	holiday	major	Shavuot I
+DI	2024-06-13	holiday	major	Shavuot II
+DI	2024-06-15	parashat		Parashat Nasso
+DI	2024-06-22	parashat		Parashat Beha’alotcha
+DI	2024-06-29	parashat		Parashat Sh’lach
+DI	2024-07-06	parashat		Parashat Korach
+DI	2024-07-06	roshchodesh		Rosh Chodesh Tamuz
+DI	2024-07-07	roshchodesh		Rosh Chodesh Tamuz
+DI	2024-07-13	parashat		Parashat Chukat
+DI	2024-07-20	parashat		Parashat Balak
+DI	2024-07-23	holiday	fast	Tzom Tammuz
+DI	2024-07-27	parashat		Parashat Pinchas
+DI	2024-08-03	parashat		Parashat Matot-Masei
+DI	2024-08-05	roshchodesh		Rosh Chodesh Av
+DI	2024-08-10	parashat		Parashat Devarim
+DI	2024-08-10	holiday	shabbat	Shabbat Chazon
+DI	2024-08-12	holiday	major	Erev Tish’a B’Av
+DI	2024-08-13	holiday	major	Tish’a B’Av
+DI	2024-08-17	parashat		Parashat Vaetchanan
+DI	2024-08-17	holiday	shabbat	Shabbat Nachamu
+DI	2024-08-19	holiday	minor	Tu B’Av
+DI	2024-08-24	parashat		Parashat Eikev
+DI	2024-08-31	parashat		Parashat Re’eh
+DI	2024-09-03	roshchodesh		Rosh Chodesh Elul
+DI	2024-09-04	holiday	minor	Rosh Hashana LaBehemot
+DI	2024-09-04	roshchodesh		Rosh Chodesh Elul
+DI	2024-09-07	parashat		Parashat Shoftim
+DI	2024-09-14	parashat		Parashat Ki Teitzei
+DI	2024-09-21	parashat		Parashat Ki Tavo
+DI	2024-09-28	parashat		Parashat Nitzavim-Vayeilech
+DI	2024-09-28	holiday	minor	Leil Selichot
+DI	2024-10-02	holiday	major	Erev Rosh Hashana
+DI	2024-10-03	holiday	major	Rosh Hashana 5785
+DI	2024-10-04	holiday	major	Rosh Hashana II
+DI	2024-10-05	parashat		Parashat Ha’azinu
+DI	2024-10-05	holiday	shabbat	Shabbat Shuva
+DI	2024-10-06	holiday	fast	Tzom Gedaliah
+DI	2024-10-11	holiday	major	Erev Yom Kippur
+DI	2024-10-12	holiday	major	Yom Kippur
+DI	2024-10-16	holiday	major	Erev Sukkot
+DI	2024-10-17	holiday	major	Sukkot I
+DI	2024-10-18	holiday	major	Sukkot II
+DI	2024-10-19	holiday	major	Sukkot III (CH’’M)
+DI	2024-10-20	holiday	major	Sukkot IV (CH’’M)
+DI	2024-10-21	holiday	major	Sukkot V (CH’’M)
+DI	2024-10-22	holiday	major	Sukkot VI (CH’’M)
+DI	2024-10-23	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2024-10-24	holiday	major	Shmini Atzeret
+DI	2024-10-25	holiday	major	Simchat Torah
+DI	2024-10-26	parashat		Parashat Bereshit
+DI	2024-11-01	roshchodesh		Rosh Chodesh Cheshvan
+DI	2024-11-02	parashat		Parashat Noach
+DI	2024-11-02	roshchodesh		Rosh Chodesh Cheshvan
+DI	2024-11-09	parashat		Parashat Lech-Lecha
+DI	2024-11-16	parashat		Parashat Vayera
+DI	2024-11-23	parashat		Parashat Chayei Sara
+DI	2024-11-28	holiday	modern	Sigd
+DI	2024-11-30	parashat		Parashat Toldot
+DI	2024-12-01	roshchodesh		Rosh Chodesh Kislev
+DI	2024-12-02	roshchodesh		Rosh Chodesh Kislev
+DI	2024-12-07	parashat		Parashat Vayetzei
+DI	2024-12-14	parashat		Parashat Vayishlach
+DI	2024-12-21	parashat		Parashat Vayeshev
+DI	2024-12-25	holiday	major	Chanukah: 1 Candle
+DI	2024-12-26	holiday	major	Chanukah: 2 Candles
+DI	2024-12-27	holiday	major	Chanukah: 3 Candles
+DI	2024-12-28	parashat		Parashat Miketz
+DI	2024-12-28	holiday	major	Chanukah: 4 Candles
+DI	2024-12-29	holiday	major	Chanukah: 5 Candles
+DI	2024-12-30	holiday	major	Chanukah: 6 Candles
+DI	2024-12-31	holiday	minor	Chag HaBanot
+DI	2024-12-31	roshchodesh		Rosh Chodesh Tevet
+DI	2024-12-31	holiday	major	Chanukah: 7 Candles
+IL	2024-01-02	holiday	modern	Hebrew Language Day
+IL	2024-01-06	parashat		Parashat Shemot
+IL	2024-01-11	roshchodesh		Rosh Chodesh Sh’vat
+IL	2024-01-13	parashat		Parashat Vaera
+IL	2024-01-20	parashat		Parashat Bo
+IL	2024-01-25	holiday	minor	Tu BiShvat
+IL	2024-01-27	parashat		Parashat Beshalach
+IL	2024-01-27	holiday	shabbat	Shabbat Shirah
+IL	2024-02-03	parashat		Parashat Yitro
+IL	2024-02-09	holiday	modern	Family Day
+IL	2024-02-09	roshchodesh		Rosh Chodesh Adar I
+IL	2024-02-10	parashat		Parashat Mishpatim
+IL	2024-02-10	roshchodesh		Rosh Chodesh Adar I
+IL	2024-02-17	parashat		Parashat Terumah
+IL	2024-02-23	holiday	minor	Purim Katan
+IL	2024-02-24	parashat		Parashat Tetzaveh
+IL	2024-02-24	holiday	minor	Shushan Purim Katan
+IL	2024-03-02	parashat		Parashat Ki Tisa
+IL	2024-03-09	parashat		Parashat Vayakhel
+IL	2024-03-09	holiday	shabbat	Shabbat Shekalim
+IL	2024-03-10	roshchodesh		Rosh Chodesh Adar II
+IL	2024-03-11	roshchodesh		Rosh Chodesh Adar II
+IL	2024-03-16	parashat		Parashat Pekudei
+IL	2024-03-21	holiday	fast	Ta’anit Esther
+IL	2024-03-23	parashat		Parashat Vayikra
+IL	2024-03-23	holiday	shabbat	Shabbat Zachor
+IL	2024-03-23	holiday	major	Erev Purim
+IL	2024-03-24	holiday	major	Purim
+IL	2024-03-25	holiday	minor	Shushan Purim
+IL	2024-03-30	parashat		Parashat Tzav
+IL	2024-03-30	holiday	shabbat	Shabbat Parah
+IL	2024-04-06	parashat		Parashat Shmini
+IL	2024-04-06	holiday	shabbat	Shabbat HaChodesh
+IL	2024-04-09	roshchodesh		Rosh Chodesh Nisan
+IL	2024-04-13	parashat		Parashat Tazria
+IL	2024-04-18	holiday	modern	Yom HaAliyah
+IL	2024-04-20	parashat		Parashat Metzora
+IL	2024-04-20	holiday	shabbat	Shabbat HaGadol
+IL	2024-04-22	holiday	fast	Ta’anit Bechorot
+IL	2024-04-22	holiday	major	Erev Pesach
+IL	2024-04-23	holiday	major	Pesach I
+IL	2024-04-24	holiday	major	Pesach II (CH’’M)
+IL	2024-04-24	omer		1st day of the Omer
+IL	2024-04-25	holiday	major	Pesach III (CH’’M)
+IL	2024-04-25	omer		2nd day of the Omer
+IL	2024-04-26	holiday	major	Pesach IV (CH’’M)
+IL	2024-04-26	omer		3rd day of the Omer
+IL	2024-04-27	holiday	major	Pesach V (CH’’M)
+IL	2024-04-27	omer		4th day of the Omer
+IL	2024-04-28	holiday	major	Pesach VI (CH’’M)
+IL	2024-04-28	omer		5th day of the Omer
+IL	2024-04-29	holiday	major	Pesach VII
+IL	2024-04-29	omer		6th day of the Omer
+IL	2024-04-30	omer		7th day of the Omer
+IL	2024-05-01	omer		8th day of the Omer
+IL	2024-05-02	omer		9th day of the Omer
+IL	2024-05-03	omer		10th day of the Omer
+IL	2024-05-04	parashat		Parashat Achrei Mot
+IL	2024-05-04	omer		11th day of the Omer
+IL	2024-05-05	omer		12th day of the Omer
+IL	2024-05-06	holiday	modern	Yom HaShoah
+IL	2024-05-06	omer		13th day of the Omer
+IL	2024-05-07	omer		14th day of the Omer
+IL	2024-05-08	roshchodesh		Rosh Chodesh Iyyar
+IL	2024-05-08	omer		15th day of the Omer
+IL	2024-05-09	roshchodesh		Rosh Chodesh Iyyar
+IL	2024-05-09	omer		16th day of the Omer
+IL	2024-05-10	omer		17th day of the Omer
+IL	2024-05-11	parashat		Parashat Kedoshim
+IL	2024-05-11	omer		18th day of the Omer
+IL	2024-05-12	omer		19th day of the Omer
+IL	2024-05-13	holiday	modern	Yom HaZikaron
+IL	2024-05-13	omer		20th day of the Omer
+IL	2024-05-14	holiday	modern	Yom HaAtzma’ut
+IL	2024-05-14	omer		21st day of the Omer
+IL	2024-05-15	omer		22nd day of the Omer
+IL	2024-05-16	omer		23rd day of the Omer
+IL	2024-05-17	omer		24th day of the Omer
+IL	2024-05-18	parashat		Parashat Emor
+IL	2024-05-18	omer		25th day of the Omer
+IL	2024-05-19	holiday	modern	Herzl Day
+IL	2024-05-19	omer		26th day of the Omer
+IL	2024-05-20	omer		27th day of the Omer
+IL	2024-05-21	omer		28th day of the Omer
+IL	2024-05-22	holiday	minor	Pesach Sheni
+IL	2024-05-22	omer		29th day of the Omer
+IL	2024-05-23	omer		30th day of the Omer
+IL	2024-05-24	omer		31st day of the Omer
+IL	2024-05-25	parashat		Parashat Behar
+IL	2024-05-25	omer		32nd day of the Omer
+IL	2024-05-26	holiday	minor	Lag BaOmer
+IL	2024-05-26	omer		33rd day of the Omer
+IL	2024-05-27	omer		34th day of the Omer
+IL	2024-05-28	omer		35th day of the Omer
+IL	2024-05-29	omer		36th day of the Omer
+IL	2024-05-30	omer		37th day of the Omer
+IL	2024-05-31	omer		38th day of the Omer
+IL	2024-06-01	parashat		Parashat Bechukotai
+IL	2024-06-01	omer		39th day of the Omer
+IL	2024-06-02	omer		40th day of the Omer
+IL	2024-06-03	omer		41st day of the Omer
+IL	2024-06-04	omer		42nd day of the Omer
+IL	2024-06-05	holiday	modern	Yom Yerushalayim
+IL	2024-06-05	omer		43rd day of the Omer
+IL	2024-06-06	omer		44th day of the Omer
+IL	2024-06-07	roshchodesh		Rosh Chodesh Sivan
+IL	2024-06-07	omer		45th day of the Omer
+IL	2024-06-08	parashat		Parashat Bamidbar
+IL	2024-06-08	omer		46th day of the Omer
+IL	2024-06-09	omer		47th day of the Omer
+IL	2024-06-10	omer		48th day of the Omer
+IL	2024-06-11	omer		49th day of the Omer
+IL	2024-06-11	holiday	major	Erev Shavuot
+IL	2024-06-12	holiday	major	Shavuot
+IL	2024-06-15	parashat		Parashat Nasso
+IL	2024-06-22	parashat		Parashat Beha’alotcha
+IL	2024-06-29	parashat		Parashat Sh’lach
+IL	2024-07-06	parashat		Parashat Korach
+IL	2024-07-06	roshchodesh		Rosh Chodesh Tamuz
+IL	2024-07-07	roshchodesh		Rosh Chodesh Tamuz
+IL	2024-07-13	parashat		Parashat Chukat
+IL	2024-07-20	parashat		Parashat Balak
+IL	2024-07-23	holiday	fast	Tzom Tammuz
+IL	2024-07-27	parashat		Parashat Pinchas
+IL	2024-08-03	parashat		Parashat Matot-Masei
+IL	2024-08-04	holiday	modern	Jabotinsky Day
+IL	2024-08-05	roshchodesh		Rosh Chodesh Av
+IL	2024-08-10	parashat		Parashat Devarim
+IL	2024-08-10	holiday	shabbat	Shabbat Chazon
+IL	2024-08-12	holiday	major	Erev Tish’a B’Av
+IL	2024-08-13	holiday	major	Tish’a B’Av
+IL	2024-08-17	parashat		Parashat Vaetchanan
+IL	2024-08-17	holiday	shabbat	Shabbat Nachamu
+IL	2024-08-19	holiday	minor	Tu B’Av
+IL	2024-08-24	parashat		Parashat Eikev
+IL	2024-08-31	parashat		Parashat Re’eh
+IL	2024-09-03	roshchodesh		Rosh Chodesh Elul
+IL	2024-09-04	holiday	minor	Rosh Hashana LaBehemot
+IL	2024-09-04	roshchodesh		Rosh Chodesh Elul
+IL	2024-09-07	parashat		Parashat Shoftim
+IL	2024-09-14	parashat		Parashat Ki Teitzei
+IL	2024-09-21	parashat		Parashat Ki Tavo
+IL	2024-09-28	parashat		Parashat Nitzavim-Vayeilech
+IL	2024-09-28	holiday	minor	Leil Selichot
+IL	2024-10-02	holiday	major	Erev Rosh Hashana
+IL	2024-10-03	holiday	major	Rosh Hashana 5785
+IL	2024-10-04	holiday	major	Rosh Hashana II
+IL	2024-10-05	parashat		Parashat Ha’azinu
+IL	2024-10-05	holiday	shabbat	Shabbat Shuva
+IL	2024-10-06	holiday	fast	Tzom Gedaliah
+IL	2024-10-11	holiday	major	Erev Yom Kippur
+IL	2024-10-12	holiday	major	Yom Kippur
+IL	2024-10-16	holiday	major	Erev Sukkot
+IL	2024-10-17	holiday	major	Sukkot I
+IL	2024-10-18	holiday	major	Sukkot II (CH’’M)
+IL	2024-10-19	holiday	major	Sukkot III (CH’’M)
+IL	2024-10-20	holiday	major	Sukkot IV (CH’’M)
+IL	2024-10-21	holiday	major	Sukkot V (CH’’M)
+IL	2024-10-22	holiday	major	Sukkot VI (CH’’M)
+IL	2024-10-23	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2024-10-24	holiday	major	Shmini Atzeret
+IL	2024-10-26	parashat		Parashat Bereshit
+IL	2024-11-01	roshchodesh		Rosh Chodesh Cheshvan
+IL	2024-11-02	parashat		Parashat Noach
+IL	2024-11-02	roshchodesh		Rosh Chodesh Cheshvan
+IL	2024-11-08	holiday	modern	Yom HaAliyah School Observance
+IL	2024-11-09	parashat		Parashat Lech-Lecha
+IL	2024-11-13	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2024-11-16	parashat		Parashat Vayera
+IL	2024-11-23	parashat		Parashat Chayei Sara
+IL	2024-11-28	holiday	modern	Sigd
+IL	2024-11-30	parashat		Parashat Toldot
+IL	2024-12-01	roshchodesh		Rosh Chodesh Kislev
+IL	2024-12-02	roshchodesh		Rosh Chodesh Kislev
+IL	2024-12-07	parashat		Parashat Vayetzei
+IL	2024-12-08	holiday	modern	Ben-Gurion Day
+IL	2024-12-14	parashat		Parashat Vayishlach
+IL	2024-12-21	parashat		Parashat Vayeshev
+IL	2024-12-25	holiday	major	Chanukah: 1 Candle
+IL	2024-12-26	holiday	major	Chanukah: 2 Candles
+IL	2024-12-27	holiday	major	Chanukah: 3 Candles
+IL	2024-12-28	parashat		Parashat Miketz
+IL	2024-12-28	holiday	major	Chanukah: 4 Candles
+IL	2024-12-29	holiday	major	Chanukah: 5 Candles
+IL	2024-12-30	holiday	major	Chanukah: 6 Candles
+IL	2024-12-31	holiday	minor	Chag HaBanot
+IL	2024-12-31	roshchodesh		Rosh Chodesh Tevet
+IL	2024-12-31	holiday	major	Chanukah: 7 Candles
+DI	2025-01-01	roshchodesh		Rosh Chodesh Tevet
+DI	2025-01-01	holiday	major	Chanukah: 8 Candles
+DI	2025-01-02	holiday	major	Chanukah: 8th Day
+DI	2025-01-04	parashat		Parashat Vayigash
+DI	2025-01-10	holiday	fast	Asara B’Tevet
+DI	2025-01-11	parashat		Parashat Vayechi
+DI	2025-01-18	parashat		Parashat Shemot
+DI	2025-01-25	parashat		Parashat Vaera
+DI	2025-01-30	roshchodesh		Rosh Chodesh Sh’vat
+DI	2025-02-01	parashat		Parashat Bo
+DI	2025-02-08	parashat		Parashat Beshalach
+DI	2025-02-08	holiday	shabbat	Shabbat Shirah
+DI	2025-02-13	holiday	minor	Tu BiShvat
+DI	2025-02-15	parashat		Parashat Yitro
+DI	2025-02-22	parashat		Parashat Mishpatim
+DI	2025-02-28	roshchodesh		Rosh Chodesh Adar
+DI	2025-03-01	parashat		Parashat Terumah
+DI	2025-03-01	holiday	shabbat	Shabbat Shekalim
+DI	2025-03-01	roshchodesh		Rosh Chodesh Adar
+DI	2025-03-08	parashat		Parashat Tetzaveh
+DI	2025-03-08	holiday	shabbat	Shabbat Zachor
+DI	2025-03-13	holiday	fast	Ta’anit Esther
+DI	2025-03-13	holiday	major	Erev Purim
+DI	2025-03-14	holiday	major	Purim
+DI	2025-03-15	parashat		Parashat Ki Tisa
+DI	2025-03-15	holiday	minor	Shushan Purim
+DI	2025-03-16	holiday	minor	Purim Meshulash
+DI	2025-03-22	parashat		Parashat Vayakhel
+DI	2025-03-22	holiday	shabbat	Shabbat Parah
+DI	2025-03-29	parashat		Parashat Pekudei
+DI	2025-03-29	holiday	shabbat	Shabbat HaChodesh
+DI	2025-03-30	roshchodesh		Rosh Chodesh Nisan
+DI	2025-04-05	parashat		Parashat Vayikra
+DI	2025-04-08	holiday	modern	Yom HaAliyah
+DI	2025-04-10	holiday	fast	Ta’anit Bechorot
+DI	2025-04-12	parashat		Parashat Tzav
+DI	2025-04-12	holiday	shabbat	Shabbat HaGadol
+DI	2025-04-12	holiday	major	Erev Pesach
+DI	2025-04-13	holiday	major	Pesach I
+DI	2025-04-14	holiday	major	Pesach II
+DI	2025-04-14	omer		1st day of the Omer
+DI	2025-04-15	holiday	major	Pesach III (CH’’M)
+DI	2025-04-15	omer		2nd day of the Omer
+DI	2025-04-16	holiday	major	Pesach IV (CH’’M)
+DI	2025-04-16	omer		3rd day of the Omer
+DI	2025-04-17	holiday	major	Pesach V (CH’’M)
+DI	2025-04-17	omer		4th day of the Omer
+DI	2025-04-18	holiday	major	Pesach VI (CH’’M)
+DI	2025-04-18	omer		5th day of the Omer
+DI	2025-04-19	holiday	major	Pesach VII
+DI	2025-04-19	omer		6th day of the Omer
+DI	2025-04-20	holiday	major	Pesach VIII
+DI	2025-04-20	omer		7th day of the Omer
+DI	2025-04-21	omer		8th day of the Omer
+DI	2025-04-22	omer		9th day of the Omer
+DI	2025-04-23	omer		10th day of the Omer
+DI	2025-04-24	holiday	modern	Yom HaShoah
+DI	2025-04-24	omer		11th day of the Omer
+DI	2025-04-25	omer		12th day of the Omer
+DI	2025-04-26	parashat		Parashat Shmini
+DI	2025-04-26	omer		13th day of the Omer
+DI	2025-04-27	omer		14th day of the Omer
+DI	2025-04-28	roshchodesh		Rosh Chodesh Iyyar
+DI	2025-04-28	omer		15th day of the Omer
+DI	2025-04-29	roshchodesh		Rosh Chodesh Iyyar
+DI	2025-04-29	omer		16th day of the Omer
+DI	2025-04-30	holiday	modern	Yom HaZikaron
+DI	2025-04-30	omer		17th day of the Omer
+DI	2025-05-01	holiday	modern	Yom HaAtzma’ut
+DI	2025-05-01	omer		18th day of the Omer
+DI	2025-05-02	omer		19th day of the Omer
+DI	2025-05-03	parashat		Parashat Tazria-Metzora
+DI	2025-05-03	omer		20th day of the Omer
+DI	2025-05-04	omer		21st day of the Omer
+DI	2025-05-05	omer		22nd day of the Omer
+DI	2025-05-06	omer		23rd day of the Omer
+DI	2025-05-07	omer		24th day of the Omer
+DI	2025-05-08	omer		25th day of the Omer
+DI	2025-05-09	omer		26th day of the Omer
+DI	2025-05-10	parashat		Parashat Achrei Mot-Kedoshim
+DI	2025-05-10	omer		27th day of the Omer
+DI	2025-05-11	omer		28th day of the Omer
+DI	2025-05-12	holiday	minor	Pesach Sheni
+DI	2025-05-12	omer		29th day of the Omer
+DI	2025-05-13	omer		30th day of the Omer
+DI	2025-05-14	omer		31st day of the Omer
+DI	2025-05-15	omer		32nd day of the Omer
+DI	2025-05-16	holiday	minor	Lag BaOmer
+DI	2025-05-16	omer		33rd day of the Omer
+DI	2025-05-17	parashat		Parashat Emor
+DI	2025-05-17	omer		34th day of the Omer
+DI	2025-05-18	omer		35th day of the Omer
+DI	2025-05-19	omer		36th day of the Omer
+DI	2025-05-20	omer		37th day of the Omer
+DI	2025-05-21	omer		38th day of the Omer
+DI	2025-05-22	omer		39th day of the Omer
+DI	2025-05-23	omer		40th day of the Omer
+DI	2025-05-24	parashat		Parashat Behar-Bechukotai
+DI	2025-05-24	omer		41st day of the Omer
+DI	2025-05-25	omer		42nd day of the Omer
+DI	2025-05-26	holiday	modern	Yom Yerushalayim
+DI	2025-05-26	omer		43rd day of the Omer
+DI	2025-05-27	omer		44th day of the Omer
+DI	2025-05-28	roshchodesh		Rosh Chodesh Sivan
+DI	2025-05-28	omer		45th day of the Omer
+DI	2025-05-29	omer		46th day of the Omer
+DI	2025-05-30	omer		47th day of the Omer
+DI	2025-05-31	parashat		Parashat Bamidbar
+DI	2025-05-31	omer		48th day of the Omer
+DI	2025-06-01	omer		49th day of the Omer
+DI	2025-06-01	holiday	major	Erev Shavuot
+DI	2025-06-02	holiday	major	Shavuot I
+DI	2025-06-03	holiday	major	Shavuot II
+DI	2025-06-07	parashat		Parashat Nasso
+DI	2025-06-14	parashat		Parashat Beha’alotcha
+DI	2025-06-21	parashat		Parashat Sh’lach
+DI	2025-06-26	roshchodesh		Rosh Chodesh Tamuz
+DI	2025-06-27	roshchodesh		Rosh Chodesh Tamuz
+DI	2025-06-28	parashat		Parashat Korach
+DI	2025-07-05	parashat		Parashat Chukat
+DI	2025-07-12	parashat		Parashat Balak
+DI	2025-07-13	holiday	fast	Tzom Tammuz
+DI	2025-07-19	parashat		Parashat Pinchas
+DI	2025-07-26	parashat		Parashat Matot-Masei
+DI	2025-07-26	roshchodesh		Rosh Chodesh Av
+DI	2025-08-02	parashat		Parashat Devarim
+DI	2025-08-02	holiday	shabbat	Shabbat Chazon
+DI	2025-08-02	holiday	major	Erev Tish’a B’Av
+DI	2025-08-03	holiday	major	Tish’a B’Av
+DI	2025-08-09	parashat		Parashat Vaetchanan
+DI	2025-08-09	holiday	shabbat	Shabbat Nachamu
+DI	2025-08-09	holiday	minor	Tu B’Av
+DI	2025-08-16	parashat		Parashat Eikev
+DI	2025-08-23	parashat		Parashat Re’eh
+DI	2025-08-24	roshchodesh		Rosh Chodesh Elul
+DI	2025-08-25	holiday	minor	Rosh Hashana LaBehemot
+DI	2025-08-25	roshchodesh		Rosh Chodesh Elul
+DI	2025-08-30	parashat		Parashat Shoftim
+DI	2025-09-06	parashat		Parashat Ki Teitzei
+DI	2025-09-13	parashat		Parashat Ki Tavo
+DI	2025-09-13	holiday	minor	Leil Selichot
+DI	2025-09-20	parashat		Parashat Nitzavim
+DI	2025-09-22	holiday	major	Erev Rosh Hashana
+DI	2025-09-23	holiday	major	Rosh Hashana 5786
+DI	2025-09-24	holiday	major	Rosh Hashana II
+DI	2025-09-25	holiday	fast	Tzom Gedaliah
+DI	2025-09-27	parashat		Parashat Vayeilech
+DI	2025-09-27	holiday	shabbat	Shabbat Shuva
+DI	2025-10-01	holiday	major	Erev Yom Kippur
+DI	2025-10-02	holiday	major	Yom Kippur
+DI	2025-10-04	parashat		Parashat Ha’azinu
+DI	2025-10-06	holiday	major	Erev Sukkot
+DI	2025-10-07	holiday	major	Sukkot I
+DI	2025-10-08	holiday	major	Sukkot II
+DI	2025-10-09	holiday	major	Sukkot III (CH’’M)
+DI	2025-10-10	holiday	major	Sukkot IV (CH’’M)
+DI	2025-10-11	holiday	major	Sukkot V (CH’’M)
+DI	2025-10-12	holiday	major	Sukkot VI (CH’’M)
+DI	2025-10-13	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2025-10-14	holiday	major	Shmini Atzeret
+DI	2025-10-15	holiday	major	Simchat Torah
+DI	2025-10-16	holiday	modern	Swords of Iron War Memorial Day
+DI	2025-10-18	parashat		Parashat Bereshit
+DI	2025-10-22	roshchodesh		Rosh Chodesh Cheshvan
+DI	2025-10-23	roshchodesh		Rosh Chodesh Cheshvan
+DI	2025-10-25	parashat		Parashat Noach
+DI	2025-11-01	parashat		Parashat Lech-Lecha
+DI	2025-11-08	parashat		Parashat Vayera
+DI	2025-11-15	parashat		Parashat Chayei Sara
+DI	2025-11-20	holiday	modern	Sigd
+DI	2025-11-21	roshchodesh		Rosh Chodesh Kislev
+DI	2025-11-22	parashat		Parashat Toldot
+DI	2025-11-29	parashat		Parashat Vayetzei
+DI	2025-12-06	parashat		Parashat Vayishlach
+DI	2025-12-13	parashat		Parashat Vayeshev
+DI	2025-12-14	holiday	major	Chanukah: 1 Candle
+DI	2025-12-15	holiday	major	Chanukah: 2 Candles
+DI	2025-12-16	holiday	major	Chanukah: 3 Candles
+DI	2025-12-17	holiday	major	Chanukah: 4 Candles
+DI	2025-12-18	holiday	major	Chanukah: 5 Candles
+DI	2025-12-19	holiday	major	Chanukah: 6 Candles
+DI	2025-12-20	parashat		Parashat Miketz
+DI	2025-12-20	holiday	minor	Chag HaBanot
+DI	2025-12-20	roshchodesh		Rosh Chodesh Tevet
+DI	2025-12-20	holiday	major	Chanukah: 7 Candles
+DI	2025-12-21	roshchodesh		Rosh Chodesh Tevet
+DI	2025-12-21	holiday	major	Chanukah: 8 Candles
+DI	2025-12-22	holiday	major	Chanukah: 8th Day
+DI	2025-12-27	parashat		Parashat Vayigash
+DI	2025-12-30	holiday	fast	Asara B’Tevet
+IL	2025-01-01	roshchodesh		Rosh Chodesh Tevet
+IL	2025-01-01	holiday	major	Chanukah: 8 Candles
+IL	2025-01-02	holiday	major	Chanukah: 8th Day
+IL	2025-01-04	parashat		Parashat Vayigash
+IL	2025-01-10	holiday	fast	Asara B’Tevet
+IL	2025-01-11	parashat		Parashat Vayechi
+IL	2025-01-18	parashat		Parashat Shemot
+IL	2025-01-21	holiday	modern	Hebrew Language Day
+IL	2025-01-25	parashat		Parashat Vaera
+IL	2025-01-30	roshchodesh		Rosh Chodesh Sh’vat
+IL	2025-02-01	parashat		Parashat Bo
+IL	2025-02-08	parashat		Parashat Beshalach
+IL	2025-02-08	holiday	shabbat	Shabbat Shirah
+IL	2025-02-13	holiday	minor	Tu BiShvat
+IL	2025-02-15	parashat		Parashat Yitro
+IL	2025-02-22	parashat		Parashat Mishpatim
+IL	2025-02-28	holiday	modern	Family Day
+IL	2025-02-28	roshchodesh		Rosh Chodesh Adar
+IL	2025-03-01	parashat		Parashat Terumah
+IL	2025-03-01	holiday	shabbat	Shabbat Shekalim
+IL	2025-03-01	roshchodesh		Rosh Chodesh Adar
+IL	2025-03-08	parashat		Parashat Tetzaveh
+IL	2025-03-08	holiday	shabbat	Shabbat Zachor
+IL	2025-03-13	holiday	fast	Ta’anit Esther
+IL	2025-03-13	holiday	major	Erev Purim
+IL	2025-03-14	holiday	major	Purim
+IL	2025-03-15	parashat		Parashat Ki Tisa
+IL	2025-03-15	holiday	minor	Shushan Purim
+IL	2025-03-16	holiday	minor	Purim Meshulash
+IL	2025-03-22	parashat		Parashat Vayakhel
+IL	2025-03-22	holiday	shabbat	Shabbat Parah
+IL	2025-03-29	parashat		Parashat Pekudei
+IL	2025-03-29	holiday	shabbat	Shabbat HaChodesh
+IL	2025-03-30	roshchodesh		Rosh Chodesh Nisan
+IL	2025-04-05	parashat		Parashat Vayikra
+IL	2025-04-08	holiday	modern	Yom HaAliyah
+IL	2025-04-10	holiday	fast	Ta’anit Bechorot
+IL	2025-04-12	parashat		Parashat Tzav
+IL	2025-04-12	holiday	shabbat	Shabbat HaGadol
+IL	2025-04-12	holiday	major	Erev Pesach
+IL	2025-04-13	holiday	major	Pesach I
+IL	2025-04-14	holiday	major	Pesach II (CH’’M)
+IL	2025-04-14	omer		1st day of the Omer
+IL	2025-04-15	holiday	major	Pesach III (CH’’M)
+IL	2025-04-15	omer		2nd day of the Omer
+IL	2025-04-16	holiday	major	Pesach IV (CH’’M)
+IL	2025-04-16	omer		3rd day of the Omer
+IL	2025-04-17	holiday	major	Pesach V (CH’’M)
+IL	2025-04-17	omer		4th day of the Omer
+IL	2025-04-18	holiday	major	Pesach VI (CH’’M)
+IL	2025-04-18	omer		5th day of the Omer
+IL	2025-04-19	holiday	major	Pesach VII
+IL	2025-04-19	omer		6th day of the Omer
+IL	2025-04-20	omer		7th day of the Omer
+IL	2025-04-21	omer		8th day of the Omer
+IL	2025-04-22	omer		9th day of the Omer
+IL	2025-04-23	omer		10th day of the Omer
+IL	2025-04-24	holiday	modern	Yom HaShoah
+IL	2025-04-24	omer		11th day of the Omer
+IL	2025-04-25	omer		12th day of the Omer
+IL	2025-04-26	parashat		Parashat Shmini
+IL	2025-04-26	omer		13th day of the Omer
+IL	2025-04-27	omer		14th day of the Omer
+IL	2025-04-28	roshchodesh		Rosh Chodesh Iyyar
+IL	2025-04-28	omer		15th day of the Omer
+IL	2025-04-29	roshchodesh		Rosh Chodesh Iyyar
+IL	2025-04-29	omer		16th day of the Omer
+IL	2025-04-30	holiday	modern	Yom HaZikaron
+IL	2025-04-30	omer		17th day of the Omer
+IL	2025-05-01	holiday	modern	Yom HaAtzma’ut
+IL	2025-05-01	omer		18th day of the Omer
+IL	2025-05-02	omer		19th day of the Omer
+IL	2025-05-03	parashat		Parashat Tazria-Metzora
+IL	2025-05-03	omer		20th day of the Omer
+IL	2025-05-04	omer		21st day of the Omer
+IL	2025-05-05	omer		22nd day of the Omer
+IL	2025-05-06	omer		23rd day of the Omer
+IL	2025-05-07	omer		24th day of the Omer
+IL	2025-05-08	holiday	modern	Herzl Day
+IL	2025-05-08	omer		25th day of the Omer
+IL	2025-05-09	omer		26th day of the Omer
+IL	2025-05-10	parashat		Parashat Achrei Mot-Kedoshim
+IL	2025-05-10	omer		27th day of the Omer
+IL	2025-05-11	omer		28th day of the Omer
+IL	2025-05-12	holiday	minor	Pesach Sheni
+IL	2025-05-12	omer		29th day of the Omer
+IL	2025-05-13	omer		30th day of the Omer
+IL	2025-05-14	omer		31st day of the Omer
+IL	2025-05-15	omer		32nd day of the Omer
+IL	2025-05-16	holiday	minor	Lag BaOmer
+IL	2025-05-16	omer		33rd day of the Omer
+IL	2025-05-17	parashat		Parashat Emor
+IL	2025-05-17	omer		34th day of the Omer
+IL	2025-05-18	omer		35th day of the Omer
+IL	2025-05-19	omer		36th day of the Omer
+IL	2025-05-20	omer		37th day of the Omer
+IL	2025-05-21	omer		38th day of the Omer
+IL	2025-05-22	omer		39th day of the Omer
+IL	2025-05-23	omer		40th day of the Omer
+IL	2025-05-24	parashat		Parashat Behar-Bechukotai
+IL	2025-05-24	omer		41st day of the Omer
+IL	2025-05-25	omer		42nd day of the Omer
+IL	2025-05-26	holiday	modern	Yom Yerushalayim
+IL	2025-05-26	omer		43rd day of the Omer
+IL	2025-05-27	omer		44th day of the Omer
+IL	2025-05-28	roshchodesh		Rosh Chodesh Sivan
+IL	2025-05-28	omer		45th day of the Omer
+IL	2025-05-29	omer		46th day of the Omer
+IL	2025-05-30	omer		47th day of the Omer
+IL	2025-05-31	parashat		Parashat Bamidbar
+IL	2025-05-31	omer		48th day of the Omer
+IL	2025-06-01	omer		49th day of the Omer
+IL	2025-06-01	holiday	major	Erev Shavuot
+IL	2025-06-02	holiday	major	Shavuot
+IL	2025-06-07	parashat		Parashat Nasso
+IL	2025-06-14	parashat		Parashat Beha’alotcha
+IL	2025-06-21	parashat		Parashat Sh’lach
+IL	2025-06-26	roshchodesh		Rosh Chodesh Tamuz
+IL	2025-06-27	roshchodesh		Rosh Chodesh Tamuz
+IL	2025-06-28	parashat		Parashat Korach
+IL	2025-07-05	parashat		Parashat Chukat
+IL	2025-07-12	parashat		Parashat Balak
+IL	2025-07-13	holiday	fast	Tzom Tammuz
+IL	2025-07-19	parashat		Parashat Pinchas
+IL	2025-07-25	holiday	modern	Jabotinsky Day
+IL	2025-07-26	parashat		Parashat Matot-Masei
+IL	2025-07-26	roshchodesh		Rosh Chodesh Av
+IL	2025-08-02	parashat		Parashat Devarim
+IL	2025-08-02	holiday	shabbat	Shabbat Chazon
+IL	2025-08-02	holiday	major	Erev Tish’a B’Av
+IL	2025-08-03	holiday	major	Tish’a B’Av
+IL	2025-08-09	parashat		Parashat Vaetchanan
+IL	2025-08-09	holiday	shabbat	Shabbat Nachamu
+IL	2025-08-09	holiday	minor	Tu B’Av
+IL	2025-08-16	parashat		Parashat Eikev
+IL	2025-08-23	parashat		Parashat Re’eh
+IL	2025-08-24	roshchodesh		Rosh Chodesh Elul
+IL	2025-08-25	holiday	minor	Rosh Hashana LaBehemot
+IL	2025-08-25	roshchodesh		Rosh Chodesh Elul
+IL	2025-08-30	parashat		Parashat Shoftim
+IL	2025-09-06	parashat		Parashat Ki Teitzei
+IL	2025-09-13	parashat		Parashat Ki Tavo
+IL	2025-09-13	holiday	minor	Leil Selichot
+IL	2025-09-20	parashat		Parashat Nitzavim
+IL	2025-09-22	holiday	major	Erev Rosh Hashana
+IL	2025-09-23	holiday	major	Rosh Hashana 5786
+IL	2025-09-24	holiday	major	Rosh Hashana II
+IL	2025-09-25	holiday	fast	Tzom Gedaliah
+IL	2025-09-27	parashat		Parashat Vayeilech
+IL	2025-09-27	holiday	shabbat	Shabbat Shuva
+IL	2025-10-01	holiday	major	Erev Yom Kippur
+IL	2025-10-02	holiday	major	Yom Kippur
+IL	2025-10-04	parashat		Parashat Ha’azinu
+IL	2025-10-06	holiday	major	Erev Sukkot
+IL	2025-10-07	holiday	major	Sukkot I
+IL	2025-10-08	holiday	major	Sukkot II (CH’’M)
+IL	2025-10-09	holiday	major	Sukkot III (CH’’M)
+IL	2025-10-10	holiday	major	Sukkot IV (CH’’M)
+IL	2025-10-11	holiday	major	Sukkot V (CH’’M)
+IL	2025-10-12	holiday	major	Sukkot VI (CH’’M)
+IL	2025-10-13	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2025-10-14	holiday	major	Shmini Atzeret
+IL	2025-10-16	holiday	modern	Swords of Iron War Memorial Day
+IL	2025-10-18	parashat		Parashat Bereshit
+IL	2025-10-22	roshchodesh		Rosh Chodesh Cheshvan
+IL	2025-10-23	roshchodesh		Rosh Chodesh Cheshvan
+IL	2025-10-25	parashat		Parashat Noach
+IL	2025-10-29	holiday	modern	Yom HaAliyah School Observance
+IL	2025-11-01	parashat		Parashat Lech-Lecha
+IL	2025-11-03	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2025-11-08	parashat		Parashat Vayera
+IL	2025-11-15	parashat		Parashat Chayei Sara
+IL	2025-11-20	holiday	modern	Sigd
+IL	2025-11-21	roshchodesh		Rosh Chodesh Kislev
+IL	2025-11-22	parashat		Parashat Toldot
+IL	2025-11-26	holiday	modern	Ben-Gurion Day
+IL	2025-11-29	parashat		Parashat Vayetzei
+IL	2025-12-06	parashat		Parashat Vayishlach
+IL	2025-12-13	parashat		Parashat Vayeshev
+IL	2025-12-14	holiday	major	Chanukah: 1 Candle
+IL	2025-12-15	holiday	major	Chanukah: 2 Candles
+IL	2025-12-16	holiday	major	Chanukah: 3 Candles
+IL	2025-12-17	holiday	major	Chanukah: 4 Candles
+IL	2025-12-18	holiday	major	Chanukah: 5 Candles
+IL	2025-12-19	holiday	major	Chanukah: 6 Candles
+IL	2025-12-20	parashat		Parashat Miketz
+IL	2025-12-20	holiday	minor	Chag HaBanot
+IL	2025-12-20	roshchodesh		Rosh Chodesh Tevet
+IL	2025-12-20	holiday	major	Chanukah: 7 Candles
+IL	2025-12-21	roshchodesh		Rosh Chodesh Tevet
+IL	2025-12-21	holiday	major	Chanukah: 8 Candles
+IL	2025-12-22	holiday	major	Chanukah: 8th Day
+IL	2025-12-27	parashat		Parashat Vayigash
+IL	2025-12-30	holiday	fast	Asara B’Tevet
+DI	2026-01-03	parashat		Parashat Vayechi
+DI	2026-01-10	parashat		Parashat Shemot
+DI	2026-01-17	parashat		Parashat Vaera
+DI	2026-01-19	roshchodesh		Rosh Chodesh Sh’vat
+DI	2026-01-24	parashat		Parashat Bo
+DI	2026-01-31	parashat		Parashat Beshalach
+DI	2026-01-31	holiday	shabbat	Shabbat Shirah
+DI	2026-02-02	holiday	minor	Tu BiShvat
+DI	2026-02-07	parashat		Parashat Yitro
+DI	2026-02-14	parashat		Parashat Mishpatim
+DI	2026-02-14	holiday	shabbat	Shabbat Shekalim
+DI	2026-02-17	roshchodesh		Rosh Chodesh Adar
+DI	2026-02-18	roshchodesh		Rosh Chodesh Adar
+DI	2026-02-21	parashat		Parashat Terumah
+DI	2026-02-28	parashat		Parashat Tetzaveh
+DI	2026-02-28	holiday	shabbat	Shabbat Zachor
+DI	2026-03-02	holiday	fast	Ta’anit Esther
+DI	2026-03-02	holiday	major	Erev Purim
+DI	2026-03-03	holiday	major	Purim
+DI	2026-03-04	holiday	minor	Shushan Purim
+DI	2026-03-07	parashat		Parashat Ki Tisa
+DI	2026-03-07	holiday	shabbat	Shabbat Parah
+DI	2026-03-14	parashat		Parashat Vayakhel-Pekudei
+DI	2026-03-14	holiday	shabbat	Shabbat HaChodesh
+DI	2026-03-19	roshchodesh		Rosh Chodesh Nisan
+DI	2026-03-21	parashat		Parashat Vayikra
+DI	2026-03-28	parashat		Parashat Tzav
+DI	2026-03-28	holiday	shabbat	Shabbat HaGadol
+DI	2026-03-28	holiday	modern	Yom HaAliyah
+DI	2026-04-01	holiday	fast	Ta’anit Bechorot
+DI	2026-04-01	holiday	major	Erev Pesach
+DI	2026-04-02	holiday	major	Pesach I
+DI	2026-04-03	holiday	major	Pesach II
+DI	2026-04-03	omer		1st day of the Omer
+DI	2026-04-04	holiday	major	Pesach III (CH’’M)
+DI	2026-04-04	omer		2nd day of the Omer
+DI	2026-04-05	holiday	major	Pesach IV (CH’’M)
+DI	2026-04-05	omer		3rd day of the Omer
+DI	2026-04-06	holiday	major	Pesach V (CH’’M)
+DI	2026-04-06	omer		4th day of the Omer
+DI	2026-04-07	holiday	major	Pesach VI (CH’’M)
+DI	2026-04-07	omer		5th day of the Omer
+DI	2026-04-08	holiday	major	Pesach VII
+DI	2026-04-08	omer		6th day of the Omer
+DI	2026-04-09	holiday	major	Pesach VIII
+DI	2026-04-09	omer		7th day of the Omer
+DI	2026-04-10	omer		8th day of the Omer
+DI	2026-04-11	parashat		Parashat Shmini
+DI	2026-04-11	omer		9th day of the Omer
+DI	2026-04-12	omer		10th day of the Omer
+DI	2026-04-13	omer		11th day of the Omer
+DI	2026-04-14	holiday	modern	Yom HaShoah
+DI	2026-04-14	omer		12th day of the Omer
+DI	2026-04-15	omer		13th day of the Omer
+DI	2026-04-16	omer		14th day of the Omer
+DI	2026-04-17	roshchodesh		Rosh Chodesh Iyyar
+DI	2026-04-17	omer		15th day of the Omer
+DI	2026-04-18	parashat		Parashat Tazria-Metzora
+DI	2026-04-18	roshchodesh		Rosh Chodesh Iyyar
+DI	2026-04-18	omer		16th day of the Omer
+DI	2026-04-19	omer		17th day of the Omer
+DI	2026-04-20	omer		18th day of the Omer
+DI	2026-04-21	holiday	modern	Yom HaZikaron
+DI	2026-04-21	omer		19th day of the Omer
+DI	2026-04-22	holiday	modern	Yom HaAtzma’ut
+DI	2026-04-22	omer		20th day of the Omer
+DI	2026-04-23	omer		21st day of the Omer
+DI	2026-04-24	omer		22nd day of the Omer
+DI	2026-04-25	parashat		Parashat Achrei Mot-Kedoshim
+DI	2026-04-25	omer		23rd day of the Omer
+DI	2026-04-26	omer		24th day of the Omer
+DI	2026-04-27	omer		25th day of the Omer
+DI	2026-04-28	omer		26th day of the Omer
+DI	2026-04-29	omer		27th day of the Omer
+DI	2026-04-30	omer		28th day of the Omer
+DI	2026-05-01	holiday	minor	Pesach Sheni
+DI	2026-05-01	omer		29th day of the Omer
+DI	2026-05-02	parashat		Parashat Emor
+DI	2026-05-02	omer		30th day of the Omer
+DI	2026-05-03	omer		31st day of the Omer
+DI	2026-05-04	omer		32nd day of the Omer
+DI	2026-05-05	holiday	minor	Lag BaOmer
+DI	2026-05-05	omer		33rd day of the Omer
+DI	2026-05-06	omer		34th day of the Omer
+DI	2026-05-07	omer		35th day of the Omer
+DI	2026-05-08	omer		36th day of the Omer
+DI	2026-05-09	parashat		Parashat Behar-Bechukotai
+DI	2026-05-09	omer		37th day of the Omer
+DI	2026-05-10	omer		38th day of the Omer
+DI	2026-05-11	omer		39th day of the Omer
+DI	2026-05-12	omer		40th day of the Omer
+DI	2026-05-13	omer		41st day of the Omer
+DI	2026-05-14	omer		42nd day of the Omer
+DI	2026-05-15	holiday	modern	Yom Yerushalayim
+DI	2026-05-15	omer		43rd day of the Omer
+DI	2026-05-16	parashat		Parashat Bamidbar
+DI	2026-05-16	omer		44th day of the Omer
+DI	2026-05-17	roshchodesh		Rosh Chodesh Sivan
+DI	2026-05-17	omer		45th day of the Omer
+DI	2026-05-18	omer		46th day of the Omer
+DI	2026-05-19	omer		47th day of the Omer
+DI	2026-05-20	omer		48th day of the Omer
+DI	2026-05-21	omer		49th day of the Omer
+DI	2026-05-21	holiday	major	Erev Shavuot
+DI	2026-05-22	holiday	major	Shavuot I
+DI	2026-05-23	holiday	major	Shavuot II
+DI	2026-05-30	parashat		Parashat Nasso
+DI	2026-06-06	parashat		Parashat Beha’alotcha
+DI	2026-06-13	parashat		Parashat Sh’lach
+DI	2026-06-15	roshchodesh		Rosh Chodesh Tamuz
+DI	2026-06-16	roshchodesh		Rosh Chodesh Tamuz
+DI	2026-06-20	parashat		Parashat Korach
+DI	2026-06-27	parashat		Parashat Chukat-Balak
+DI	2026-07-02	holiday	fast	Tzom Tammuz
+DI	2026-07-04	parashat		Parashat Pinchas
+DI	2026-07-11	parashat		Parashat Matot-Masei
+DI	2026-07-15	roshchodesh		Rosh Chodesh Av
+DI	2026-07-18	parashat		Parashat Devarim
+DI	2026-07-18	holiday	shabbat	Shabbat Chazon
+DI	2026-07-22	holiday	major	Erev Tish’a B’Av
+DI	2026-07-23	holiday	major	Tish’a B’Av
+DI	2026-07-25	parashat		Parashat Vaetchanan
+DI	2026-07-25	holiday	shabbat	Shabbat Nachamu
+DI	2026-07-29	holiday	minor	Tu B’Av
+DI	2026-08-01	parashat		Parashat Eikev
+DI	2026-08-08	parashat		Parashat Re’eh
+DI	2026-08-13	roshchodesh		Rosh Chodesh Elul
+DI	2026-08-14	holiday	minor	Rosh Hashana LaBehemot
+DI	2026-08-14	roshchodesh		Rosh Chodesh Elul
+DI	2026-08-15	parashat		Parashat Shoftim
+DI	2026-08-22	parashat		Parashat Ki Teitzei
+DI	2026-08-29	parashat		Parashat Ki Tavo
+DI	2026-09-05	parashat		Parashat Nitzavim-Vayeilech
+DI	2026-09-05	holiday	minor	Leil Selichot
+DI	2026-09-11	holiday	major	Erev Rosh Hashana
+DI	2026-09-12	holiday	major	Rosh Hashana 5787
+DI	2026-09-13	holiday	major	Rosh Hashana II
+DI	2026-09-14	holiday	fast	Tzom Gedaliah
+DI	2026-09-19	parashat		Parashat Ha’azinu
+DI	2026-09-19	holiday	shabbat	Shabbat Shuva
+DI	2026-09-20	holiday	major	Erev Yom Kippur
+DI	2026-09-21	holiday	major	Yom Kippur
+DI	2026-09-25	holiday	major	Erev Sukkot
+DI	2026-09-26	holiday	major	Sukkot I
+DI	2026-09-27	holiday	major	Sukkot II
+DI	2026-09-28	holiday	major	Sukkot III (CH’’M)
+DI	2026-09-29	holiday	major	Sukkot IV (CH’’M)
+DI	2026-09-30	holiday	major	Sukkot V (CH’’M)
+DI	2026-10-01	holiday	major	Sukkot VI (CH’’M)
+DI	2026-10-02	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2026-10-03	holiday	major	Shmini Atzeret
+DI	2026-10-04	holiday	major	Simchat Torah
+DI	2026-10-05	holiday	modern	Swords of Iron War Memorial Day
+DI	2026-10-10	parashat		Parashat Bereshit
+DI	2026-10-11	roshchodesh		Rosh Chodesh Cheshvan
+DI	2026-10-12	roshchodesh		Rosh Chodesh Cheshvan
+DI	2026-10-17	parashat		Parashat Noach
+DI	2026-10-24	parashat		Parashat Lech-Lecha
+DI	2026-10-31	parashat		Parashat Vayera
+DI	2026-11-07	parashat		Parashat Chayei Sara
+DI	2026-11-09	holiday	modern	Sigd
+DI	2026-11-10	roshchodesh		Rosh Chodesh Kislev
+DI	2026-11-11	roshchodesh		Rosh Chodesh Kislev
+DI	2026-11-14	parashat		Parashat Toldot
+DI	2026-11-21	parashat		Parashat Vayetzei
+DI	2026-11-28	parashat		Parashat Vayishlach
+DI	2026-12-04	holiday	major	Chanukah: 1 Candle
+DI	2026-12-05	parashat		Parashat Vayeshev
+DI	2026-12-05	holiday	major	Chanukah: 2 Candles
+DI	2026-12-06	holiday	major	Chanukah: 3 Candles
+DI	2026-12-07	holiday	major	Chanukah: 4 Candles
+DI	2026-12-08	holiday	major	Chanukah: 5 Candles
+DI	2026-12-09	holiday	major	Chanukah: 6 Candles
+DI	2026-12-10	holiday	minor	Chag HaBanot
+DI	2026-12-10	roshchodesh		Rosh Chodesh Tevet
+DI	2026-12-10	holiday	major	Chanukah: 7 Candles
+DI	2026-12-11	roshchodesh		Rosh Chodesh Tevet
+DI	2026-12-11	holiday	major	Chanukah: 8 Candles
+DI	2026-12-12	parashat		Parashat Miketz
+DI	2026-12-12	holiday	major	Chanukah: 8th Day
+DI	2026-12-19	parashat		Parashat Vayigash
+DI	2026-12-20	holiday	fast	Asara B’Tevet
+DI	2026-12-26	parashat		Parashat Vayechi
+IL	2026-01-03	parashat		Parashat Vayechi
+IL	2026-01-08	holiday	modern	Hebrew Language Day
+IL	2026-01-10	parashat		Parashat Shemot
+IL	2026-01-17	parashat		Parashat Vaera
+IL	2026-01-19	roshchodesh		Rosh Chodesh Sh’vat
+IL	2026-01-24	parashat		Parashat Bo
+IL	2026-01-31	parashat		Parashat Beshalach
+IL	2026-01-31	holiday	shabbat	Shabbat Shirah
+IL	2026-02-02	holiday	minor	Tu BiShvat
+IL	2026-02-07	parashat		Parashat Yitro
+IL	2026-02-14	parashat		Parashat Mishpatim
+IL	2026-02-14	holiday	shabbat	Shabbat Shekalim
+IL	2026-02-17	holiday	modern	Family Day
+IL	2026-02-17	roshchodesh		Rosh Chodesh Adar
+IL	2026-02-18	roshchodesh		Rosh Chodesh Adar
+IL	2026-02-21	parashat		Parashat Terumah
+IL	2026-02-28	parashat		Parashat Tetzaveh
+IL	2026-02-28	holiday	shabbat	Shabbat Zachor
+IL	2026-03-02	holiday	fast	Ta’anit Esther
+IL	2026-03-02	holiday	major	Erev Purim
+IL	2026-03-03	holiday	major	Purim
+IL	2026-03-04	holiday	minor	Shushan Purim
+IL	2026-03-07	parashat		Parashat Ki Tisa
+IL	2026-03-07	holiday	shabbat	Shabbat Parah
+IL	2026-03-14	parashat		Parashat Vayakhel-Pekudei
+IL	2026-03-14	holiday	shabbat	Shabbat HaChodesh
+IL	2026-03-19	roshchodesh		Rosh Chodesh Nisan
+IL	2026-03-21	parashat		Parashat Vayikra
+IL	2026-03-28	parashat		Parashat Tzav
+IL	2026-03-28	holiday	shabbat	Shabbat HaGadol
+IL	2026-03-28	holiday	modern	Yom HaAliyah
+IL	2026-04-01	holiday	fast	Ta’anit Bechorot
+IL	2026-04-01	holiday	major	Erev Pesach
+IL	2026-04-02	holiday	major	Pesach I
+IL	2026-04-03	holiday	major	Pesach II (CH’’M)
+IL	2026-04-03	omer		1st day of the Omer
+IL	2026-04-04	holiday	major	Pesach III (CH’’M)
+IL	2026-04-04	omer		2nd day of the Omer
+IL	2026-04-05	holiday	major	Pesach IV (CH’’M)
+IL	2026-04-05	omer		3rd day of the Omer
+IL	2026-04-06	holiday	major	Pesach V (CH’’M)
+IL	2026-04-06	omer		4th day of the Omer
+IL	2026-04-07	holiday	major	Pesach VI (CH’’M)
+IL	2026-04-07	omer		5th day of the Omer
+IL	2026-04-08	holiday	major	Pesach VII
+IL	2026-04-08	omer		6th day of the Omer
+IL	2026-04-09	omer		7th day of the Omer
+IL	2026-04-10	omer		8th day of the Omer
+IL	2026-04-11	parashat		Parashat Shmini
+IL	2026-04-11	omer		9th day of the Omer
+IL	2026-04-12	omer		10th day of the Omer
+IL	2026-04-13	omer		11th day of the Omer
+IL	2026-04-14	holiday	modern	Yom HaShoah
+IL	2026-04-14	omer		12th day of the Omer
+IL	2026-04-15	omer		13th day of the Omer
+IL	2026-04-16	omer		14th day of the Omer
+IL	2026-04-17	roshchodesh		Rosh Chodesh Iyyar
+IL	2026-04-17	omer		15th day of the Omer
+IL	2026-04-18	parashat		Parashat Tazria-Metzora
+IL	2026-04-18	roshchodesh		Rosh Chodesh Iyyar
+IL	2026-04-18	omer		16th day of the Omer
+IL	2026-04-19	omer		17th day of the Omer
+IL	2026-04-20	omer		18th day of the Omer
+IL	2026-04-21	holiday	modern	Yom HaZikaron
+IL	2026-04-21	omer		19th day of the Omer
+IL	2026-04-22	holiday	modern	Yom HaAtzma’ut
+IL	2026-04-22	omer		20th day of the Omer
+IL	2026-04-23	omer		21st day of the Omer
+IL	2026-04-24	omer		22nd day of the Omer
+IL	2026-04-25	parashat		Parashat Achrei Mot-Kedoshim
+IL	2026-04-25	omer		23rd day of the Omer
+IL	2026-04-26	omer		24th day of the Omer
+IL	2026-04-27	holiday	modern	Herzl Day
+IL	2026-04-27	omer		25th day of the Omer
+IL	2026-04-28	omer		26th day of the Omer
+IL	2026-04-29	omer		27th day of the Omer
+IL	2026-04-30	omer		28th day of the Omer
+IL	2026-05-01	holiday	minor	Pesach Sheni
+IL	2026-05-01	omer		29th day of the Omer
+IL	2026-05-02	parashat		Parashat Emor
+IL	2026-05-02	omer		30th day of the Omer
+IL	2026-05-03	omer		31st day of the Omer
+IL	2026-05-04	omer		32nd day of the Omer
+IL	2026-05-05	holiday	minor	Lag BaOmer
+IL	2026-05-05	omer		33rd day of the Omer
+IL	2026-05-06	omer		34th day of the Omer
+IL	2026-05-07	omer		35th day of the Omer
+IL	2026-05-08	omer		36th day of the Omer
+IL	2026-05-09	parashat		Parashat Behar-Bechukotai
+IL	2026-05-09	omer		37th day of the Omer
+IL	2026-05-10	omer		38th day of the Omer
+IL	2026-05-11	omer		39th day of the Omer
+IL	2026-05-12	omer		40th day of the Omer
+IL	2026-05-13	omer		41st day of the Omer
+IL	2026-05-14	omer		42nd day of the Omer
+IL	2026-05-15	holiday	modern	Yom Yerushalayim
+IL	2026-05-15	omer		43rd day of the Omer
+IL	2026-05-16	parashat		Parashat Bamidbar
+IL	2026-05-16	omer		44th day of the Omer
+IL	2026-05-17	roshchodesh		Rosh Chodesh Sivan
+IL	2026-05-17	omer		45th day of the Omer
+IL	2026-05-18	omer		46th day of the Omer
+IL	2026-05-19	omer		47th day of the Omer
+IL	2026-05-20	omer		48th day of the Omer
+IL	2026-05-21	omer		49th day of the Omer
+IL	2026-05-21	holiday	major	Erev Shavuot
+IL	2026-05-22	holiday	major	Shavuot
+IL	2026-05-23	parashat		Parashat Nasso
+IL	2026-05-30	parashat		Parashat Beha’alotcha
+IL	2026-06-06	parashat		Parashat Sh’lach
+IL	2026-06-13	parashat		Parashat Korach
+IL	2026-06-15	roshchodesh		Rosh Chodesh Tamuz
+IL	2026-06-16	roshchodesh		Rosh Chodesh Tamuz
+IL	2026-06-20	parashat		Parashat Chukat
+IL	2026-06-27	parashat		Parashat Balak
+IL	2026-07-02	holiday	fast	Tzom Tammuz
+IL	2026-07-04	parashat		Parashat Pinchas
+IL	2026-07-11	parashat		Parashat Matot-Masei
+IL	2026-07-14	holiday	modern	Jabotinsky Day
+IL	2026-07-15	roshchodesh		Rosh Chodesh Av
+IL	2026-07-18	parashat		Parashat Devarim
+IL	2026-07-18	holiday	shabbat	Shabbat Chazon
+IL	2026-07-22	holiday	major	Erev Tish’a B’Av
+IL	2026-07-23	holiday	major	Tish’a B’Av
+IL	2026-07-25	parashat		Parashat Vaetchanan
+IL	2026-07-25	holiday	shabbat	Shabbat Nachamu
+IL	2026-07-29	holiday	minor	Tu B’Av
+IL	2026-08-01	parashat		Parashat Eikev
+IL	2026-08-08	parashat		Parashat Re’eh
+IL	2026-08-13	roshchodesh		Rosh Chodesh Elul
+IL	2026-08-14	holiday	minor	Rosh Hashana LaBehemot
+IL	2026-08-14	roshchodesh		Rosh Chodesh Elul
+IL	2026-08-15	parashat		Parashat Shoftim
+IL	2026-08-22	parashat		Parashat Ki Teitzei
+IL	2026-08-29	parashat		Parashat Ki Tavo
+IL	2026-09-05	parashat		Parashat Nitzavim-Vayeilech
+IL	2026-09-05	holiday	minor	Leil Selichot
+IL	2026-09-11	holiday	major	Erev Rosh Hashana
+IL	2026-09-12	holiday	major	Rosh Hashana 5787
+IL	2026-09-13	holiday	major	Rosh Hashana II
+IL	2026-09-14	holiday	fast	Tzom Gedaliah
+IL	2026-09-19	parashat		Parashat Ha’azinu
+IL	2026-09-19	holiday	shabbat	Shabbat Shuva
+IL	2026-09-20	holiday	major	Erev Yom Kippur
+IL	2026-09-21	holiday	major	Yom Kippur
+IL	2026-09-25	holiday	major	Erev Sukkot
+IL	2026-09-26	holiday	major	Sukkot I
+IL	2026-09-27	holiday	major	Sukkot II (CH’’M)
+IL	2026-09-28	holiday	major	Sukkot III (CH’’M)
+IL	2026-09-29	holiday	major	Sukkot IV (CH’’M)
+IL	2026-09-30	holiday	major	Sukkot V (CH’’M)
+IL	2026-10-01	holiday	major	Sukkot VI (CH’’M)
+IL	2026-10-02	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2026-10-03	holiday	major	Shmini Atzeret
+IL	2026-10-05	holiday	modern	Swords of Iron War Memorial Day
+IL	2026-10-10	parashat		Parashat Bereshit
+IL	2026-10-11	roshchodesh		Rosh Chodesh Cheshvan
+IL	2026-10-12	roshchodesh		Rosh Chodesh Cheshvan
+IL	2026-10-17	parashat		Parashat Noach
+IL	2026-10-18	holiday	modern	Yom HaAliyah School Observance
+IL	2026-10-22	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2026-10-24	parashat		Parashat Lech-Lecha
+IL	2026-10-31	parashat		Parashat Vayera
+IL	2026-11-07	parashat		Parashat Chayei Sara
+IL	2026-11-09	holiday	modern	Sigd
+IL	2026-11-10	roshchodesh		Rosh Chodesh Kislev
+IL	2026-11-11	roshchodesh		Rosh Chodesh Kislev
+IL	2026-11-14	parashat		Parashat Toldot
+IL	2026-11-16	holiday	modern	Ben-Gurion Day
+IL	2026-11-21	parashat		Parashat Vayetzei
+IL	2026-11-28	parashat		Parashat Vayishlach
+IL	2026-12-04	holiday	major	Chanukah: 1 Candle
+IL	2026-12-05	parashat		Parashat Vayeshev
+IL	2026-12-05	holiday	major	Chanukah: 2 Candles
+IL	2026-12-06	holiday	major	Chanukah: 3 Candles
+IL	2026-12-07	holiday	major	Chanukah: 4 Candles
+IL	2026-12-08	holiday	major	Chanukah: 5 Candles
+IL	2026-12-09	holiday	major	Chanukah: 6 Candles
+IL	2026-12-10	holiday	minor	Chag HaBanot
+IL	2026-12-10	roshchodesh		Rosh Chodesh Tevet
+IL	2026-12-10	holiday	major	Chanukah: 7 Candles
+IL	2026-12-11	roshchodesh		Rosh Chodesh Tevet
+IL	2026-12-11	holiday	major	Chanukah: 8 Candles
+IL	2026-12-12	parashat		Parashat Miketz
+IL	2026-12-12	holiday	major	Chanukah: 8th Day
+IL	2026-12-19	parashat		Parashat Vayigash
+IL	2026-12-20	holiday	fast	Asara B’Tevet
+IL	2026-12-26	parashat		Parashat Vayechi
+IL	2026-12-31	holiday	modern	Hebrew Language Day
+DI	2027-01-02	parashat		Parashat Shemot
+DI	2027-01-09	parashat		Parashat Vaera
+DI	2027-01-09	roshchodesh		Rosh Chodesh Sh’vat
+DI	2027-01-16	parashat		Parashat Bo
+DI	2027-01-23	parashat		Parashat Beshalach
+DI	2027-01-23	holiday	shabbat	Shabbat Shirah
+DI	2027-01-23	holiday	minor	Tu BiShvat
+DI	2027-01-30	parashat		Parashat Yitro
+DI	2027-02-06	parashat		Parashat Mishpatim
+DI	2027-02-07	roshchodesh		Rosh Chodesh Adar I
+DI	2027-02-08	roshchodesh		Rosh Chodesh Adar I
+DI	2027-02-13	parashat		Parashat Terumah
+DI	2027-02-20	parashat		Parashat Tetzaveh
+DI	2027-02-21	holiday	minor	Purim Katan
+DI	2027-02-22	holiday	minor	Shushan Purim Katan
+DI	2027-02-27	parashat		Parashat Ki Tisa
+DI	2027-03-06	parashat		Parashat Vayakhel
+DI	2027-03-06	holiday	shabbat	Shabbat Shekalim
+DI	2027-03-09	roshchodesh		Rosh Chodesh Adar II
+DI	2027-03-10	roshchodesh		Rosh Chodesh Adar II
+DI	2027-03-13	parashat		Parashat Pekudei
+DI	2027-03-20	parashat		Parashat Vayikra
+DI	2027-03-20	holiday	shabbat	Shabbat Zachor
+DI	2027-03-22	holiday	fast	Ta’anit Esther
+DI	2027-03-22	holiday	major	Erev Purim
+DI	2027-03-23	holiday	major	Purim
+DI	2027-03-24	holiday	minor	Shushan Purim
+DI	2027-03-27	parashat		Parashat Tzav
+DI	2027-03-27	holiday	shabbat	Shabbat Parah
+DI	2027-04-03	parashat		Parashat Shmini
+DI	2027-04-03	holiday	shabbat	Shabbat HaChodesh
+DI	2027-04-08	roshchodesh		Rosh Chodesh Nisan
+DI	2027-04-10	parashat		Parashat Tazria
+DI	2027-04-17	parashat		Parashat Metzora
+DI	2027-04-17	holiday	shabbat	Shabbat HaGadol
+DI	2027-04-17	holiday	modern	Yom HaAliyah
+DI	2027-04-21	holiday	fast	Ta’anit Bechorot
+DI	2027-04-21	holiday	major	Erev Pesach
+DI	2027-04-22	holiday	major	Pesach I
+DI	2027-04-23	holiday	major	Pesach II
+DI	2027-04-23	omer		1st day of the Omer
+DI	2027-04-24	holiday	major	Pesach III (CH’’M)
+DI	2027-04-24	omer		2nd day of the Omer
+DI	2027-04-25	holiday	major	Pesach IV (CH’’M)
+DI	2027-04-25	omer		3rd day of the Omer
+DI	2027-04-26	holiday	major	Pesach V (CH’’M)
+DI	2027-04-26	omer		4th day of the Omer
+DI	2027-04-27	holiday	major	Pesach VI (CH’’M)
+DI	2027-04-27	omer		5th day of the Omer
+DI	2027-04-28	holiday	major	Pesach VII
+DI	2027-04-28	omer		6th day of the Omer
+DI	2027-04-29	holiday	major	Pesach VIII
+DI	2027-04-29	omer		7th day of the Omer
+DI	2027-04-30	omer		8th day of the Omer
+DI	2027-05-01	parashat		Parashat Achrei Mot
+DI	2027-05-01	omer		9th day of the Omer
+DI	2027-05-02	omer		10th day of the Omer
+DI	2027-05-03	omer		11th day of the Omer
+DI	2027-05-04	holiday	modern	Yom HaShoah
+DI	2027-05-04	omer		12th day of the Omer
+DI	2027-05-05	omer		13th day of the Omer
+DI	2027-05-06	omer		14th day of the Omer
+DI	2027-05-07	roshchodesh		Rosh Chodesh Iyyar
+DI	2027-05-07	omer		15th day of the Omer
+DI	2027-05-08	parashat		Parashat Kedoshim
+DI	2027-05-08	roshchodesh		Rosh Chodesh Iyyar
+DI	2027-05-08	omer		16th day of the Omer
+DI	2027-05-09	omer		17th day of the Omer
+DI	2027-05-10	omer		18th day of the Omer
+DI	2027-05-11	holiday	modern	Yom HaZikaron
+DI	2027-05-11	omer		19th day of the Omer
+DI	2027-05-12	holiday	modern	Yom HaAtzma’ut
+DI	2027-05-12	omer		20th day of the Omer
+DI	2027-05-13	omer		21st day of the Omer
+DI	2027-05-14	omer		22nd day of the Omer
+DI	2027-05-15	parashat		Parashat Emor
+DI	2027-05-15	omer		23rd day of the Omer
+DI	2027-05-16	omer		24th day of the Omer
+DI	2027-05-17	omer		25th day of the Omer
+DI	2027-05-18	omer		26th day of the Omer
+DI	2027-05-19	omer		27th day of the Omer
+DI	2027-05-20	omer		28th day of the Omer
+DI	2027-05-21	holiday	minor	Pesach Sheni
+DI	2027-05-21	omer		29th day of the Omer
+DI	2027-05-22	parashat		Parashat Behar
+DI	2027-05-22	omer		30th day of the Omer
+DI	2027-05-23	omer		31st day of the Omer
+DI	2027-05-24	omer		32nd day of the Omer
+DI	2027-05-25	holiday	minor	Lag BaOmer
+DI	2027-05-25	omer		33rd day of the Omer
+DI	2027-05-26	omer		34th day of the Omer
+DI	2027-05-27	omer		35th day of the Omer
+DI	2027-05-28	omer		36th day of the Omer
+DI	2027-05-29	parashat		Parashat Bechukotai
+DI	2027-05-29	omer		37th day of the Omer
+DI	2027-05-30	omer		38th day of the Omer
+DI	2027-05-31	omer		39th day of the Omer
+DI	2027-06-01	omer		40th day of the Omer
+DI	2027-06-02	omer		41st day of the Omer
+DI	2027-06-03	omer		42nd day of the Omer
+DI	2027-06-04	holiday	modern	Yom Yerushalayim
+DI	2027-06-04	omer		43rd day of the Omer
+DI	2027-06-05	parashat		Parashat Bamidbar
+DI	2027-06-05	omer		44th day of the Omer
+DI	2027-06-06	roshchodesh		Rosh Chodesh Sivan
+DI	2027-06-06	omer		45th day of the Omer
+DI	2027-06-07	omer		46th day of the Omer
+DI	2027-06-08	omer		47th day of the Omer
+DI	2027-06-09	omer		48th day of the Omer
+DI	2027-06-10	omer		49th day of the Omer
+DI	2027-06-10	holiday	major	Erev Shavuot
+DI	2027-06-11	holiday	major	Shavuot I
+DI	2027-06-12	holiday	major	Shavuot II
+DI	2027-06-19	parashat		Parashat Nasso
+DI	2027-06-26	parashat		Parashat Beha’alotcha
+DI	2027-07-03	parashat		Parashat Sh’lach
+DI	2027-07-05	roshchodesh		Rosh Chodesh Tamuz
+DI	2027-07-06	roshchodesh		Rosh Chodesh Tamuz
+DI	2027-07-10	parashat		Parashat Korach
+DI	2027-07-17	parashat		Parashat Chukat-Balak
+DI	2027-07-22	holiday	fast	Tzom Tammuz
+DI	2027-07-24	parashat		Parashat Pinchas
+DI	2027-07-31	parashat		Parashat Matot-Masei
+DI	2027-08-04	roshchodesh		Rosh Chodesh Av
+DI	2027-08-07	parashat		Parashat Devarim
+DI	2027-08-07	holiday	shabbat	Shabbat Chazon
+DI	2027-08-11	holiday	major	Erev Tish’a B’Av
+DI	2027-08-12	holiday	major	Tish’a B’Av
+DI	2027-08-14	parashat		Parashat Vaetchanan
+DI	2027-08-14	holiday	shabbat	Shabbat Nachamu
+DI	2027-08-18	holiday	minor	Tu B’Av
+DI	2027-08-21	parashat		Parashat Eikev
+DI	2027-08-28	parashat		Parashat Re’eh
+DI	2027-09-02	roshchodesh		Rosh Chodesh Elul
+DI	2027-09-03	holiday	minor	Rosh Hashana LaBehemot
+DI	2027-09-03	roshchodesh		Rosh Chodesh Elul
+DI	2027-09-04	parashat		Parashat Shoftim
+DI	2027-09-11	parashat		Parashat Ki Teitzei
+DI	2027-09-18	parashat		Parashat Ki Tavo
+DI	2027-09-25	parashat		Parashat Nitzavim-Vayeilech
+DI	2027-09-25	holiday	minor	Leil Selichot
+DI	2027-10-01	holiday	major	Erev Rosh Hashana
+DI	2027-10-02	holiday	major	Rosh Hashana 5788
+DI	2027-10-03	holiday	major	Rosh Hashana II
+DI	2027-10-04	holiday	fast	Tzom Gedaliah
+DI	2027-10-09	parashat		Parashat Ha’azinu
+DI	2027-10-09	holiday	shabbat	Shabbat Shuva
+DI	2027-10-10	holiday	major	Erev Yom Kippur
+DI	2027-10-11	holiday	major	Yom Kippur
+DI	2027-10-15	holiday	major	Erev Sukkot
+DI	2027-10-16	holiday	major	Sukkot I
+DI	2027-10-17	holiday	major	Sukkot II
+DI	2027-10-18	holiday	major	Sukkot III (CH’’M)
+DI	2027-10-19	holiday	major	Sukkot IV (CH’’M)
+DI	2027-10-20	holiday	major	Sukkot V (CH’’M)
+DI	2027-10-21	holiday	major	Sukkot VI (CH’’M)
+DI	2027-10-22	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2027-10-23	holiday	major	Shmini Atzeret
+DI	2027-10-24	holiday	major	Simchat Torah
+DI	2027-10-25	holiday	modern	Swords of Iron War Memorial Day
+DI	2027-10-30	parashat		Parashat Bereshit
+DI	2027-10-31	roshchodesh		Rosh Chodesh Cheshvan
+DI	2027-11-01	roshchodesh		Rosh Chodesh Cheshvan
+DI	2027-11-06	parashat		Parashat Noach
+DI	2027-11-13	parashat		Parashat Lech-Lecha
+DI	2027-11-20	parashat		Parashat Vayera
+DI	2027-11-27	parashat		Parashat Chayei Sara
+DI	2027-11-29	holiday	modern	Sigd
+DI	2027-11-30	roshchodesh		Rosh Chodesh Kislev
+DI	2027-12-01	roshchodesh		Rosh Chodesh Kislev
+DI	2027-12-04	parashat		Parashat Toldot
+DI	2027-12-11	parashat		Parashat Vayetzei
+DI	2027-12-18	parashat		Parashat Vayishlach
+DI	2027-12-24	holiday	major	Chanukah: 1 Candle
+DI	2027-12-25	parashat		Parashat Vayeshev
+DI	2027-12-25	holiday	major	Chanukah: 2 Candles
+DI	2027-12-26	holiday	major	Chanukah: 3 Candles
+DI	2027-12-27	holiday	major	Chanukah: 4 Candles
+DI	2027-12-28	holiday	major	Chanukah: 5 Candles
+DI	2027-12-29	holiday	major	Chanukah: 6 Candles
+DI	2027-12-30	holiday	minor	Chag HaBanot
+DI	2027-12-30	roshchodesh		Rosh Chodesh Tevet
+DI	2027-12-30	holiday	major	Chanukah: 7 Candles
+DI	2027-12-31	roshchodesh		Rosh Chodesh Tevet
+DI	2027-12-31	holiday	major	Chanukah: 8 Candles
+IL	2027-01-02	parashat		Parashat Shemot
+IL	2027-01-09	parashat		Parashat Vaera
+IL	2027-01-09	roshchodesh		Rosh Chodesh Sh’vat
+IL	2027-01-16	parashat		Parashat Bo
+IL	2027-01-23	parashat		Parashat Beshalach
+IL	2027-01-23	holiday	shabbat	Shabbat Shirah
+IL	2027-01-23	holiday	minor	Tu BiShvat
+IL	2027-01-30	parashat		Parashat Yitro
+IL	2027-02-06	parashat		Parashat Mishpatim
+IL	2027-02-07	holiday	modern	Family Day
+IL	2027-02-07	roshchodesh		Rosh Chodesh Adar I
+IL	2027-02-08	roshchodesh		Rosh Chodesh Adar I
+IL	2027-02-13	parashat		Parashat Terumah
+IL	2027-02-20	parashat		Parashat Tetzaveh
+IL	2027-02-21	holiday	minor	Purim Katan
+IL	2027-02-22	holiday	minor	Shushan Purim Katan
+IL	2027-02-27	parashat		Parashat Ki Tisa
+IL	2027-03-06	parashat		Parashat Vayakhel
+IL	2027-03-06	holiday	shabbat	Shabbat Shekalim
+IL	2027-03-09	roshchodesh		Rosh Chodesh Adar II
+IL	2027-03-10	roshchodesh		Rosh Chodesh Adar II
+IL	2027-03-13	parashat		Parashat Pekudei
+IL	2027-03-20	parashat		Parashat Vayikra
+IL	2027-03-20	holiday	shabbat	Shabbat Zachor
+IL	2027-03-22	holiday	fast	Ta’anit Esther
+IL	2027-03-22	holiday	major	Erev Purim
+IL	2027-03-23	holiday	major	Purim
+IL	2027-03-24	holiday	minor	Shushan Purim
+IL	2027-03-27	parashat		Parashat Tzav
+IL	2027-03-27	holiday	shabbat	Shabbat Parah
+IL	2027-04-03	parashat		Parashat Shmini
+IL	2027-04-03	holiday	shabbat	Shabbat HaChodesh
+IL	2027-04-08	roshchodesh		Rosh Chodesh Nisan
+IL	2027-04-10	parashat		Parashat Tazria
+IL	2027-04-17	parashat		Parashat Metzora
+IL	2027-04-17	holiday	shabbat	Shabbat HaGadol
+IL	2027-04-17	holiday	modern	Yom HaAliyah
+IL	2027-04-21	holiday	fast	Ta’anit Bechorot
+IL	2027-04-21	holiday	major	Erev Pesach
+IL	2027-04-22	holiday	major	Pesach I
+IL	2027-04-23	holiday	major	Pesach II (CH’’M)
+IL	2027-04-23	omer		1st day of the Omer
+IL	2027-04-24	holiday	major	Pesach III (CH’’M)
+IL	2027-04-24	omer		2nd day of the Omer
+IL	2027-04-25	holiday	major	Pesach IV (CH’’M)
+IL	2027-04-25	omer		3rd day of the Omer
+IL	2027-04-26	holiday	major	Pesach V (CH’’M)
+IL	2027-04-26	omer		4th day of the Omer
+IL	2027-04-27	holiday	major	Pesach VI (CH’’M)
+IL	2027-04-27	omer		5th day of the Omer
+IL	2027-04-28	holiday	major	Pesach VII
+IL	2027-04-28	omer		6th day of the Omer
+IL	2027-04-29	omer		7th day of the Omer
+IL	2027-04-30	omer		8th day of the Omer
+IL	2027-05-01	parashat		Parashat Achrei Mot
+IL	2027-05-01	omer		9th day of the Omer
+IL	2027-05-02	omer		10th day of the Omer
+IL	2027-05-03	omer		11th day of the Omer
+IL	2027-05-04	holiday	modern	Yom HaShoah
+IL	2027-05-04	omer		12th day of the Omer
+IL	2027-05-05	omer		13th day of the Omer
+IL	2027-05-06	omer		14th day of the Omer
+IL	2027-05-07	roshchodesh		Rosh Chodesh Iyyar
+IL	2027-05-07	omer		15th day of the Omer
+IL	2027-05-08	parashat		Parashat Kedoshim
+IL	2027-05-08	roshchodesh		Rosh Chodesh Iyyar
+IL	2027-05-08	omer		16th day of the Omer
+IL	2027-05-09	omer		17th day of the Omer
+IL	2027-05-10	omer		18th day of the Omer
+IL	2027-05-11	holiday	modern	Yom HaZikaron
+IL	2027-05-11	omer		19th day of the Omer
+IL	2027-05-12	holiday	modern	Yom HaAtzma’ut
+IL	2027-05-12	omer		20th day of the Omer
+IL	2027-05-13	omer		21st day of the Omer
+IL	2027-05-14	omer		22nd day of the Omer
+IL	2027-05-15	parashat		Parashat Emor
+IL	2027-05-15	omer		23rd day of the Omer
+IL	2027-05-16	omer		24th day of the Omer
+IL	2027-05-17	holiday	modern	Herzl Day
+IL	2027-05-17	omer		25th day of the Omer
+IL	2027-05-18	omer		26th day of the Omer
+IL	2027-05-19	omer		27th day of the Omer
+IL	2027-05-20	omer		28th day of the Omer
+IL	2027-05-21	holiday	minor	Pesach Sheni
+IL	2027-05-21	omer		29th day of the Omer
+IL	2027-05-22	parashat		Parashat Behar
+IL	2027-05-22	omer		30th day of the Omer
+IL	2027-05-23	omer		31st day of the Omer
+IL	2027-05-24	omer		32nd day of the Omer
+IL	2027-05-25	holiday	minor	Lag BaOmer
+IL	2027-05-25	omer		33rd day of the Omer
+IL	2027-05-26	omer		34th day of the Omer
+IL	2027-05-27	omer		35th day of the Omer
+IL	2027-05-28	omer		36th day of the Omer
+IL	2027-05-29	parashat		Parashat Bechukotai
+IL	2027-05-29	omer		37th day of the Omer
+IL	2027-05-30	omer		38th day of the Omer
+IL	2027-05-31	omer		39th day of the Omer
+IL	2027-06-01	omer		40th day of the Omer
+IL	2027-06-02	omer		41st day of the Omer
+IL	2027-06-03	omer		42nd day of the Omer
+IL	2027-06-04	holiday	modern	Yom Yerushalayim
+IL	2027-06-04	omer		43rd day of the Omer
+IL	2027-06-05	parashat		Parashat Bamidbar
+IL	2027-06-05	omer		44th day of the Omer
+IL	2027-06-06	roshchodesh		Rosh Chodesh Sivan
+IL	2027-06-06	omer		45th day of the Omer
+IL	2027-06-07	omer		46th day of the Omer
+IL	2027-06-08	omer		47th day of the Omer
+IL	2027-06-09	omer		48th day of the Omer
+IL	2027-06-10	omer		49th day of the Omer
+IL	2027-06-10	holiday	major	Erev Shavuot
+IL	2027-06-11	holiday	major	Shavuot
+IL	2027-06-12	parashat		Parashat Nasso
+IL	2027-06-19	parashat		Parashat Beha’alotcha
+IL	2027-06-26	parashat		Parashat Sh’lach
+IL	2027-07-03	parashat		Parashat Korach
+IL	2027-07-05	roshchodesh		Rosh Chodesh Tamuz
+IL	2027-07-06	roshchodesh		Rosh Chodesh Tamuz
+IL	2027-07-10	parashat		Parashat Chukat
+IL	2027-07-17	parashat		Parashat Balak
+IL	2027-07-22	holiday	fast	Tzom Tammuz
+IL	2027-07-24	parashat		Parashat Pinchas
+IL	2027-07-31	parashat		Parashat Matot-Masei
+IL	2027-08-03	holiday	modern	Jabotinsky Day
+IL	2027-08-04	roshchodesh		Rosh Chodesh Av
+IL	2027-08-07	parashat		Parashat Devarim
+IL	2027-08-07	holiday	shabbat	Shabbat Chazon
+IL	2027-08-11	holiday	major	Erev Tish’a B’Av
+IL	2027-08-12	holiday	major	Tish’a B’Av
+IL	2027-08-14	parashat		Parashat Vaetchanan
+IL	2027-08-14	holiday	shabbat	Shabbat Nachamu
+IL	2027-08-18	holiday	minor	Tu B’Av
+IL	2027-08-21	parashat		Parashat Eikev
+IL	2027-08-28	parashat		Parashat Re’eh
+IL	2027-09-02	roshchodesh		Rosh Chodesh Elul
+IL	2027-09-03	holiday	minor	Rosh Hashana LaBehemot
+IL	2027-09-03	roshchodesh		Rosh Chodesh Elul
+IL	2027-09-04	parashat		Parashat Shoftim
+IL	2027-09-11	parashat		Parashat Ki Teitzei
+IL	2027-09-18	parashat		Parashat Ki Tavo
+IL	2027-09-25	parashat		Parashat Nitzavim-Vayeilech
+IL	2027-09-25	holiday	minor	Leil Selichot
+IL	2027-10-01	holiday	major	Erev Rosh Hashana
+IL	2027-10-02	holiday	major	Rosh Hashana 5788
+IL	2027-10-03	holiday	major	Rosh Hashana II
+IL	2027-10-04	holiday	fast	Tzom Gedaliah
+IL	2027-10-09	parashat		Parashat Ha’azinu
+IL	2027-10-09	holiday	shabbat	Shabbat Shuva
+IL	2027-10-10	holiday	major	Erev Yom Kippur
+IL	2027-10-11	holiday	major	Yom Kippur
+IL	2027-10-15	holiday	major	Erev Sukkot
+IL	2027-10-16	holiday	major	Sukkot I
+IL	2027-10-17	holiday	major	Sukkot II (CH’’M)
+IL	2027-10-18	holiday	major	Sukkot III (CH’’M)
+IL	2027-10-19	holiday	major	Sukkot IV (CH’’M)
+IL	2027-10-20	holiday	major	Sukkot V (CH’’M)
+IL	2027-10-21	holiday	major	Sukkot VI (CH’’M)
+IL	2027-10-22	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2027-10-23	holiday	major	Shmini Atzeret
+IL	2027-10-25	holiday	modern	Swords of Iron War Memorial Day
+IL	2027-10-30	parashat		Parashat Bereshit
+IL	2027-10-31	roshchodesh		Rosh Chodesh Cheshvan
+IL	2027-11-01	roshchodesh		Rosh Chodesh Cheshvan
+IL	2027-11-06	parashat		Parashat Noach
+IL	2027-11-07	holiday	modern	Yom HaAliyah School Observance
+IL	2027-11-11	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2027-11-13	parashat		Parashat Lech-Lecha
+IL	2027-11-20	parashat		Parashat Vayera
+IL	2027-11-27	parashat		Parashat Chayei Sara
+IL	2027-11-29	holiday	modern	Sigd
+IL	2027-11-30	roshchodesh		Rosh Chodesh Kislev
+IL	2027-12-01	roshchodesh		Rosh Chodesh Kislev
+IL	2027-12-04	parashat		Parashat Toldot
+IL	2027-12-06	holiday	modern	Ben-Gurion Day
+IL	2027-12-11	parashat		Parashat Vayetzei
+IL	2027-12-18	parashat		Parashat Vayishlach
+IL	2027-12-24	holiday	major	Chanukah: 1 Candle
+IL	2027-12-25	parashat		Parashat Vayeshev
+IL	2027-12-25	holiday	major	Chanukah: 2 Candles
+IL	2027-12-26	holiday	major	Chanukah: 3 Candles
+IL	2027-12-27	holiday	major	Chanukah: 4 Candles
+IL	2027-12-28	holiday	major	Chanukah: 5 Candles
+IL	2027-12-29	holiday	major	Chanukah: 6 Candles
+IL	2027-12-30	holiday	minor	Chag HaBanot
+IL	2027-12-30	roshchodesh		Rosh Chodesh Tevet
+IL	2027-12-30	holiday	major	Chanukah: 7 Candles
+IL	2027-12-31	roshchodesh		Rosh Chodesh Tevet
+IL	2027-12-31	holiday	major	Chanukah: 8 Candles
+DI	2028-01-01	parashat		Parashat Miketz
+DI	2028-01-01	holiday	major	Chanukah: 8th Day
+DI	2028-01-08	parashat		Parashat Vayigash
+DI	2028-01-09	holiday	fast	Asara B’Tevet
+DI	2028-01-15	parashat		Parashat Vayechi
+DI	2028-01-22	parashat		Parashat Shemot
+DI	2028-01-29	parashat		Parashat Vaera
+DI	2028-01-29	roshchodesh		Rosh Chodesh Sh’vat
+DI	2028-02-05	parashat		Parashat Bo
+DI	2028-02-12	parashat		Parashat Beshalach
+DI	2028-02-12	holiday	shabbat	Shabbat Shirah
+DI	2028-02-12	holiday	minor	Tu BiShvat
+DI	2028-02-19	parashat		Parashat Yitro
+DI	2028-02-26	parashat		Parashat Mishpatim
+DI	2028-02-26	holiday	shabbat	Shabbat Shekalim
+DI	2028-02-27	roshchodesh		Rosh Chodesh Adar
+DI	2028-02-28	roshchodesh		Rosh Chodesh Adar
+DI	2028-03-04	parashat		Parashat Terumah
+DI	2028-03-09	holiday	fast	Ta’anit Esther
+DI	2028-03-11	parashat		Parashat Tetzaveh
+DI	2028-03-11	holiday	shabbat	Shabbat Zachor
+DI	2028-03-11	holiday	major	Erev Purim
+DI	2028-03-12	holiday	major	Purim
+DI	2028-03-13	holiday	minor	Shushan Purim
+DI	2028-03-18	parashat		Parashat Ki Tisa
+DI	2028-03-18	holiday	shabbat	Shabbat Parah
+DI	2028-03-25	parashat		Parashat Vayakhel-Pekudei
+DI	2028-03-25	holiday	shabbat	Shabbat HaChodesh
+DI	2028-03-28	roshchodesh		Rosh Chodesh Nisan
+DI	2028-04-01	parashat		Parashat Vayikra
+DI	2028-04-06	holiday	modern	Yom HaAliyah
+DI	2028-04-08	parashat		Parashat Tzav
+DI	2028-04-08	holiday	shabbat	Shabbat HaGadol
+DI	2028-04-10	holiday	fast	Ta’anit Bechorot
+DI	2028-04-10	holiday	major	Erev Pesach
+DI	2028-04-11	holiday	major	Pesach I
+DI	2028-04-12	holiday	major	Pesach II
+DI	2028-04-12	omer		1st day of the Omer
+DI	2028-04-13	holiday	major	Pesach III (CH’’M)
+DI	2028-04-13	omer		2nd day of the Omer
+DI	2028-04-14	holiday	major	Pesach IV (CH’’M)
+DI	2028-04-14	omer		3rd day of the Omer
+DI	2028-04-15	holiday	major	Pesach V (CH’’M)
+DI	2028-04-15	omer		4th day of the Omer
+DI	2028-04-16	holiday	major	Pesach VI (CH’’M)
+DI	2028-04-16	omer		5th day of the Omer
+DI	2028-04-17	holiday	major	Pesach VII
+DI	2028-04-17	omer		6th day of the Omer
+DI	2028-04-18	holiday	major	Pesach VIII
+DI	2028-04-18	omer		7th day of the Omer
+DI	2028-04-19	omer		8th day of the Omer
+DI	2028-04-20	omer		9th day of the Omer
+DI	2028-04-21	omer		10th day of the Omer
+DI	2028-04-22	parashat		Parashat Shmini
+DI	2028-04-22	omer		11th day of the Omer
+DI	2028-04-23	omer		12th day of the Omer
+DI	2028-04-24	holiday	modern	Yom HaShoah
+DI	2028-04-24	omer		13th day of the Omer
+DI	2028-04-25	omer		14th day of the Omer
+DI	2028-04-26	roshchodesh		Rosh Chodesh Iyyar
+DI	2028-04-26	omer		15th day of the Omer
+DI	2028-04-27	roshchodesh		Rosh Chodesh Iyyar
+DI	2028-04-27	omer		16th day of the Omer
+DI	2028-04-28	omer		17th day of the Omer
+DI	2028-04-29	parashat		Parashat Tazria-Metzora
+DI	2028-04-29	omer		18th day of the Omer
+DI	2028-04-30	omer		19th day of the Omer
+DI	2028-05-01	holiday	modern	Yom HaZikaron
+DI	2028-05-01	omer		20th day of the Omer
+DI	2028-05-02	holiday	modern	Yom HaAtzma’ut
+DI	2028-05-02	omer		21st day of the Omer
+DI	2028-05-03	omer		22nd day of the Omer
+DI	2028-05-04	omer		23rd day of the Omer
+DI	2028-05-05	omer		24th day of the Omer
+DI	2028-05-06	parashat		Parashat Achrei Mot-Kedoshim
+DI	2028-05-06	omer		25th day of the Omer
+DI	2028-05-07	omer		26th day of the Omer
+DI	2028-05-08	omer		27th day of the Omer
+DI	2028-05-09	omer		28th day of the Omer
+DI	2028-05-10	holiday	minor	Pesach Sheni
+DI	2028-05-10	omer		29th day of the Omer
+DI	2028-05-11	omer		30th day of the Omer
+DI	2028-05-12	omer		31st day of the Omer
+DI	2028-05-13	parashat		Parashat Emor
+DI	2028-05-13	omer		32nd day of the Omer
+DI	2028-05-14	holiday	minor	Lag BaOmer
+DI	2028-05-14	omer		33rd day of the Omer
+DI	2028-05-15	omer		34th day of the Omer
+DI	2028-05-16	omer		35th day of the Omer
+DI	2028-05-17	omer		36th day of the Omer
+DI	2028-05-18	omer		37th day of the Omer
+DI	2028-05-19	omer		38th day of the Omer
+DI	2028-05-20	parashat		Parashat Behar-Bechukotai
+DI	2028-05-20	omer		39th day of the Omer
+DI	2028-05-21	omer		40th day of the Omer
+DI	2028-05-22	omer		41st day of the Omer
+DI	2028-05-23	omer		42nd day of the Omer
+DI	2028-05-24	holiday	modern	Yom Yerushalayim
+DI	2028-05-24	omer		43rd day of the Omer
+DI	2028-05-25	omer		44th day of the Omer
+DI	2028-05-26	roshchodesh		Rosh Chodesh Sivan
+DI	2028-05-26	omer		45th day of the Omer
+DI	2028-05-27	parashat		Parashat Bamidbar
+DI	2028-05-27	omer		46th day of the Omer
+DI	2028-05-28	omer		47th day of the Omer
+DI	2028-05-29	omer		48th day of the Omer
+DI	2028-05-30	omer		49th day of the Omer
+DI	2028-05-30	holiday	major	Erev Shavuot
+DI	2028-05-31	holiday	major	Shavuot I
+DI	2028-06-01	holiday	major	Shavuot II
+DI	2028-06-03	parashat		Parashat Nasso
+DI	2028-06-10	parashat		Parashat Beha’alotcha
+DI	2028-06-17	parashat		Parashat Sh’lach
+DI	2028-06-24	parashat		Parashat Korach
+DI	2028-06-24	roshchodesh		Rosh Chodesh Tamuz
+DI	2028-06-25	roshchodesh		Rosh Chodesh Tamuz
+DI	2028-07-01	parashat		Parashat Chukat
+DI	2028-07-08	parashat		Parashat Balak
+DI	2028-07-11	holiday	fast	Tzom Tammuz
+DI	2028-07-15	parashat		Parashat Pinchas
+DI	2028-07-22	parashat		Parashat Matot-Masei
+DI	2028-07-24	roshchodesh		Rosh Chodesh Av
+DI	2028-07-29	parashat		Parashat Devarim
+DI	2028-07-29	holiday	shabbat	Shabbat Chazon
+DI	2028-07-31	holiday	major	Erev Tish’a B’Av
+DI	2028-08-01	holiday	major	Tish’a B’Av
+DI	2028-08-05	parashat		Parashat Vaetchanan
+DI	2028-08-05	holiday	shabbat	Shabbat Nachamu
+DI	2028-08-07	holiday	minor	Tu B’Av
+DI	2028-08-12	parashat		Parashat Eikev
+DI	2028-08-19	parashat		Parashat Re’eh
+DI	2028-08-22	roshchodesh		Rosh Chodesh Elul
+DI	2028-08-23	holiday	minor	Rosh Hashana LaBehemot
+DI	2028-08-23	roshchodesh		Rosh Chodesh Elul
+DI	2028-08-26	parashat		Parashat Shoftim
+DI	2028-09-02	parashat		Parashat Ki Teitzei
+DI	2028-09-09	parashat		Parashat Ki Tavo
+DI	2028-09-16	parashat		Parashat Nitzavim-Vayeilech
+DI	2028-09-16	holiday	minor	Leil Selichot
+DI	2028-09-20	holiday	major	Erev Rosh Hashana
+DI	2028-09-21	holiday	major	Rosh Hashana 5789
+DI	2028-09-22	holiday	major	Rosh Hashana II
+DI	2028-09-23	parashat		Parashat Ha’azinu
+DI	2028-09-23	holiday	shabbat	Shabbat Shuva
+DI	2028-09-24	holiday	fast	Tzom Gedaliah
+DI	2028-09-29	holiday	major	Erev Yom Kippur
+DI	2028-09-30	holiday	major	Yom Kippur
+DI	2028-10-04	holiday	major	Erev Sukkot
+DI	2028-10-05	holiday	major	Sukkot I
+DI	2028-10-06	holiday	major	Sukkot II
+DI	2028-10-07	holiday	major	Sukkot III (CH’’M)
+DI	2028-10-08	holiday	major	Sukkot IV (CH’’M)
+DI	2028-10-09	holiday	major	Sukkot V (CH’’M)
+DI	2028-10-10	holiday	major	Sukkot VI (CH’’M)
+DI	2028-10-11	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2028-10-12	holiday	major	Shmini Atzeret
+DI	2028-10-13	holiday	major	Simchat Torah
+DI	2028-10-14	parashat		Parashat Bereshit
+DI	2028-10-15	holiday	modern	Swords of Iron War Memorial Day
+DI	2028-10-20	roshchodesh		Rosh Chodesh Cheshvan
+DI	2028-10-21	parashat		Parashat Noach
+DI	2028-10-21	roshchodesh		Rosh Chodesh Cheshvan
+DI	2028-10-28	parashat		Parashat Lech-Lecha
+DI	2028-11-04	parashat		Parashat Vayera
+DI	2028-11-11	parashat		Parashat Chayei Sara
+DI	2028-11-16	holiday	modern	Sigd
+DI	2028-11-18	parashat		Parashat Toldot
+DI	2028-11-19	roshchodesh		Rosh Chodesh Kislev
+DI	2028-11-25	parashat		Parashat Vayetzei
+DI	2028-12-02	parashat		Parashat Vayishlach
+DI	2028-12-09	parashat		Parashat Vayeshev
+DI	2028-12-12	holiday	major	Chanukah: 1 Candle
+DI	2028-12-13	holiday	major	Chanukah: 2 Candles
+DI	2028-12-14	holiday	major	Chanukah: 3 Candles
+DI	2028-12-15	holiday	major	Chanukah: 4 Candles
+DI	2028-12-16	parashat		Parashat Miketz
+DI	2028-12-16	holiday	major	Chanukah: 5 Candles
+DI	2028-12-17	holiday	major	Chanukah: 6 Candles
+DI	2028-12-18	holiday	minor	Chag HaBanot
+DI	2028-12-18	roshchodesh		Rosh Chodesh Tevet
+DI	2028-12-18	holiday	major	Chanukah: 7 Candles
+DI	2028-12-19	roshchodesh		Rosh Chodesh Tevet
+DI	2028-12-19	holiday	major	Chanukah: 8 Candles
+DI	2028-12-20	holiday	major	Chanukah: 8th Day
+DI	2028-12-23	parashat		Parashat Vayigash
+DI	2028-12-28	holiday	fast	Asara B’Tevet
+DI	2028-12-30	parashat		Parashat Vayechi
+IL	2028-01-01	parashat		Parashat Miketz
+IL	2028-01-01	holiday	major	Chanukah: 8th Day
+IL	2028-01-08	parashat		Parashat Vayigash
+IL	2028-01-09	holiday	fast	Asara B’Tevet
+IL	2028-01-15	parashat		Parashat Vayechi
+IL	2028-01-20	holiday	modern	Hebrew Language Day
+IL	2028-01-22	parashat		Parashat Shemot
+IL	2028-01-29	parashat		Parashat Vaera
+IL	2028-01-29	roshchodesh		Rosh Chodesh Sh’vat
+IL	2028-02-05	parashat		Parashat Bo
+IL	2028-02-12	parashat		Parashat Beshalach
+IL	2028-02-12	holiday	shabbat	Shabbat Shirah
+IL	2028-02-12	holiday	minor	Tu BiShvat
+IL	2028-02-19	parashat		Parashat Yitro
+IL	2028-02-26	parashat		Parashat Mishpatim
+IL	2028-02-26	holiday	shabbat	Shabbat Shekalim
+IL	2028-02-27	holiday	modern	Family Day
+IL	2028-02-27	roshchodesh		Rosh Chodesh Adar
+IL	2028-02-28	roshchodesh		Rosh Chodesh Adar
+IL	2028-03-04	parashat		Parashat Terumah
+IL	2028-03-09	holiday	fast	Ta’anit Esther
+IL	2028-03-11	parashat		Parashat Tetzaveh
+IL	2028-03-11	holiday	shabbat	Shabbat Zachor
+IL	2028-03-11	holiday	major	Erev Purim
+IL	2028-03-12	holiday	major	Purim
+IL	2028-03-13	holiday	minor	Shushan Purim
+IL	2028-03-18	parashat		Parashat Ki Tisa
+IL	2028-03-18	holiday	shabbat	Shabbat Parah
+IL	2028-03-25	parashat		Parashat Vayakhel-Pekudei
+IL	2028-03-25	holiday	shabbat	Shabbat HaChodesh
+IL	2028-03-28	roshchodesh		Rosh Chodesh Nisan
+IL	2028-04-01	parashat		Parashat Vayikra
+IL	2028-04-06	holiday	modern	Yom HaAliyah
+IL	2028-04-08	parashat		Parashat Tzav
+IL	2028-04-08	holiday	shabbat	Shabbat HaGadol
+IL	2028-04-10	holiday	fast	Ta’anit Bechorot
+IL	2028-04-10	holiday	major	Erev Pesach
+IL	2028-04-11	holiday	major	Pesach I
+IL	2028-04-12	holiday	major	Pesach II (CH’’M)
+IL	2028-04-12	omer		1st day of the Omer
+IL	2028-04-13	holiday	major	Pesach III (CH’’M)
+IL	2028-04-13	omer		2nd day of the Omer
+IL	2028-04-14	holiday	major	Pesach IV (CH’’M)
+IL	2028-04-14	omer		3rd day of the Omer
+IL	2028-04-15	holiday	major	Pesach V (CH’’M)
+IL	2028-04-15	omer		4th day of the Omer
+IL	2028-04-16	holiday	major	Pesach VI (CH’’M)
+IL	2028-04-16	omer		5th day of the Omer
+IL	2028-04-17	holiday	major	Pesach VII
+IL	2028-04-17	omer		6th day of the Omer
+IL	2028-04-18	omer		7th day of the Omer
+IL	2028-04-19	omer		8th day of the Omer
+IL	2028-04-20	omer		9th day of the Omer
+IL	2028-04-21	omer		10th day of the Omer
+IL	2028-04-22	parashat		Parashat Shmini
+IL	2028-04-22	omer		11th day of the Omer
+IL	2028-04-23	omer		12th day of the Omer
+IL	2028-04-24	holiday	modern	Yom HaShoah
+IL	2028-04-24	omer		13th day of the Omer
+IL	2028-04-25	omer		14th day of the Omer
+IL	2028-04-26	roshchodesh		Rosh Chodesh Iyyar
+IL	2028-04-26	omer		15th day of the Omer
+IL	2028-04-27	roshchodesh		Rosh Chodesh Iyyar
+IL	2028-04-27	omer		16th day of the Omer
+IL	2028-04-28	omer		17th day of the Omer
+IL	2028-04-29	parashat		Parashat Tazria-Metzora
+IL	2028-04-29	omer		18th day of the Omer
+IL	2028-04-30	omer		19th day of the Omer
+IL	2028-05-01	holiday	modern	Yom HaZikaron
+IL	2028-05-01	omer		20th day of the Omer
+IL	2028-05-02	holiday	modern	Yom HaAtzma’ut
+IL	2028-05-02	omer		21st day of the Omer
+IL	2028-05-03	omer		22nd day of the Omer
+IL	2028-05-04	omer		23rd day of the Omer
+IL	2028-05-05	omer		24th day of the Omer
+IL	2028-05-06	parashat		Parashat Achrei Mot-Kedoshim
+IL	2028-05-06	omer		25th day of the Omer
+IL	2028-05-07	holiday	modern	Herzl Day
+IL	2028-05-07	omer		26th day of the Omer
+IL	2028-05-08	omer		27th day of the Omer
+IL	2028-05-09	omer		28th day of the Omer
+IL	2028-05-10	holiday	minor	Pesach Sheni
+IL	2028-05-10	omer		29th day of the Omer
+IL	2028-05-11	omer		30th day of the Omer
+IL	2028-05-12	omer		31st day of the Omer
+IL	2028-05-13	parashat		Parashat Emor
+IL	2028-05-13	omer		32nd day of the Omer
+IL	2028-05-14	holiday	minor	Lag BaOmer
+IL	2028-05-14	omer		33rd day of the Omer
+IL	2028-05-15	omer		34th day of the Omer
+IL	2028-05-16	omer		35th day of the Omer
+IL	2028-05-17	omer		36th day of the Omer
+IL	2028-05-18	omer		37th day of the Omer
+IL	2028-05-19	omer		38th day of the Omer
+IL	2028-05-20	parashat		Parashat Behar-Bechukotai
+IL	2028-05-20	omer		39th day of the Omer
+IL	2028-05-21	omer		40th day of the Omer
+IL	2028-05-22	omer		41st day of the Omer
+IL	2028-05-23	omer		42nd day of the Omer
+IL	2028-05-24	holiday	modern	Yom Yerushalayim
+IL	2028-05-24	omer		43rd day of the Omer
+IL	2028-05-25	omer		44th day of the Omer
+IL	2028-05-26	roshchodesh		Rosh Chodesh Sivan
+IL	2028-05-26	omer		45th day of the Omer
+IL	2028-05-27	parashat		Parashat Bamidbar
+IL	2028-05-27	omer		46th day of the Omer
+IL	2028-05-28	omer		47th day of the Omer
+IL	2028-05-29	omer		48th day of the Omer
+IL	2028-05-30	omer		49th day of the Omer
+IL	2028-05-30	holiday	major	Erev Shavuot
+IL	2028-05-31	holiday	major	Shavuot
+IL	2028-06-03	parashat		Parashat Nasso
+IL	2028-06-10	parashat		Parashat Beha’alotcha
+IL	2028-06-17	parashat		Parashat Sh’lach
+IL	2028-06-24	parashat		Parashat Korach
+IL	2028-06-24	roshchodesh		Rosh Chodesh Tamuz
+IL	2028-06-25	roshchodesh		Rosh Chodesh Tamuz
+IL	2028-07-01	parashat		Parashat Chukat
+IL	2028-07-08	parashat		Parashat Balak
+IL	2028-07-11	holiday	fast	Tzom Tammuz
+IL	2028-07-15	parashat		Parashat Pinchas
+IL	2028-07-22	parashat		Parashat Matot-Masei
+IL	2028-07-23	holiday	modern	Jabotinsky Day
+IL	2028-07-24	roshchodesh		Rosh Chodesh Av
+IL	2028-07-29	parashat		Parashat Devarim
+IL	2028-07-29	holiday	shabbat	Shabbat Chazon
+IL	2028-07-31	holiday	major	Erev Tish’a B’Av
+IL	2028-08-01	holiday	major	Tish’a B’Av
+IL	2028-08-05	parashat		Parashat Vaetchanan
+IL	2028-08-05	holiday	shabbat	Shabbat Nachamu
+IL	2028-08-07	holiday	minor	Tu B’Av
+IL	2028-08-12	parashat		Parashat Eikev
+IL	2028-08-19	parashat		Parashat Re’eh
+IL	2028-08-22	roshchodesh		Rosh Chodesh Elul
+IL	2028-08-23	holiday	minor	Rosh Hashana LaBehemot
+IL	2028-08-23	roshchodesh		Rosh Chodesh Elul
+IL	2028-08-26	parashat		Parashat Shoftim
+IL	2028-09-02	parashat		Parashat Ki Teitzei
+IL	2028-09-09	parashat		Parashat Ki Tavo
+IL	2028-09-16	parashat		Parashat Nitzavim-Vayeilech
+IL	2028-09-16	holiday	minor	Leil Selichot
+IL	2028-09-20	holiday	major	Erev Rosh Hashana
+IL	2028-09-21	holiday	major	Rosh Hashana 5789
+IL	2028-09-22	holiday	major	Rosh Hashana II
+IL	2028-09-23	parashat		Parashat Ha’azinu
+IL	2028-09-23	holiday	shabbat	Shabbat Shuva
+IL	2028-09-24	holiday	fast	Tzom Gedaliah
+IL	2028-09-29	holiday	major	Erev Yom Kippur
+IL	2028-09-30	holiday	major	Yom Kippur
+IL	2028-10-04	holiday	major	Erev Sukkot
+IL	2028-10-05	holiday	major	Sukkot I
+IL	2028-10-06	holiday	major	Sukkot II (CH’’M)
+IL	2028-10-07	holiday	major	Sukkot III (CH’’M)
+IL	2028-10-08	holiday	major	Sukkot IV (CH’’M)
+IL	2028-10-09	holiday	major	Sukkot V (CH’’M)
+IL	2028-10-10	holiday	major	Sukkot VI (CH’’M)
+IL	2028-10-11	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2028-10-12	holiday	major	Shmini Atzeret
+IL	2028-10-14	parashat		Parashat Bereshit
+IL	2028-10-15	holiday	modern	Swords of Iron War Memorial Day
+IL	2028-10-20	roshchodesh		Rosh Chodesh Cheshvan
+IL	2028-10-21	parashat		Parashat Noach
+IL	2028-10-21	roshchodesh		Rosh Chodesh Cheshvan
+IL	2028-10-27	holiday	modern	Yom HaAliyah School Observance
+IL	2028-10-28	parashat		Parashat Lech-Lecha
+IL	2028-11-01	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2028-11-04	parashat		Parashat Vayera
+IL	2028-11-11	parashat		Parashat Chayei Sara
+IL	2028-11-16	holiday	modern	Sigd
+IL	2028-11-18	parashat		Parashat Toldot
+IL	2028-11-19	roshchodesh		Rosh Chodesh Kislev
+IL	2028-11-25	parashat		Parashat Vayetzei
+IL	2028-11-26	holiday	modern	Ben-Gurion Day
+IL	2028-12-02	parashat		Parashat Vayishlach
+IL	2028-12-09	parashat		Parashat Vayeshev
+IL	2028-12-12	holiday	major	Chanukah: 1 Candle
+IL	2028-12-13	holiday	major	Chanukah: 2 Candles
+IL	2028-12-14	holiday	major	Chanukah: 3 Candles
+IL	2028-12-15	holiday	major	Chanukah: 4 Candles
+IL	2028-12-16	parashat		Parashat Miketz
+IL	2028-12-16	holiday	major	Chanukah: 5 Candles
+IL	2028-12-17	holiday	major	Chanukah: 6 Candles
+IL	2028-12-18	holiday	minor	Chag HaBanot
+IL	2028-12-18	roshchodesh		Rosh Chodesh Tevet
+IL	2028-12-18	holiday	major	Chanukah: 7 Candles
+IL	2028-12-19	roshchodesh		Rosh Chodesh Tevet
+IL	2028-12-19	holiday	major	Chanukah: 8 Candles
+IL	2028-12-20	holiday	major	Chanukah: 8th Day
+IL	2028-12-23	parashat		Parashat Vayigash
+IL	2028-12-28	holiday	fast	Asara B’Tevet
+IL	2028-12-30	parashat		Parashat Vayechi
+DI	2029-01-06	parashat		Parashat Shemot
+DI	2029-01-13	parashat		Parashat Vaera
+DI	2029-01-17	roshchodesh		Rosh Chodesh Sh’vat
+DI	2029-01-20	parashat		Parashat Bo
+DI	2029-01-27	parashat		Parashat Beshalach
+DI	2029-01-27	holiday	shabbat	Shabbat Shirah
+DI	2029-01-31	holiday	minor	Tu BiShvat
+DI	2029-02-03	parashat		Parashat Yitro
+DI	2029-02-10	parashat		Parashat Mishpatim
+DI	2029-02-10	holiday	shabbat	Shabbat Shekalim
+DI	2029-02-15	roshchodesh		Rosh Chodesh Adar
+DI	2029-02-16	roshchodesh		Rosh Chodesh Adar
+DI	2029-02-17	parashat		Parashat Terumah
+DI	2029-02-24	parashat		Parashat Tetzaveh
+DI	2029-02-24	holiday	shabbat	Shabbat Zachor
+DI	2029-02-28	holiday	fast	Ta’anit Esther
+DI	2029-02-28	holiday	major	Erev Purim
+DI	2029-03-01	holiday	major	Purim
+DI	2029-03-02	holiday	minor	Shushan Purim
+DI	2029-03-03	parashat		Parashat Ki Tisa
+DI	2029-03-10	parashat		Parashat Vayakhel-Pekudei
+DI	2029-03-10	holiday	shabbat	Shabbat Parah
+DI	2029-03-17	parashat		Parashat Vayikra
+DI	2029-03-17	holiday	shabbat	Shabbat HaChodesh
+DI	2029-03-17	roshchodesh		Rosh Chodesh Nisan
+DI	2029-03-24	parashat		Parashat Tzav
+DI	2029-03-24	holiday	shabbat	Shabbat HaGadol
+DI	2029-03-26	holiday	modern	Yom HaAliyah
+DI	2029-03-30	holiday	fast	Ta’anit Bechorot
+DI	2029-03-30	holiday	major	Erev Pesach
+DI	2029-03-31	holiday	major	Pesach I
+DI	2029-04-01	holiday	major	Pesach II
+DI	2029-04-01	omer		1st day of the Omer
+DI	2029-04-02	holiday	major	Pesach III (CH’’M)
+DI	2029-04-02	omer		2nd day of the Omer
+DI	2029-04-03	holiday	major	Pesach IV (CH’’M)
+DI	2029-04-03	omer		3rd day of the Omer
+DI	2029-04-04	holiday	major	Pesach V (CH’’M)
+DI	2029-04-04	omer		4th day of the Omer
+DI	2029-04-05	holiday	major	Pesach VI (CH’’M)
+DI	2029-04-05	omer		5th day of the Omer
+DI	2029-04-06	holiday	major	Pesach VII
+DI	2029-04-06	omer		6th day of the Omer
+DI	2029-04-07	holiday	major	Pesach VIII
+DI	2029-04-07	omer		7th day of the Omer
+DI	2029-04-08	omer		8th day of the Omer
+DI	2029-04-09	omer		9th day of the Omer
+DI	2029-04-10	omer		10th day of the Omer
+DI	2029-04-11	omer		11th day of the Omer
+DI	2029-04-12	holiday	modern	Yom HaShoah
+DI	2029-04-12	omer		12th day of the Omer
+DI	2029-04-13	omer		13th day of the Omer
+DI	2029-04-14	parashat		Parashat Shmini
+DI	2029-04-14	omer		14th day of the Omer
+DI	2029-04-15	roshchodesh		Rosh Chodesh Iyyar
+DI	2029-04-15	omer		15th day of the Omer
+DI	2029-04-16	roshchodesh		Rosh Chodesh Iyyar
+DI	2029-04-16	omer		16th day of the Omer
+DI	2029-04-17	omer		17th day of the Omer
+DI	2029-04-18	holiday	modern	Yom HaZikaron
+DI	2029-04-18	omer		18th day of the Omer
+DI	2029-04-19	holiday	modern	Yom HaAtzma’ut
+DI	2029-04-19	omer		19th day of the Omer
+DI	2029-04-20	omer		20th day of the Omer
+DI	2029-04-21	parashat		Parashat Tazria-Metzora
+DI	2029-04-21	omer		21st day of the Omer
+DI	2029-04-22	omer		22nd day of the Omer
+DI	2029-04-23	omer		23rd day of the Omer
+DI	2029-04-24	omer		24th day of the Omer
+DI	2029-04-25	omer		25th day of the Omer
+DI	2029-04-26	omer		26th day of the Omer
+DI	2029-04-27	omer		27th day of the Omer
+DI	2029-04-28	parashat		Parashat Achrei Mot-Kedoshim
+DI	2029-04-28	omer		28th day of the Omer
+DI	2029-04-29	holiday	minor	Pesach Sheni
+DI	2029-04-29	omer		29th day of the Omer
+DI	2029-04-30	omer		30th day of the Omer
+DI	2029-05-01	omer		31st day of the Omer
+DI	2029-05-02	omer		32nd day of the Omer
+DI	2029-05-03	holiday	minor	Lag BaOmer
+DI	2029-05-03	omer		33rd day of the Omer
+DI	2029-05-04	omer		34th day of the Omer
+DI	2029-05-05	parashat		Parashat Emor
+DI	2029-05-05	omer		35th day of the Omer
+DI	2029-05-06	omer		36th day of the Omer
+DI	2029-05-07	omer		37th day of the Omer
+DI	2029-05-08	omer		38th day of the Omer
+DI	2029-05-09	omer		39th day of the Omer
+DI	2029-05-10	omer		40th day of the Omer
+DI	2029-05-11	omer		41st day of the Omer
+DI	2029-05-12	parashat		Parashat Behar-Bechukotai
+DI	2029-05-12	omer		42nd day of the Omer
+DI	2029-05-13	holiday	modern	Yom Yerushalayim
+DI	2029-05-13	omer		43rd day of the Omer
+DI	2029-05-14	omer		44th day of the Omer
+DI	2029-05-15	roshchodesh		Rosh Chodesh Sivan
+DI	2029-05-15	omer		45th day of the Omer
+DI	2029-05-16	omer		46th day of the Omer
+DI	2029-05-17	omer		47th day of the Omer
+DI	2029-05-18	omer		48th day of the Omer
+DI	2029-05-19	parashat		Parashat Bamidbar
+DI	2029-05-19	omer		49th day of the Omer
+DI	2029-05-19	holiday	major	Erev Shavuot
+DI	2029-05-20	holiday	major	Shavuot I
+DI	2029-05-21	holiday	major	Shavuot II
+DI	2029-05-26	parashat		Parashat Nasso
+DI	2029-06-02	parashat		Parashat Beha’alotcha
+DI	2029-06-09	parashat		Parashat Sh’lach
+DI	2029-06-13	roshchodesh		Rosh Chodesh Tamuz
+DI	2029-06-14	roshchodesh		Rosh Chodesh Tamuz
+DI	2029-06-16	parashat		Parashat Korach
+DI	2029-06-23	parashat		Parashat Chukat
+DI	2029-06-30	parashat		Parashat Balak
+DI	2029-07-01	holiday	fast	Tzom Tammuz
+DI	2029-07-07	parashat		Parashat Pinchas
+DI	2029-07-13	roshchodesh		Rosh Chodesh Av
+DI	2029-07-14	parashat		Parashat Matot-Masei
+DI	2029-07-21	parashat		Parashat Devarim
+DI	2029-07-21	holiday	shabbat	Shabbat Chazon
+DI	2029-07-21	holiday	major	Erev Tish’a B’Av
+DI	2029-07-22	holiday	major	Tish’a B’Av (observed)
+DI	2029-07-27	holiday	minor	Tu B’Av
+DI	2029-07-28	parashat		Parashat Vaetchanan
+DI	2029-07-28	holiday	shabbat	Shabbat Nachamu
+DI	2029-08-04	parashat		Parashat Eikev
+DI	2029-08-11	parashat		Parashat Re’eh
+DI	2029-08-11	roshchodesh		Rosh Chodesh Elul
+DI	2029-08-12	holiday	minor	Rosh Hashana LaBehemot
+DI	2029-08-12	roshchodesh		Rosh Chodesh Elul
+DI	2029-08-18	parashat		Parashat Shoftim
+DI	2029-08-25	parashat		Parashat Ki Teitzei
+DI	2029-09-01	parashat		Parashat Ki Tavo
+DI	2029-09-01	holiday	minor	Leil Selichot
+DI	2029-09-08	parashat		Parashat Nitzavim
+DI	2029-09-09	holiday	major	Erev Rosh Hashana
+DI	2029-09-10	holiday	major	Rosh Hashana 5790
+DI	2029-09-11	holiday	major	Rosh Hashana II
+DI	2029-09-12	holiday	fast	Tzom Gedaliah
+DI	2029-09-15	parashat		Parashat Vayeilech
+DI	2029-09-15	holiday	shabbat	Shabbat Shuva
+DI	2029-09-18	holiday	major	Erev Yom Kippur
+DI	2029-09-19	holiday	major	Yom Kippur
+DI	2029-09-22	parashat		Parashat Ha’azinu
+DI	2029-09-23	holiday	major	Erev Sukkot
+DI	2029-09-24	holiday	major	Sukkot I
+DI	2029-09-25	holiday	major	Sukkot II
+DI	2029-09-26	holiday	major	Sukkot III (CH’’M)
+DI	2029-09-27	holiday	major	Sukkot IV (CH’’M)
+DI	2029-09-28	holiday	major	Sukkot V (CH’’M)
+DI	2029-09-29	holiday	major	Sukkot VI (CH’’M)
+DI	2029-09-30	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2029-10-01	holiday	major	Shmini Atzeret
+DI	2029-10-02	holiday	major	Simchat Torah
+DI	2029-10-03	holiday	modern	Swords of Iron War Memorial Day
+DI	2029-10-06	parashat		Parashat Bereshit
+DI	2029-10-09	roshchodesh		Rosh Chodesh Cheshvan
+DI	2029-10-10	roshchodesh		Rosh Chodesh Cheshvan
+DI	2029-10-13	parashat		Parashat Noach
+DI	2029-10-20	parashat		Parashat Lech-Lecha
+DI	2029-10-27	parashat		Parashat Vayera
+DI	2029-11-03	parashat		Parashat Chayei Sara
+DI	2029-11-07	holiday	modern	Sigd
+DI	2029-11-08	roshchodesh		Rosh Chodesh Kislev
+DI	2029-11-10	parashat		Parashat Toldot
+DI	2029-11-17	parashat		Parashat Vayetzei
+DI	2029-11-24	parashat		Parashat Vayishlach
+DI	2029-12-01	parashat		Parashat Vayeshev
+DI	2029-12-01	holiday	major	Chanukah: 1 Candle
+DI	2029-12-02	holiday	major	Chanukah: 2 Candles
+DI	2029-12-03	holiday	major	Chanukah: 3 Candles
+DI	2029-12-04	holiday	major	Chanukah: 4 Candles
+DI	2029-12-05	holiday	major	Chanukah: 5 Candles
+DI	2029-12-06	holiday	major	Chanukah: 6 Candles
+DI	2029-12-07	holiday	minor	Chag HaBanot
+DI	2029-12-07	roshchodesh		Rosh Chodesh Tevet
+DI	2029-12-07	holiday	major	Chanukah: 7 Candles
+DI	2029-12-08	parashat		Parashat Miketz
+DI	2029-12-08	holiday	major	Chanukah: 8 Candles
+DI	2029-12-09	holiday	major	Chanukah: 8th Day
+DI	2029-12-15	parashat		Parashat Vayigash
+DI	2029-12-16	holiday	fast	Asara B’Tevet
+DI	2029-12-22	parashat		Parashat Vayechi
+DI	2029-12-29	parashat		Parashat Shemot
+IL	2029-01-06	parashat		Parashat Shemot
+IL	2029-01-08	holiday	modern	Hebrew Language Day
+IL	2029-01-13	parashat		Parashat Vaera
+IL	2029-01-17	roshchodesh		Rosh Chodesh Sh’vat
+IL	2029-01-20	parashat		Parashat Bo
+IL	2029-01-27	parashat		Parashat Beshalach
+IL	2029-01-27	holiday	shabbat	Shabbat Shirah
+IL	2029-01-31	holiday	minor	Tu BiShvat
+IL	2029-02-03	parashat		Parashat Yitro
+IL	2029-02-10	parashat		Parashat Mishpatim
+IL	2029-02-10	holiday	shabbat	Shabbat Shekalim
+IL	2029-02-15	holiday	modern	Family Day
+IL	2029-02-15	roshchodesh		Rosh Chodesh Adar
+IL	2029-02-16	roshchodesh		Rosh Chodesh Adar
+IL	2029-02-17	parashat		Parashat Terumah
+IL	2029-02-24	parashat		Parashat Tetzaveh
+IL	2029-02-24	holiday	shabbat	Shabbat Zachor
+IL	2029-02-28	holiday	fast	Ta’anit Esther
+IL	2029-02-28	holiday	major	Erev Purim
+IL	2029-03-01	holiday	major	Purim
+IL	2029-03-02	holiday	minor	Shushan Purim
+IL	2029-03-03	parashat		Parashat Ki Tisa
+IL	2029-03-10	parashat		Parashat Vayakhel-Pekudei
+IL	2029-03-10	holiday	shabbat	Shabbat Parah
+IL	2029-03-17	parashat		Parashat Vayikra
+IL	2029-03-17	holiday	shabbat	Shabbat HaChodesh
+IL	2029-03-17	roshchodesh		Rosh Chodesh Nisan
+IL	2029-03-24	parashat		Parashat Tzav
+IL	2029-03-24	holiday	shabbat	Shabbat HaGadol
+IL	2029-03-26	holiday	modern	Yom HaAliyah
+IL	2029-03-30	holiday	fast	Ta’anit Bechorot
+IL	2029-03-30	holiday	major	Erev Pesach
+IL	2029-03-31	holiday	major	Pesach I
+IL	2029-04-01	holiday	major	Pesach II (CH’’M)
+IL	2029-04-01	omer		1st day of the Omer
+IL	2029-04-02	holiday	major	Pesach III (CH’’M)
+IL	2029-04-02	omer		2nd day of the Omer
+IL	2029-04-03	holiday	major	Pesach IV (CH’’M)
+IL	2029-04-03	omer		3rd day of the Omer
+IL	2029-04-04	holiday	major	Pesach V (CH’’M)
+IL	2029-04-04	omer		4th day of the Omer
+IL	2029-04-05	holiday	major	Pesach VI (CH’’M)
+IL	2029-04-05	omer		5th day of the Omer
+IL	2029-04-06	holiday	major	Pesach VII
+IL	2029-04-06	omer		6th day of the Omer
+IL	2029-04-07	parashat		Parashat Shmini
+IL	2029-04-07	omer		7th day of the Omer
+IL	2029-04-08	omer		8th day of the Omer
+IL	2029-04-09	omer		9th day of the Omer
+IL	2029-04-10	omer		10th day of the Omer
+IL	2029-04-11	omer		11th day of the Omer
+IL	2029-04-12	holiday	modern	Yom HaShoah
+IL	2029-04-12	omer		12th day of the Omer
+IL	2029-04-13	omer		13th day of the Omer
+IL	2029-04-14	parashat		Parashat Tazria-Metzora
+IL	2029-04-14	omer		14th day of the Omer
+IL	2029-04-15	roshchodesh		Rosh Chodesh Iyyar
+IL	2029-04-15	omer		15th day of the Omer
+IL	2029-04-16	roshchodesh		Rosh Chodesh Iyyar
+IL	2029-04-16	omer		16th day of the Omer
+IL	2029-04-17	omer		17th day of the Omer
+IL	2029-04-18	holiday	modern	Yom HaZikaron
+IL	2029-04-18	omer		18th day of the Omer
+IL	2029-04-19	holiday	modern	Yom HaAtzma’ut
+IL	2029-04-19	omer		19th day of the Omer
+IL	2029-04-20	omer		20th day of the Omer
+IL	2029-04-21	parashat		Parashat Achrei Mot-Kedoshim
+IL	2029-04-21	omer		21st day of the Omer
+IL	2029-04-22	omer		22nd day of the Omer
+IL	2029-04-23	omer		23rd day of the Omer
+IL	2029-04-24	omer		24th day of the Omer
+IL	2029-04-25	holiday	modern	Herzl Day
+IL	2029-04-25	omer		25th day of the Omer
+IL	2029-04-26	omer		26th day of the Omer
+IL	2029-04-27	omer		27th day of the Omer
+IL	2029-04-28	parashat		Parashat Emor
+IL	2029-04-28	omer		28th day of the Omer
+IL	2029-04-29	holiday	minor	Pesach Sheni
+IL	2029-04-29	omer		29th day of the Omer
+IL	2029-04-30	omer		30th day of the Omer
+IL	2029-05-01	omer		31st day of the Omer
+IL	2029-05-02	omer		32nd day of the Omer
+IL	2029-05-03	holiday	minor	Lag BaOmer
+IL	2029-05-03	omer		33rd day of the Omer
+IL	2029-05-04	omer		34th day of the Omer
+IL	2029-05-05	parashat		Parashat Behar
+IL	2029-05-05	omer		35th day of the Omer
+IL	2029-05-06	omer		36th day of the Omer
+IL	2029-05-07	omer		37th day of the Omer
+IL	2029-05-08	omer		38th day of the Omer
+IL	2029-05-09	omer		39th day of the Omer
+IL	2029-05-10	omer		40th day of the Omer
+IL	2029-05-11	omer		41st day of the Omer
+IL	2029-05-12	parashat		Parashat Bechukotai
+IL	2029-05-12	omer		42nd day of the Omer
+IL	2029-05-13	holiday	modern	Yom Yerushalayim
+IL	2029-05-13	omer		43rd day of the Omer
+IL	2029-05-14	omer		44th day of the Omer
+IL	2029-05-15	roshchodesh		Rosh Chodesh Sivan
+IL	2029-05-15	omer		45th day of the Omer
+IL	2029-05-16	omer		46th day of the Omer
+IL	2029-05-17	omer		47th day of the Omer
+IL	2029-05-18	omer		48th day of the Omer
+IL	2029-05-19	parashat		Parashat Bamidbar
+IL	2029-05-19	omer		49th day of the Omer
+IL	2029-05-19	holiday	major	Erev Shavuot
+IL	2029-05-20	holiday	major	Shavuot
+IL	2029-05-26	parashat		Parashat Nasso
+IL	2029-06-02	parashat		Parashat Beha’alotcha
+IL	2029-06-09	parashat		Parashat Sh’lach
+IL	2029-06-13	roshchodesh		Rosh Chodesh Tamuz
+IL	2029-06-14	roshchodesh		Rosh Chodesh Tamuz
+IL	2029-06-16	parashat		Parashat Korach
+IL	2029-06-23	parashat		Parashat Chukat
+IL	2029-06-30	parashat		Parashat Balak
+IL	2029-07-01	holiday	fast	Tzom Tammuz
+IL	2029-07-07	parashat		Parashat Pinchas
+IL	2029-07-12	holiday	modern	Jabotinsky Day
+IL	2029-07-13	roshchodesh		Rosh Chodesh Av
+IL	2029-07-14	parashat		Parashat Matot-Masei
+IL	2029-07-21	parashat		Parashat Devarim
+IL	2029-07-21	holiday	shabbat	Shabbat Chazon
+IL	2029-07-21	holiday	major	Erev Tish’a B’Av
+IL	2029-07-22	holiday	major	Tish’a B’Av (observed)
+IL	2029-07-27	holiday	minor	Tu B’Av
+IL	2029-07-28	parashat		Parashat Vaetchanan
+IL	2029-07-28	holiday	shabbat	Shabbat Nachamu
+IL	2029-08-04	parashat		Parashat Eikev
+IL	2029-08-11	parashat		Parashat Re’eh
+IL	2029-08-11	roshchodesh		Rosh Chodesh Elul
+IL	2029-08-12	holiday	minor	Rosh Hashana LaBehemot
+IL	2029-08-12	roshchodesh		Rosh Chodesh Elul
+IL	2029-08-18	parashat		Parashat Shoftim
+IL	2029-08-25	parashat		Parashat Ki Teitzei
+IL	2029-09-01	parashat		Parashat Ki Tavo
+IL	2029-09-01	holiday	minor	Leil Selichot
+IL	2029-09-08	parashat		Parashat Nitzavim
+IL	2029-09-09	holiday	major	Erev Rosh Hashana
+IL	2029-09-10	holiday	major	Rosh Hashana 5790
+IL	2029-09-11	holiday	major	Rosh Hashana II
+IL	2029-09-12	holiday	fast	Tzom Gedaliah
+IL	2029-09-15	parashat		Parashat Vayeilech
+IL	2029-09-15	holiday	shabbat	Shabbat Shuva
+IL	2029-09-18	holiday	major	Erev Yom Kippur
+IL	2029-09-19	holiday	major	Yom Kippur
+IL	2029-09-22	parashat		Parashat Ha’azinu
+IL	2029-09-23	holiday	major	Erev Sukkot
+IL	2029-09-24	holiday	major	Sukkot I
+IL	2029-09-25	holiday	major	Sukkot II (CH’’M)
+IL	2029-09-26	holiday	major	Sukkot III (CH’’M)
+IL	2029-09-27	holiday	major	Sukkot IV (CH’’M)
+IL	2029-09-28	holiday	major	Sukkot V (CH’’M)
+IL	2029-09-29	holiday	major	Sukkot VI (CH’’M)
+IL	2029-09-30	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2029-10-01	holiday	major	Shmini Atzeret
+IL	2029-10-03	holiday	modern	Swords of Iron War Memorial Day
+IL	2029-10-06	parashat		Parashat Bereshit
+IL	2029-10-09	roshchodesh		Rosh Chodesh Cheshvan
+IL	2029-10-10	roshchodesh		Rosh Chodesh Cheshvan
+IL	2029-10-13	parashat		Parashat Noach
+IL	2029-10-16	holiday	modern	Yom HaAliyah School Observance
+IL	2029-10-20	parashat		Parashat Lech-Lecha
+IL	2029-10-21	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2029-10-27	parashat		Parashat Vayera
+IL	2029-11-03	parashat		Parashat Chayei Sara
+IL	2029-11-07	holiday	modern	Sigd
+IL	2029-11-08	roshchodesh		Rosh Chodesh Kislev
+IL	2029-11-10	parashat		Parashat Toldot
+IL	2029-11-13	holiday	modern	Ben-Gurion Day
+IL	2029-11-17	parashat		Parashat Vayetzei
+IL	2029-11-24	parashat		Parashat Vayishlach
+IL	2029-12-01	parashat		Parashat Vayeshev
+IL	2029-12-01	holiday	major	Chanukah: 1 Candle
+IL	2029-12-02	holiday	major	Chanukah: 2 Candles
+IL	2029-12-03	holiday	major	Chanukah: 3 Candles
+IL	2029-12-04	holiday	major	Chanukah: 4 Candles
+IL	2029-12-05	holiday	major	Chanukah: 5 Candles
+IL	2029-12-06	holiday	major	Chanukah: 6 Candles
+IL	2029-12-07	holiday	minor	Chag HaBanot
+IL	2029-12-07	roshchodesh		Rosh Chodesh Tevet
+IL	2029-12-07	holiday	major	Chanukah: 7 Candles
+IL	2029-12-08	parashat		Parashat Miketz
+IL	2029-12-08	holiday	major	Chanukah: 8 Candles
+IL	2029-12-09	holiday	major	Chanukah: 8th Day
+IL	2029-12-15	parashat		Parashat Vayigash
+IL	2029-12-16	holiday	fast	Asara B’Tevet
+IL	2029-12-22	parashat		Parashat Vayechi
+IL	2029-12-27	holiday	modern	Hebrew Language Day
+IL	2029-12-29	parashat		Parashat Shemot
+DI	2030-01-05	parashat		Parashat Vaera
+DI	2030-01-05	roshchodesh		Rosh Chodesh Sh’vat
+DI	2030-01-12	parashat		Parashat Bo
+DI	2030-01-19	parashat		Parashat Beshalach
+DI	2030-01-19	holiday	shabbat	Shabbat Shirah
+DI	2030-01-19	holiday	minor	Tu BiShvat
+DI	2030-01-26	parashat		Parashat Yitro
+DI	2030-02-02	parashat		Parashat Mishpatim
+DI	2030-02-03	roshchodesh		Rosh Chodesh Adar I
+DI	2030-02-04	roshchodesh		Rosh Chodesh Adar I
+DI	2030-02-09	parashat		Parashat Terumah
+DI	2030-02-16	parashat		Parashat Tetzaveh
+DI	2030-02-17	holiday	minor	Purim Katan
+DI	2030-02-18	holiday	minor	Shushan Purim Katan
+DI	2030-02-23	parashat		Parashat Ki Tisa
+DI	2030-03-02	parashat		Parashat Vayakhel
+DI	2030-03-02	holiday	shabbat	Shabbat Shekalim
+DI	2030-03-05	roshchodesh		Rosh Chodesh Adar II
+DI	2030-03-06	roshchodesh		Rosh Chodesh Adar II
+DI	2030-03-09	parashat		Parashat Pekudei
+DI	2030-03-16	parashat		Parashat Vayikra
+DI	2030-03-16	holiday	shabbat	Shabbat Zachor
+DI	2030-03-18	holiday	fast	Ta’anit Esther
+DI	2030-03-18	holiday	major	Erev Purim
+DI	2030-03-19	holiday	major	Purim
+DI	2030-03-20	holiday	minor	Shushan Purim
+DI	2030-03-23	parashat		Parashat Tzav
+DI	2030-03-23	holiday	shabbat	Shabbat Parah
+DI	2030-03-30	parashat		Parashat Shmini
+DI	2030-03-30	holiday	shabbat	Shabbat HaChodesh
+DI	2030-04-04	roshchodesh		Rosh Chodesh Nisan
+DI	2030-04-06	parashat		Parashat Tazria
+DI	2030-04-13	parashat		Parashat Metzora
+DI	2030-04-13	holiday	shabbat	Shabbat HaGadol
+DI	2030-04-13	holiday	modern	Yom HaAliyah
+DI	2030-04-17	holiday	fast	Ta’anit Bechorot
+DI	2030-04-17	holiday	major	Erev Pesach
+DI	2030-04-18	holiday	major	Pesach I
+DI	2030-04-19	holiday	major	Pesach II
+DI	2030-04-19	omer		1st day of the Omer
+DI	2030-04-20	holiday	major	Pesach III (CH’’M)
+DI	2030-04-20	omer		2nd day of the Omer
+DI	2030-04-21	holiday	major	Pesach IV (CH’’M)
+DI	2030-04-21	omer		3rd day of the Omer
+DI	2030-04-22	holiday	major	Pesach V (CH’’M)
+DI	2030-04-22	omer		4th day of the Omer
+DI	2030-04-23	holiday	major	Pesach VI (CH’’M)
+DI	2030-04-23	omer		5th day of the Omer
+DI	2030-04-24	holiday	major	Pesach VII
+DI	2030-04-24	omer		6th day of the Omer
+DI	2030-04-25	holiday	major	Pesach VIII
+DI	2030-04-25	omer		7th day of the Omer
+DI	2030-04-26	omer		8th day of the Omer
+DI	2030-04-27	parashat		Parashat Achrei Mot
+DI	2030-04-27	omer		9th day of the Omer
+DI	2030-04-28	omer		10th day of the Omer
+DI	2030-04-29	omer		11th day of the Omer
+DI	2030-04-30	holiday	modern	Yom HaShoah
+DI	2030-04-30	omer		12th day of the Omer
+DI	2030-05-01	omer		13th day of the Omer
+DI	2030-05-02	omer		14th day of the Omer
+DI	2030-05-03	roshchodesh		Rosh Chodesh Iyyar
+DI	2030-05-03	omer		15th day of the Omer
+DI	2030-05-04	parashat		Parashat Kedoshim
+DI	2030-05-04	roshchodesh		Rosh Chodesh Iyyar
+DI	2030-05-04	omer		16th day of the Omer
+DI	2030-05-05	omer		17th day of the Omer
+DI	2030-05-06	omer		18th day of the Omer
+DI	2030-05-07	holiday	modern	Yom HaZikaron
+DI	2030-05-07	omer		19th day of the Omer
+DI	2030-05-08	holiday	modern	Yom HaAtzma’ut
+DI	2030-05-08	omer		20th day of the Omer
+DI	2030-05-09	omer		21st day of the Omer
+DI	2030-05-10	omer		22nd day of the Omer
+DI	2030-05-11	parashat		Parashat Emor
+DI	2030-05-11	omer		23rd day of the Omer
+DI	2030-05-12	omer		24th day of the Omer
+DI	2030-05-13	omer		25th day of the Omer
+DI	2030-05-14	omer		26th day of the Omer
+DI	2030-05-15	omer		27th day of the Omer
+DI	2030-05-16	omer		28th day of the Omer
+DI	2030-05-17	holiday	minor	Pesach Sheni
+DI	2030-05-17	omer		29th day of the Omer
+DI	2030-05-18	parashat		Parashat Behar
+DI	2030-05-18	omer		30th day of the Omer
+DI	2030-05-19	omer		31st day of the Omer
+DI	2030-05-20	omer		32nd day of the Omer
+DI	2030-05-21	holiday	minor	Lag BaOmer
+DI	2030-05-21	omer		33rd day of the Omer
+DI	2030-05-22	omer		34th day of the Omer
+DI	2030-05-23	omer		35th day of the Omer
+DI	2030-05-24	omer		36th day of the Omer
+DI	2030-05-25	parashat		Parashat Bechukotai
+DI	2030-05-25	omer		37th day of the Omer
+DI	2030-05-26	omer		38th day of the Omer
+DI	2030-05-27	omer		39th day of the Omer
+DI	2030-05-28	omer		40th day of the Omer
+DI	2030-05-29	omer		41st day of the Omer
+DI	2030-05-30	omer		42nd day of the Omer
+DI	2030-05-31	holiday	modern	Yom Yerushalayim
+DI	2030-05-31	omer		43rd day of the Omer
+DI	2030-06-01	parashat		Parashat Bamidbar
+DI	2030-06-01	omer		44th day of the Omer
+DI	2030-06-02	roshchodesh		Rosh Chodesh Sivan
+DI	2030-06-02	omer		45th day of the Omer
+DI	2030-06-03	omer		46th day of the Omer
+DI	2030-06-04	omer		47th day of the Omer
+DI	2030-06-05	omer		48th day of the Omer
+DI	2030-06-06	omer		49th day of the Omer
+DI	2030-06-06	holiday	major	Erev Shavuot
+DI	2030-06-07	holiday	major	Shavuot I
+DI	2030-06-08	holiday	major	Shavuot II
+DI	2030-06-15	parashat		Parashat Nasso
+DI	2030-06-22	parashat		Parashat Beha’alotcha
+DI	2030-06-29	parashat		Parashat Sh’lach
+DI	2030-07-01	roshchodesh		Rosh Chodesh Tamuz
+DI	2030-07-02	roshchodesh		Rosh Chodesh Tamuz
+DI	2030-07-06	parashat		Parashat Korach
+DI	2030-07-13	parashat		Parashat Chukat-Balak
+DI	2030-07-18	holiday	fast	Tzom Tammuz
+DI	2030-07-20	parashat		Parashat Pinchas
+DI	2030-07-27	parashat		Parashat Matot-Masei
+DI	2030-07-31	roshchodesh		Rosh Chodesh Av
+DI	2030-08-03	parashat		Parashat Devarim
+DI	2030-08-03	holiday	shabbat	Shabbat Chazon
+DI	2030-08-07	holiday	major	Erev Tish’a B’Av
+DI	2030-08-08	holiday	major	Tish’a B’Av
+DI	2030-08-10	parashat		Parashat Vaetchanan
+DI	2030-08-10	holiday	shabbat	Shabbat Nachamu
+DI	2030-08-14	holiday	minor	Tu B’Av
+DI	2030-08-17	parashat		Parashat Eikev
+DI	2030-08-24	parashat		Parashat Re’eh
+DI	2030-08-29	roshchodesh		Rosh Chodesh Elul
+DI	2030-08-30	holiday	minor	Rosh Hashana LaBehemot
+DI	2030-08-30	roshchodesh		Rosh Chodesh Elul
+DI	2030-08-31	parashat		Parashat Shoftim
+DI	2030-09-07	parashat		Parashat Ki Teitzei
+DI	2030-09-14	parashat		Parashat Ki Tavo
+DI	2030-09-21	parashat		Parashat Nitzavim-Vayeilech
+DI	2030-09-21	holiday	minor	Leil Selichot
+DI	2030-09-27	holiday	major	Erev Rosh Hashana
+DI	2030-09-28	holiday	major	Rosh Hashana 5791
+DI	2030-09-29	holiday	major	Rosh Hashana II
+DI	2030-09-30	holiday	fast	Tzom Gedaliah
+DI	2030-10-05	parashat		Parashat Ha’azinu
+DI	2030-10-05	holiday	shabbat	Shabbat Shuva
+DI	2030-10-06	holiday	major	Erev Yom Kippur
+DI	2030-10-07	holiday	major	Yom Kippur
+DI	2030-10-11	holiday	major	Erev Sukkot
+DI	2030-10-12	holiday	major	Sukkot I
+DI	2030-10-13	holiday	major	Sukkot II
+DI	2030-10-14	holiday	major	Sukkot III (CH’’M)
+DI	2030-10-15	holiday	major	Sukkot IV (CH’’M)
+DI	2030-10-16	holiday	major	Sukkot V (CH’’M)
+DI	2030-10-17	holiday	major	Sukkot VI (CH’’M)
+DI	2030-10-18	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2030-10-19	holiday	major	Shmini Atzeret
+DI	2030-10-20	holiday	major	Simchat Torah
+DI	2030-10-21	holiday	modern	Swords of Iron War Memorial Day
+DI	2030-10-26	parashat		Parashat Bereshit
+DI	2030-10-27	roshchodesh		Rosh Chodesh Cheshvan
+DI	2030-10-28	roshchodesh		Rosh Chodesh Cheshvan
+DI	2030-11-02	parashat		Parashat Noach
+DI	2030-11-09	parashat		Parashat Lech-Lecha
+DI	2030-11-16	parashat		Parashat Vayera
+DI	2030-11-23	parashat		Parashat Chayei Sara
+DI	2030-11-25	holiday	modern	Sigd
+DI	2030-11-26	roshchodesh		Rosh Chodesh Kislev
+DI	2030-11-27	roshchodesh		Rosh Chodesh Kislev
+DI	2030-11-30	parashat		Parashat Toldot
+DI	2030-12-07	parashat		Parashat Vayetzei
+DI	2030-12-14	parashat		Parashat Vayishlach
+DI	2030-12-20	holiday	major	Chanukah: 1 Candle
+DI	2030-12-21	parashat		Parashat Vayeshev
+DI	2030-12-21	holiday	major	Chanukah: 2 Candles
+DI	2030-12-22	holiday	major	Chanukah: 3 Candles
+DI	2030-12-23	holiday	major	Chanukah: 4 Candles
+DI	2030-12-24	holiday	major	Chanukah: 5 Candles
+DI	2030-12-25	holiday	major	Chanukah: 6 Candles
+DI	2030-12-26	holiday	minor	Chag HaBanot
+DI	2030-12-26	roshchodesh		Rosh Chodesh Tevet
+DI	2030-12-26	holiday	major	Chanukah: 7 Candles
+DI	2030-12-27	roshchodesh		Rosh Chodesh Tevet
+DI	2030-12-27	holiday	major	Chanukah: 8 Candles
+DI	2030-12-28	parashat		Parashat Miketz
+DI	2030-12-28	holiday	major	Chanukah: 8th Day
+IL	2030-01-05	parashat		Parashat Vaera
+IL	2030-01-05	roshchodesh		Rosh Chodesh Sh’vat
+IL	2030-01-12	parashat		Parashat Bo
+IL	2030-01-19	parashat		Parashat Beshalach
+IL	2030-01-19	holiday	shabbat	Shabbat Shirah
+IL	2030-01-19	holiday	minor	Tu BiShvat
+IL	2030-01-26	parashat		Parashat Yitro
+IL	2030-02-02	parashat		Parashat Mishpatim
+IL	2030-02-03	holiday	modern	Family Day
+IL	2030-02-03	roshchodesh		Rosh Chodesh Adar I
+IL	2030-02-04	roshchodesh		Rosh Chodesh Adar I
+IL	2030-02-09	parashat		Parashat Terumah
+IL	2030-02-16	parashat		Parashat Tetzaveh
+IL	2030-02-17	holiday	minor	Purim Katan
+IL	2030-02-18	holiday	minor	Shushan Purim Katan
+IL	2030-02-23	parashat		Parashat Ki Tisa
+IL	2030-03-02	parashat		Parashat Vayakhel
+IL	2030-03-02	holiday	shabbat	Shabbat Shekalim
+IL	2030-03-05	roshchodesh		Rosh Chodesh Adar II
+IL	2030-03-06	roshchodesh		Rosh Chodesh Adar II
+IL	2030-03-09	parashat		Parashat Pekudei
+IL	2030-03-16	parashat		Parashat Vayikra
+IL	2030-03-16	holiday	shabbat	Shabbat Zachor
+IL	2030-03-18	holiday	fast	Ta’anit Esther
+IL	2030-03-18	holiday	major	Erev Purim
+IL	2030-03-19	holiday	major	Purim
+IL	2030-03-20	holiday	minor	Shushan Purim
+IL	2030-03-23	parashat		Parashat Tzav
+IL	2030-03-23	holiday	shabbat	Shabbat Parah
+IL	2030-03-30	parashat		Parashat Shmini
+IL	2030-03-30	holiday	shabbat	Shabbat HaChodesh
+IL	2030-04-04	roshchodesh		Rosh Chodesh Nisan
+IL	2030-04-06	parashat		Parashat Tazria
+IL	2030-04-13	parashat		Parashat Metzora
+IL	2030-04-13	holiday	shabbat	Shabbat HaGadol
+IL	2030-04-13	holiday	modern	Yom HaAliyah
+IL	2030-04-17	holiday	fast	Ta’anit Bechorot
+IL	2030-04-17	holiday	major	Erev Pesach
+IL	2030-04-18	holiday	major	Pesach I
+IL	2030-04-19	holiday	major	Pesach II (CH’’M)
+IL	2030-04-19	omer		1st day of the Omer
+IL	2030-04-20	holiday	major	Pesach III (CH’’M)
+IL	2030-04-20	omer		2nd day of the Omer
+IL	2030-04-21	holiday	major	Pesach IV (CH’’M)
+IL	2030-04-21	omer		3rd day of the Omer
+IL	2030-04-22	holiday	major	Pesach V (CH’’M)
+IL	2030-04-22	omer		4th day of the Omer
+IL	2030-04-23	holiday	major	Pesach VI (CH’’M)
+IL	2030-04-23	omer		5th day of the Omer
+IL	2030-04-24	holiday	major	Pesach VII
+IL	2030-04-24	omer		6th day of the Omer
+IL	2030-04-25	omer		7th day of the Omer
+IL	2030-04-26	omer		8th day of the Omer
+IL	2030-04-27	parashat		Parashat Achrei Mot
+IL	2030-04-27	omer		9th day of the Omer
+IL	2030-04-28	omer		10th day of the Omer
+IL	2030-04-29	omer		11th day of the Omer
+IL	2030-04-30	holiday	modern	Yom HaShoah
+IL	2030-04-30	omer		12th day of the Omer
+IL	2030-05-01	omer		13th day of the Omer
+IL	2030-05-02	omer		14th day of the Omer
+IL	2030-05-03	roshchodesh		Rosh Chodesh Iyyar
+IL	2030-05-03	omer		15th day of the Omer
+IL	2030-05-04	parashat		Parashat Kedoshim
+IL	2030-05-04	roshchodesh		Rosh Chodesh Iyyar
+IL	2030-05-04	omer		16th day of the Omer
+IL	2030-05-05	omer		17th day of the Omer
+IL	2030-05-06	omer		18th day of the Omer
+IL	2030-05-07	holiday	modern	Yom HaZikaron
+IL	2030-05-07	omer		19th day of the Omer
+IL	2030-05-08	holiday	modern	Yom HaAtzma’ut
+IL	2030-05-08	omer		20th day of the Omer
+IL	2030-05-09	omer		21st day of the Omer
+IL	2030-05-10	omer		22nd day of the Omer
+IL	2030-05-11	parashat		Parashat Emor
+IL	2030-05-11	omer		23rd day of the Omer
+IL	2030-05-12	omer		24th day of the Omer
+IL	2030-05-13	holiday	modern	Herzl Day
+IL	2030-05-13	omer		25th day of the Omer
+IL	2030-05-14	omer		26th day of the Omer
+IL	2030-05-15	omer		27th day of the Omer
+IL	2030-05-16	omer		28th day of the Omer
+IL	2030-05-17	holiday	minor	Pesach Sheni
+IL	2030-05-17	omer		29th day of the Omer
+IL	2030-05-18	parashat		Parashat Behar
+IL	2030-05-18	omer		30th day of the Omer
+IL	2030-05-19	omer		31st day of the Omer
+IL	2030-05-20	omer		32nd day of the Omer
+IL	2030-05-21	holiday	minor	Lag BaOmer
+IL	2030-05-21	omer		33rd day of the Omer
+IL	2030-05-22	omer		34th day of the Omer
+IL	2030-05-23	omer		35th day of the Omer
+IL	2030-05-24	omer		36th day of the Omer
+IL	2030-05-25	parashat		Parashat Bechukotai
+IL	2030-05-25	omer		37th day of the Omer
+IL	2030-05-26	omer		38th day of the Omer
+IL	2030-05-27	omer		39th day of the Omer
+IL	2030-05-28	omer		40th day of the Omer
+IL	2030-05-29	omer		41st day of the Omer
+IL	2030-05-30	omer		42nd day of the Omer
+IL	2030-05-31	holiday	modern	Yom Yerushalayim
+IL	2030-05-31	omer		43rd day of the Omer
+IL	2030-06-01	parashat		Parashat Bamidbar
+IL	2030-06-01	omer		44th day of the Omer
+IL	2030-06-02	roshchodesh		Rosh Chodesh Sivan
+IL	2030-06-02	omer		45th day of the Omer
+IL	2030-06-03	omer		46th day of the Omer
+IL	2030-06-04	omer		47th day of the Omer
+IL	2030-06-05	omer		48th day of the Omer
+IL	2030-06-06	omer		49th day of the Omer
+IL	2030-06-06	holiday	major	Erev Shavuot
+IL	2030-06-07	holiday	major	Shavuot
+IL	2030-06-08	parashat		Parashat Nasso
+IL	2030-06-15	parashat		Parashat Beha’alotcha
+IL	2030-06-22	parashat		Parashat Sh’lach
+IL	2030-06-29	parashat		Parashat Korach
+IL	2030-07-01	roshchodesh		Rosh Chodesh Tamuz
+IL	2030-07-02	roshchodesh		Rosh Chodesh Tamuz
+IL	2030-07-06	parashat		Parashat Chukat
+IL	2030-07-13	parashat		Parashat Balak
+IL	2030-07-18	holiday	fast	Tzom Tammuz
+IL	2030-07-20	parashat		Parashat Pinchas
+IL	2030-07-27	parashat		Parashat Matot-Masei
+IL	2030-07-30	holiday	modern	Jabotinsky Day
+IL	2030-07-31	roshchodesh		Rosh Chodesh Av
+IL	2030-08-03	parashat		Parashat Devarim
+IL	2030-08-03	holiday	shabbat	Shabbat Chazon
+IL	2030-08-07	holiday	major	Erev Tish’a B’Av
+IL	2030-08-08	holiday	major	Tish’a B’Av
+IL	2030-08-10	parashat		Parashat Vaetchanan
+IL	2030-08-10	holiday	shabbat	Shabbat Nachamu
+IL	2030-08-14	holiday	minor	Tu B’Av
+IL	2030-08-17	parashat		Parashat Eikev
+IL	2030-08-24	parashat		Parashat Re’eh
+IL	2030-08-29	roshchodesh		Rosh Chodesh Elul
+IL	2030-08-30	holiday	minor	Rosh Hashana LaBehemot
+IL	2030-08-30	roshchodesh		Rosh Chodesh Elul
+IL	2030-08-31	parashat		Parashat Shoftim
+IL	2030-09-07	parashat		Parashat Ki Teitzei
+IL	2030-09-14	parashat		Parashat Ki Tavo
+IL	2030-09-21	parashat		Parashat Nitzavim-Vayeilech
+IL	2030-09-21	holiday	minor	Leil Selichot
+IL	2030-09-27	holiday	major	Erev Rosh Hashana
+IL	2030-09-28	holiday	major	Rosh Hashana 5791
+IL	2030-09-29	holiday	major	Rosh Hashana II
+IL	2030-09-30	holiday	fast	Tzom Gedaliah
+IL	2030-10-05	parashat		Parashat Ha’azinu
+IL	2030-10-05	holiday	shabbat	Shabbat Shuva
+IL	2030-10-06	holiday	major	Erev Yom Kippur
+IL	2030-10-07	holiday	major	Yom Kippur
+IL	2030-10-11	holiday	major	Erev Sukkot
+IL	2030-10-12	holiday	major	Sukkot I
+IL	2030-10-13	holiday	major	Sukkot II (CH’’M)
+IL	2030-10-14	holiday	major	Sukkot III (CH’’M)
+IL	2030-10-15	holiday	major	Sukkot IV (CH’’M)
+IL	2030-10-16	holiday	major	Sukkot V (CH’’M)
+IL	2030-10-17	holiday	major	Sukkot VI (CH’’M)
+IL	2030-10-18	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2030-10-19	holiday	major	Shmini Atzeret
+IL	2030-10-21	holiday	modern	Swords of Iron War Memorial Day
+IL	2030-10-26	parashat		Parashat Bereshit
+IL	2030-10-27	roshchodesh		Rosh Chodesh Cheshvan
+IL	2030-10-28	roshchodesh		Rosh Chodesh Cheshvan
+IL	2030-11-02	parashat		Parashat Noach
+IL	2030-11-03	holiday	modern	Yom HaAliyah School Observance
+IL	2030-11-07	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2030-11-09	parashat		Parashat Lech-Lecha
+IL	2030-11-16	parashat		Parashat Vayera
+IL	2030-11-23	parashat		Parashat Chayei Sara
+IL	2030-11-25	holiday	modern	Sigd
+IL	2030-11-26	roshchodesh		Rosh Chodesh Kislev
+IL	2030-11-27	roshchodesh		Rosh Chodesh Kislev
+IL	2030-11-30	parashat		Parashat Toldot
+IL	2030-12-02	holiday	modern	Ben-Gurion Day
+IL	2030-12-07	parashat		Parashat Vayetzei
+IL	2030-12-14	parashat		Parashat Vayishlach
+IL	2030-12-20	holiday	major	Chanukah: 1 Candle
+IL	2030-12-21	parashat		Parashat Vayeshev
+IL	2030-12-21	holiday	major	Chanukah: 2 Candles
+IL	2030-12-22	holiday	major	Chanukah: 3 Candles
+IL	2030-12-23	holiday	major	Chanukah: 4 Candles
+IL	2030-12-24	holiday	major	Chanukah: 5 Candles
+IL	2030-12-25	holiday	major	Chanukah: 6 Candles
+IL	2030-12-26	holiday	minor	Chag HaBanot
+IL	2030-12-26	roshchodesh		Rosh Chodesh Tevet
+IL	2030-12-26	holiday	major	Chanukah: 7 Candles
+IL	2030-12-27	roshchodesh		Rosh Chodesh Tevet
+IL	2030-12-27	holiday	major	Chanukah: 8 Candles
+IL	2030-12-28	parashat		Parashat Miketz
+IL	2030-12-28	holiday	major	Chanukah: 8th Day
+DI	2031-01-04	parashat		Parashat Vayigash
+DI	2031-01-05	holiday	fast	Asara B’Tevet
+DI	2031-01-11	parashat		Parashat Vayechi
+DI	2031-01-18	parashat		Parashat Shemot
+DI	2031-01-25	parashat		Parashat Vaera
+DI	2031-01-25	roshchodesh		Rosh Chodesh Sh’vat
+DI	2031-02-01	parashat		Parashat Bo
+DI	2031-02-08	parashat		Parashat Beshalach
+DI	2031-02-08	holiday	shabbat	Shabbat Shirah
+DI	2031-02-08	holiday	minor	Tu BiShvat
+DI	2031-02-15	parashat		Parashat Yitro
+DI	2031-02-22	parashat		Parashat Mishpatim
+DI	2031-02-22	holiday	shabbat	Shabbat Shekalim
+DI	2031-02-23	roshchodesh		Rosh Chodesh Adar
+DI	2031-02-24	roshchodesh		Rosh Chodesh Adar
+DI	2031-03-01	parashat		Parashat Terumah
+DI	2031-03-06	holiday	fast	Ta’anit Esther
+DI	2031-03-08	parashat		Parashat Tetzaveh
+DI	2031-03-08	holiday	shabbat	Shabbat Zachor
+DI	2031-03-08	holiday	major	Erev Purim
+DI	2031-03-09	holiday	major	Purim
+DI	2031-03-10	holiday	minor	Shushan Purim
+DI	2031-03-15	parashat		Parashat Ki Tisa
+DI	2031-03-15	holiday	shabbat	Shabbat Parah
+DI	2031-03-22	parashat		Parashat Vayakhel-Pekudei
+DI	2031-03-22	holiday	shabbat	Shabbat HaChodesh
+DI	2031-03-25	roshchodesh		Rosh Chodesh Nisan
+DI	2031-03-29	parashat		Parashat Vayikra
+DI	2031-04-03	holiday	modern	Yom HaAliyah
+DI	2031-04-05	parashat		Parashat Tzav
+DI	2031-04-05	holiday	shabbat	Shabbat HaGadol
+DI	2031-04-07	holiday	fast	Ta’anit Bechorot
+DI	2031-04-07	holiday	major	Erev Pesach
+DI	2031-04-08	holiday	major	Pesach I
+DI	2031-04-09	holiday	major	Pesach II
+DI	2031-04-09	omer		1st day of the Omer
+DI	2031-04-10	holiday	major	Pesach III (CH’’M)
+DI	2031-04-10	omer		2nd day of the Omer
+DI	2031-04-11	holiday	major	Pesach IV (CH’’M)
+DI	2031-04-11	omer		3rd day of the Omer
+DI	2031-04-12	holiday	major	Pesach V (CH’’M)
+DI	2031-04-12	omer		4th day of the Omer
+DI	2031-04-13	holiday	major	Pesach VI (CH’’M)
+DI	2031-04-13	omer		5th day of the Omer
+DI	2031-04-14	holiday	major	Pesach VII
+DI	2031-04-14	omer		6th day of the Omer
+DI	2031-04-15	holiday	major	Pesach VIII
+DI	2031-04-15	omer		7th day of the Omer
+DI	2031-04-16	omer		8th day of the Omer
+DI	2031-04-17	omer		9th day of the Omer
+DI	2031-04-18	omer		10th day of the Omer
+DI	2031-04-19	parashat		Parashat Shmini
+DI	2031-04-19	omer		11th day of the Omer
+DI	2031-04-20	omer		12th day of the Omer
+DI	2031-04-21	holiday	modern	Yom HaShoah
+DI	2031-04-21	omer		13th day of the Omer
+DI	2031-04-22	omer		14th day of the Omer
+DI	2031-04-23	roshchodesh		Rosh Chodesh Iyyar
+DI	2031-04-23	omer		15th day of the Omer
+DI	2031-04-24	roshchodesh		Rosh Chodesh Iyyar
+DI	2031-04-24	omer		16th day of the Omer
+DI	2031-04-25	omer		17th day of the Omer
+DI	2031-04-26	parashat		Parashat Tazria-Metzora
+DI	2031-04-26	omer		18th day of the Omer
+DI	2031-04-27	omer		19th day of the Omer
+DI	2031-04-28	holiday	modern	Yom HaZikaron
+DI	2031-04-28	omer		20th day of the Omer
+DI	2031-04-29	holiday	modern	Yom HaAtzma’ut
+DI	2031-04-29	omer		21st day of the Omer
+DI	2031-04-30	omer		22nd day of the Omer
+DI	2031-05-01	omer		23rd day of the Omer
+DI	2031-05-02	omer		24th day of the Omer
+DI	2031-05-03	parashat		Parashat Achrei Mot-Kedoshim
+DI	2031-05-03	omer		25th day of the Omer
+DI	2031-05-04	omer		26th day of the Omer
+DI	2031-05-05	omer		27th day of the Omer
+DI	2031-05-06	omer		28th day of the Omer
+DI	2031-05-07	holiday	minor	Pesach Sheni
+DI	2031-05-07	omer		29th day of the Omer
+DI	2031-05-08	omer		30th day of the Omer
+DI	2031-05-09	omer		31st day of the Omer
+DI	2031-05-10	parashat		Parashat Emor
+DI	2031-05-10	omer		32nd day of the Omer
+DI	2031-05-11	holiday	minor	Lag BaOmer
+DI	2031-05-11	omer		33rd day of the Omer
+DI	2031-05-12	omer		34th day of the Omer
+DI	2031-05-13	omer		35th day of the Omer
+DI	2031-05-14	omer		36th day of the Omer
+DI	2031-05-15	omer		37th day of the Omer
+DI	2031-05-16	omer		38th day of the Omer
+DI	2031-05-17	parashat		Parashat Behar-Bechukotai
+DI	2031-05-17	omer		39th day of the Omer
+DI	2031-05-18	omer		40th day of the Omer
+DI	2031-05-19	omer		41st day of the Omer
+DI	2031-05-20	omer		42nd day of the Omer
+DI	2031-05-21	holiday	modern	Yom Yerushalayim
+DI	2031-05-21	omer		43rd day of the Omer
+DI	2031-05-22	omer		44th day of the Omer
+DI	2031-05-23	roshchodesh		Rosh Chodesh Sivan
+DI	2031-05-23	omer		45th day of the Omer
+DI	2031-05-24	parashat		Parashat Bamidbar
+DI	2031-05-24	omer		46th day of the Omer
+DI	2031-05-25	omer		47th day of the Omer
+DI	2031-05-26	omer		48th day of the Omer
+DI	2031-05-27	omer		49th day of the Omer
+DI	2031-05-27	holiday	major	Erev Shavuot
+DI	2031-05-28	holiday	major	Shavuot I
+DI	2031-05-29	holiday	major	Shavuot II
+DI	2031-05-31	parashat		Parashat Nasso
+DI	2031-06-07	parashat		Parashat Beha’alotcha
+DI	2031-06-14	parashat		Parashat Sh’lach
+DI	2031-06-21	parashat		Parashat Korach
+DI	2031-06-21	roshchodesh		Rosh Chodesh Tamuz
+DI	2031-06-22	roshchodesh		Rosh Chodesh Tamuz
+DI	2031-06-28	parashat		Parashat Chukat
+DI	2031-07-05	parashat		Parashat Balak
+DI	2031-07-08	holiday	fast	Tzom Tammuz
+DI	2031-07-12	parashat		Parashat Pinchas
+DI	2031-07-19	parashat		Parashat Matot-Masei
+DI	2031-07-21	roshchodesh		Rosh Chodesh Av
+DI	2031-07-26	parashat		Parashat Devarim
+DI	2031-07-26	holiday	shabbat	Shabbat Chazon
+DI	2031-07-28	holiday	major	Erev Tish’a B’Av
+DI	2031-07-29	holiday	major	Tish’a B’Av
+DI	2031-08-02	parashat		Parashat Vaetchanan
+DI	2031-08-02	holiday	shabbat	Shabbat Nachamu
+DI	2031-08-04	holiday	minor	Tu B’Av
+DI	2031-08-09	parashat		Parashat Eikev
+DI	2031-08-16	parashat		Parashat Re’eh
+DI	2031-08-19	roshchodesh		Rosh Chodesh Elul
+DI	2031-08-20	holiday	minor	Rosh Hashana LaBehemot
+DI	2031-08-20	roshchodesh		Rosh Chodesh Elul
+DI	2031-08-23	parashat		Parashat Shoftim
+DI	2031-08-30	parashat		Parashat Ki Teitzei
+DI	2031-09-06	parashat		Parashat Ki Tavo
+DI	2031-09-13	parashat		Parashat Nitzavim-Vayeilech
+DI	2031-09-13	holiday	minor	Leil Selichot
+DI	2031-09-17	holiday	major	Erev Rosh Hashana
+DI	2031-09-18	holiday	major	Rosh Hashana 5792
+DI	2031-09-19	holiday	major	Rosh Hashana II
+DI	2031-09-20	parashat		Parashat Ha’azinu
+DI	2031-09-20	holiday	shabbat	Shabbat Shuva
+DI	2031-09-21	holiday	fast	Tzom Gedaliah
+DI	2031-09-26	holiday	major	Erev Yom Kippur
+DI	2031-09-27	holiday	major	Yom Kippur
+DI	2031-10-01	holiday	major	Erev Sukkot
+DI	2031-10-02	holiday	major	Sukkot I
+DI	2031-10-03	holiday	major	Sukkot II
+DI	2031-10-04	holiday	major	Sukkot III (CH’’M)
+DI	2031-10-05	holiday	major	Sukkot IV (CH’’M)
+DI	2031-10-06	holiday	major	Sukkot V (CH’’M)
+DI	2031-10-07	holiday	major	Sukkot VI (CH’’M)
+DI	2031-10-08	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2031-10-09	holiday	major	Shmini Atzeret
+DI	2031-10-10	holiday	major	Simchat Torah
+DI	2031-10-11	parashat		Parashat Bereshit
+DI	2031-10-12	holiday	modern	Swords of Iron War Memorial Day
+DI	2031-10-17	roshchodesh		Rosh Chodesh Cheshvan
+DI	2031-10-18	parashat		Parashat Noach
+DI	2031-10-18	roshchodesh		Rosh Chodesh Cheshvan
+DI	2031-10-25	parashat		Parashat Lech-Lecha
+DI	2031-11-01	parashat		Parashat Vayera
+DI	2031-11-08	parashat		Parashat Chayei Sara
+DI	2031-11-13	holiday	modern	Sigd
+DI	2031-11-15	parashat		Parashat Toldot
+DI	2031-11-16	roshchodesh		Rosh Chodesh Kislev
+DI	2031-11-22	parashat		Parashat Vayetzei
+DI	2031-11-29	parashat		Parashat Vayishlach
+DI	2031-12-06	parashat		Parashat Vayeshev
+DI	2031-12-09	holiday	major	Chanukah: 1 Candle
+DI	2031-12-10	holiday	major	Chanukah: 2 Candles
+DI	2031-12-11	holiday	major	Chanukah: 3 Candles
+DI	2031-12-12	holiday	major	Chanukah: 4 Candles
+DI	2031-12-13	parashat		Parashat Miketz
+DI	2031-12-13	holiday	major	Chanukah: 5 Candles
+DI	2031-12-14	holiday	major	Chanukah: 6 Candles
+DI	2031-12-15	holiday	minor	Chag HaBanot
+DI	2031-12-15	roshchodesh		Rosh Chodesh Tevet
+DI	2031-12-15	holiday	major	Chanukah: 7 Candles
+DI	2031-12-16	roshchodesh		Rosh Chodesh Tevet
+DI	2031-12-16	holiday	major	Chanukah: 8 Candles
+DI	2031-12-17	holiday	major	Chanukah: 8th Day
+DI	2031-12-20	parashat		Parashat Vayigash
+DI	2031-12-25	holiday	fast	Asara B’Tevet
+DI	2031-12-27	parashat		Parashat Vayechi
+IL	2031-01-04	parashat		Parashat Vayigash
+IL	2031-01-05	holiday	fast	Asara B’Tevet
+IL	2031-01-11	parashat		Parashat Vayechi
+IL	2031-01-16	holiday	modern	Hebrew Language Day
+IL	2031-01-18	parashat		Parashat Shemot
+IL	2031-01-25	parashat		Parashat Vaera
+IL	2031-01-25	roshchodesh		Rosh Chodesh Sh’vat
+IL	2031-02-01	parashat		Parashat Bo
+IL	2031-02-08	parashat		Parashat Beshalach
+IL	2031-02-08	holiday	shabbat	Shabbat Shirah
+IL	2031-02-08	holiday	minor	Tu BiShvat
+IL	2031-02-15	parashat		Parashat Yitro
+IL	2031-02-22	parashat		Parashat Mishpatim
+IL	2031-02-22	holiday	shabbat	Shabbat Shekalim
+IL	2031-02-23	holiday	modern	Family Day
+IL	2031-02-23	roshchodesh		Rosh Chodesh Adar
+IL	2031-02-24	roshchodesh		Rosh Chodesh Adar
+IL	2031-03-01	parashat		Parashat Terumah
+IL	2031-03-06	holiday	fast	Ta’anit Esther
+IL	2031-03-08	parashat		Parashat Tetzaveh
+IL	2031-03-08	holiday	shabbat	Shabbat Zachor
+IL	2031-03-08	holiday	major	Erev Purim
+IL	2031-03-09	holiday	major	Purim
+IL	2031-03-10	holiday	minor	Shushan Purim
+IL	2031-03-15	parashat		Parashat Ki Tisa
+IL	2031-03-15	holiday	shabbat	Shabbat Parah
+IL	2031-03-22	parashat		Parashat Vayakhel-Pekudei
+IL	2031-03-22	holiday	shabbat	Shabbat HaChodesh
+IL	2031-03-25	roshchodesh		Rosh Chodesh Nisan
+IL	2031-03-29	parashat		Parashat Vayikra
+IL	2031-04-03	holiday	modern	Yom HaAliyah
+IL	2031-04-05	parashat		Parashat Tzav
+IL	2031-04-05	holiday	shabbat	Shabbat HaGadol
+IL	2031-04-07	holiday	fast	Ta’anit Bechorot
+IL	2031-04-07	holiday	major	Erev Pesach
+IL	2031-04-08	holiday	major	Pesach I
+IL	2031-04-09	holiday	major	Pesach II (CH’’M)
+IL	2031-04-09	omer		1st day of the Omer
+IL	2031-04-10	holiday	major	Pesach III (CH’’M)
+IL	2031-04-10	omer		2nd day of the Omer
+IL	2031-04-11	holiday	major	Pesach IV (CH’’M)
+IL	2031-04-11	omer		3rd day of the Omer
+IL	2031-04-12	holiday	major	Pesach V (CH’’M)
+IL	2031-04-12	omer		4th day of the Omer
+IL	2031-04-13	holiday	major	Pesach VI (CH’’M)
+IL	2031-04-13	omer		5th day of the Omer
+IL	2031-04-14	holiday	major	Pesach VII
+IL	2031-04-14	omer		6th day of the Omer
+IL	2031-04-15	omer		7th day of the Omer
+IL	2031-04-16	omer		8th day of the Omer
+IL	2031-04-17	omer		9th day of the Omer
+IL	2031-04-18	omer		10th day of the Omer
+IL	2031-04-19	parashat		Parashat Shmini
+IL	2031-04-19	omer		11th day of the Omer
+IL	2031-04-20	omer		12th day of the Omer
+IL	2031-04-21	holiday	modern	Yom HaShoah
+IL	2031-04-21	omer		13th day of the Omer
+IL	2031-04-22	omer		14th day of the Omer
+IL	2031-04-23	roshchodesh		Rosh Chodesh Iyyar
+IL	2031-04-23	omer		15th day of the Omer
+IL	2031-04-24	roshchodesh		Rosh Chodesh Iyyar
+IL	2031-04-24	omer		16th day of the Omer
+IL	2031-04-25	omer		17th day of the Omer
+IL	2031-04-26	parashat		Parashat Tazria-Metzora
+IL	2031-04-26	omer		18th day of the Omer
+IL	2031-04-27	omer		19th day of the Omer
+IL	2031-04-28	holiday	modern	Yom HaZikaron
+IL	2031-04-28	omer		20th day of the Omer
+IL	2031-04-29	holiday	modern	Yom HaAtzma’ut
+IL	2031-04-29	omer		21st day of the Omer
+IL	2031-04-30	omer		22nd day of the Omer
+IL	2031-05-01	omer		23rd day of the Omer
+IL	2031-05-02	omer		24th day of the Omer
+IL	2031-05-03	parashat		Parashat Achrei Mot-Kedoshim
+IL	2031-05-03	omer		25th day of the Omer
+IL	2031-05-04	holiday	modern	Herzl Day
+IL	2031-05-04	omer		26th day of the Omer
+IL	2031-05-05	omer		27th day of the Omer
+IL	2031-05-06	omer		28th day of the Omer
+IL	2031-05-07	holiday	minor	Pesach Sheni
+IL	2031-05-07	omer		29th day of the Omer
+IL	2031-05-08	omer		30th day of the Omer
+IL	2031-05-09	omer		31st day of the Omer
+IL	2031-05-10	parashat		Parashat Emor
+IL	2031-05-10	omer		32nd day of the Omer
+IL	2031-05-11	holiday	minor	Lag BaOmer
+IL	2031-05-11	omer		33rd day of the Omer
+IL	2031-05-12	omer		34th day of the Omer
+IL	2031-05-13	omer		35th day of the Omer
+IL	2031-05-14	omer		36th day of the Omer
+IL	2031-05-15	omer		37th day of the Omer
+IL	2031-05-16	omer		38th day of the Omer
+IL	2031-05-17	parashat		Parashat Behar-Bechukotai
+IL	2031-05-17	omer		39th day of the Omer
+IL	2031-05-18	omer		40th day of the Omer
+IL	2031-05-19	omer		41st day of the Omer
+IL	2031-05-20	omer		42nd day of the Omer
+IL	2031-05-21	holiday	modern	Yom Yerushalayim
+IL	2031-05-21	omer		43rd day of the Omer
+IL	2031-05-22	omer		44th day of the Omer
+IL	2031-05-23	roshchodesh		Rosh Chodesh Sivan
+IL	2031-05-23	omer		45th day of the Omer
+IL	2031-05-24	parashat		Parashat Bamidbar
+IL	2031-05-24	omer		46th day of the Omer
+IL	2031-05-25	omer		47th day of the Omer
+IL	2031-05-26	omer		48th day of the Omer
+IL	2031-05-27	omer		49th day of the Omer
+IL	2031-05-27	holiday	major	Erev Shavuot
+IL	2031-05-28	holiday	major	Shavuot
+IL	2031-05-31	parashat		Parashat Nasso
+IL	2031-06-07	parashat		Parashat Beha’alotcha
+IL	2031-06-14	parashat		Parashat Sh’lach
+IL	2031-06-21	parashat		Parashat Korach
+IL	2031-06-21	roshchodesh		Rosh Chodesh Tamuz
+IL	2031-06-22	roshchodesh		Rosh Chodesh Tamuz
+IL	2031-06-28	parashat		Parashat Chukat
+IL	2031-07-05	parashat		Parashat Balak
+IL	2031-07-08	holiday	fast	Tzom Tammuz
+IL	2031-07-12	parashat		Parashat Pinchas
+IL	2031-07-19	parashat		Parashat Matot-Masei
+IL	2031-07-20	holiday	modern	Jabotinsky Day
+IL	2031-07-21	roshchodesh		Rosh Chodesh Av
+IL	2031-07-26	parashat		Parashat Devarim
+IL	2031-07-26	holiday	shabbat	Shabbat Chazon
+IL	2031-07-28	holiday	major	Erev Tish’a B’Av
+IL	2031-07-29	holiday	major	Tish’a B’Av
+IL	2031-08-02	parashat		Parashat Vaetchanan
+IL	2031-08-02	holiday	shabbat	Shabbat Nachamu
+IL	2031-08-04	holiday	minor	Tu B’Av
+IL	2031-08-09	parashat		Parashat Eikev
+IL	2031-08-16	parashat		Parashat Re’eh
+IL	2031-08-19	roshchodesh		Rosh Chodesh Elul
+IL	2031-08-20	holiday	minor	Rosh Hashana LaBehemot
+IL	2031-08-20	roshchodesh		Rosh Chodesh Elul
+IL	2031-08-23	parashat		Parashat Shoftim
+IL	2031-08-30	parashat		Parashat Ki Teitzei
+IL	2031-09-06	parashat		Parashat Ki Tavo
+IL	2031-09-13	parashat		Parashat Nitzavim-Vayeilech
+IL	2031-09-13	holiday	minor	Leil Selichot
+IL	2031-09-17	holiday	major	Erev Rosh Hashana
+IL	2031-09-18	holiday	major	Rosh Hashana 5792
+IL	2031-09-19	holiday	major	Rosh Hashana II
+IL	2031-09-20	parashat		Parashat Ha’azinu
+IL	2031-09-20	holiday	shabbat	Shabbat Shuva
+IL	2031-09-21	holiday	fast	Tzom Gedaliah
+IL	2031-09-26	holiday	major	Erev Yom Kippur
+IL	2031-09-27	holiday	major	Yom Kippur
+IL	2031-10-01	holiday	major	Erev Sukkot
+IL	2031-10-02	holiday	major	Sukkot I
+IL	2031-10-03	holiday	major	Sukkot II (CH’’M)
+IL	2031-10-04	holiday	major	Sukkot III (CH’’M)
+IL	2031-10-05	holiday	major	Sukkot IV (CH’’M)
+IL	2031-10-06	holiday	major	Sukkot V (CH’’M)
+IL	2031-10-07	holiday	major	Sukkot VI (CH’’M)
+IL	2031-10-08	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2031-10-09	holiday	major	Shmini Atzeret
+IL	2031-10-11	parashat		Parashat Bereshit
+IL	2031-10-12	holiday	modern	Swords of Iron War Memorial Day
+IL	2031-10-17	roshchodesh		Rosh Chodesh Cheshvan
+IL	2031-10-18	parashat		Parashat Noach
+IL	2031-10-18	roshchodesh		Rosh Chodesh Cheshvan
+IL	2031-10-24	holiday	modern	Yom HaAliyah School Observance
+IL	2031-10-25	parashat		Parashat Lech-Lecha
+IL	2031-10-29	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2031-11-01	parashat		Parashat Vayera
+IL	2031-11-08	parashat		Parashat Chayei Sara
+IL	2031-11-13	holiday	modern	Sigd
+IL	2031-11-15	parashat		Parashat Toldot
+IL	2031-11-16	roshchodesh		Rosh Chodesh Kislev
+IL	2031-11-22	parashat		Parashat Vayetzei
+IL	2031-11-23	holiday	modern	Ben-Gurion Day
+IL	2031-11-29	parashat		Parashat Vayishlach
+IL	2031-12-06	parashat		Parashat Vayeshev
+IL	2031-12-09	holiday	major	Chanukah: 1 Candle
+IL	2031-12-10	holiday	major	Chanukah: 2 Candles
+IL	2031-12-11	holiday	major	Chanukah: 3 Candles
+IL	2031-12-12	holiday	major	Chanukah: 4 Candles
+IL	2031-12-13	parashat		Parashat Miketz
+IL	2031-12-13	holiday	major	Chanukah: 5 Candles
+IL	2031-12-14	holiday	major	Chanukah: 6 Candles
+IL	2031-12-15	holiday	minor	Chag HaBanot
+IL	2031-12-15	roshchodesh		Rosh Chodesh Tevet
+IL	2031-12-15	holiday	major	Chanukah: 7 Candles
+IL	2031-12-16	roshchodesh		Rosh Chodesh Tevet
+IL	2031-12-16	holiday	major	Chanukah: 8 Candles
+IL	2031-12-17	holiday	major	Chanukah: 8th Day
+IL	2031-12-20	parashat		Parashat Vayigash
+IL	2031-12-25	holiday	fast	Asara B’Tevet
+IL	2031-12-27	parashat		Parashat Vayechi
+DI	2032-01-03	parashat		Parashat Shemot
+DI	2032-01-10	parashat		Parashat Vaera
+DI	2032-01-14	roshchodesh		Rosh Chodesh Sh’vat
+DI	2032-01-17	parashat		Parashat Bo
+DI	2032-01-24	parashat		Parashat Beshalach
+DI	2032-01-24	holiday	shabbat	Shabbat Shirah
+DI	2032-01-28	holiday	minor	Tu BiShvat
+DI	2032-01-31	parashat		Parashat Yitro
+DI	2032-02-07	parashat		Parashat Mishpatim
+DI	2032-02-07	holiday	shabbat	Shabbat Shekalim
+DI	2032-02-12	roshchodesh		Rosh Chodesh Adar
+DI	2032-02-13	roshchodesh		Rosh Chodesh Adar
+DI	2032-02-14	parashat		Parashat Terumah
+DI	2032-02-21	parashat		Parashat Tetzaveh
+DI	2032-02-21	holiday	shabbat	Shabbat Zachor
+DI	2032-02-25	holiday	fast	Ta’anit Esther
+DI	2032-02-25	holiday	major	Erev Purim
+DI	2032-02-26	holiday	major	Purim
+DI	2032-02-27	holiday	minor	Shushan Purim
+DI	2032-02-28	parashat		Parashat Ki Tisa
+DI	2032-03-06	parashat		Parashat Vayakhel-Pekudei
+DI	2032-03-06	holiday	shabbat	Shabbat Parah
+DI	2032-03-13	parashat		Parashat Vayikra
+DI	2032-03-13	holiday	shabbat	Shabbat HaChodesh
+DI	2032-03-13	roshchodesh		Rosh Chodesh Nisan
+DI	2032-03-20	parashat		Parashat Tzav
+DI	2032-03-20	holiday	shabbat	Shabbat HaGadol
+DI	2032-03-22	holiday	modern	Yom HaAliyah
+DI	2032-03-26	holiday	fast	Ta’anit Bechorot
+DI	2032-03-26	holiday	major	Erev Pesach
+DI	2032-03-27	holiday	major	Pesach I
+DI	2032-03-28	holiday	major	Pesach II
+DI	2032-03-28	omer		1st day of the Omer
+DI	2032-03-29	holiday	major	Pesach III (CH’’M)
+DI	2032-03-29	omer		2nd day of the Omer
+DI	2032-03-30	holiday	major	Pesach IV (CH’’M)
+DI	2032-03-30	omer		3rd day of the Omer
+DI	2032-03-31	holiday	major	Pesach V (CH’’M)
+DI	2032-03-31	omer		4th day of the Omer
+DI	2032-04-01	holiday	major	Pesach VI (CH’’M)
+DI	2032-04-01	omer		5th day of the Omer
+DI	2032-04-02	holiday	major	Pesach VII
+DI	2032-04-02	omer		6th day of the Omer
+DI	2032-04-03	holiday	major	Pesach VIII
+DI	2032-04-03	omer		7th day of the Omer
+DI	2032-04-04	omer		8th day of the Omer
+DI	2032-04-05	omer		9th day of the Omer
+DI	2032-04-06	omer		10th day of the Omer
+DI	2032-04-07	omer		11th day of the Omer
+DI	2032-04-08	holiday	modern	Yom HaShoah
+DI	2032-04-08	omer		12th day of the Omer
+DI	2032-04-09	omer		13th day of the Omer
+DI	2032-04-10	parashat		Parashat Shmini
+DI	2032-04-10	omer		14th day of the Omer
+DI	2032-04-11	roshchodesh		Rosh Chodesh Iyyar
+DI	2032-04-11	omer		15th day of the Omer
+DI	2032-04-12	roshchodesh		Rosh Chodesh Iyyar
+DI	2032-04-12	omer		16th day of the Omer
+DI	2032-04-13	omer		17th day of the Omer
+DI	2032-04-14	holiday	modern	Yom HaZikaron
+DI	2032-04-14	omer		18th day of the Omer
+DI	2032-04-15	holiday	modern	Yom HaAtzma’ut
+DI	2032-04-15	omer		19th day of the Omer
+DI	2032-04-16	omer		20th day of the Omer
+DI	2032-04-17	parashat		Parashat Tazria-Metzora
+DI	2032-04-17	omer		21st day of the Omer
+DI	2032-04-18	omer		22nd day of the Omer
+DI	2032-04-19	omer		23rd day of the Omer
+DI	2032-04-20	omer		24th day of the Omer
+DI	2032-04-21	omer		25th day of the Omer
+DI	2032-04-22	omer		26th day of the Omer
+DI	2032-04-23	omer		27th day of the Omer
+DI	2032-04-24	parashat		Parashat Achrei Mot-Kedoshim
+DI	2032-04-24	omer		28th day of the Omer
+DI	2032-04-25	holiday	minor	Pesach Sheni
+DI	2032-04-25	omer		29th day of the Omer
+DI	2032-04-26	omer		30th day of the Omer
+DI	2032-04-27	omer		31st day of the Omer
+DI	2032-04-28	omer		32nd day of the Omer
+DI	2032-04-29	holiday	minor	Lag BaOmer
+DI	2032-04-29	omer		33rd day of the Omer
+DI	2032-04-30	omer		34th day of the Omer
+DI	2032-05-01	parashat		Parashat Emor
+DI	2032-05-01	omer		35th day of the Omer
+DI	2032-05-02	omer		36th day of the Omer
+DI	2032-05-03	omer		37th day of the Omer
+DI	2032-05-04	omer		38th day of the Omer
+DI	2032-05-05	omer		39th day of the Omer
+DI	2032-05-06	omer		40th day of the Omer
+DI	2032-05-07	omer		41st day of the Omer
+DI	2032-05-08	parashat		Parashat Behar-Bechukotai
+DI	2032-05-08	omer		42nd day of the Omer
+DI	2032-05-09	holiday	modern	Yom Yerushalayim
+DI	2032-05-09	omer		43rd day of the Omer
+DI	2032-05-10	omer		44th day of the Omer
+DI	2032-05-11	roshchodesh		Rosh Chodesh Sivan
+DI	2032-05-11	omer		45th day of the Omer
+DI	2032-05-12	omer		46th day of the Omer
+DI	2032-05-13	omer		47th day of the Omer
+DI	2032-05-14	omer		48th day of the Omer
+DI	2032-05-15	parashat		Parashat Bamidbar
+DI	2032-05-15	omer		49th day of the Omer
+DI	2032-05-15	holiday	major	Erev Shavuot
+DI	2032-05-16	holiday	major	Shavuot I
+DI	2032-05-17	holiday	major	Shavuot II
+DI	2032-05-22	parashat		Parashat Nasso
+DI	2032-05-29	parashat		Parashat Beha’alotcha
+DI	2032-06-05	parashat		Parashat Sh’lach
+DI	2032-06-09	roshchodesh		Rosh Chodesh Tamuz
+DI	2032-06-10	roshchodesh		Rosh Chodesh Tamuz
+DI	2032-06-12	parashat		Parashat Korach
+DI	2032-06-19	parashat		Parashat Chukat
+DI	2032-06-26	parashat		Parashat Balak
+DI	2032-06-27	holiday	fast	Tzom Tammuz
+DI	2032-07-03	parashat		Parashat Pinchas
+DI	2032-07-09	roshchodesh		Rosh Chodesh Av
+DI	2032-07-10	parashat		Parashat Matot-Masei
+DI	2032-07-17	parashat		Parashat Devarim
+DI	2032-07-17	holiday	shabbat	Shabbat Chazon
+DI	2032-07-17	holiday	major	Erev Tish’a B’Av
+DI	2032-07-18	holiday	major	Tish’a B’Av (observed)
+DI	2032-07-23	holiday	minor	Tu B’Av
+DI	2032-07-24	parashat		Parashat Vaetchanan
+DI	2032-07-24	holiday	shabbat	Shabbat Nachamu
+DI	2032-07-31	parashat		Parashat Eikev
+DI	2032-08-07	parashat		Parashat Re’eh
+DI	2032-08-07	roshchodesh		Rosh Chodesh Elul
+DI	2032-08-08	holiday	minor	Rosh Hashana LaBehemot
+DI	2032-08-08	roshchodesh		Rosh Chodesh Elul
+DI	2032-08-14	parashat		Parashat Shoftim
+DI	2032-08-21	parashat		Parashat Ki Teitzei
+DI	2032-08-28	parashat		Parashat Ki Tavo
+DI	2032-08-28	holiday	minor	Leil Selichot
+DI	2032-09-04	parashat		Parashat Nitzavim
+DI	2032-09-05	holiday	major	Erev Rosh Hashana
+DI	2032-09-06	holiday	major	Rosh Hashana 5793
+DI	2032-09-07	holiday	major	Rosh Hashana II
+DI	2032-09-08	holiday	fast	Tzom Gedaliah
+DI	2032-09-11	parashat		Parashat Vayeilech
+DI	2032-09-11	holiday	shabbat	Shabbat Shuva
+DI	2032-09-14	holiday	major	Erev Yom Kippur
+DI	2032-09-15	holiday	major	Yom Kippur
+DI	2032-09-18	parashat		Parashat Ha’azinu
+DI	2032-09-19	holiday	major	Erev Sukkot
+DI	2032-09-20	holiday	major	Sukkot I
+DI	2032-09-21	holiday	major	Sukkot II
+DI	2032-09-22	holiday	major	Sukkot III (CH’’M)
+DI	2032-09-23	holiday	major	Sukkot IV (CH’’M)
+DI	2032-09-24	holiday	major	Sukkot V (CH’’M)
+DI	2032-09-25	holiday	major	Sukkot VI (CH’’M)
+DI	2032-09-26	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2032-09-27	holiday	major	Shmini Atzeret
+DI	2032-09-28	holiday	major	Simchat Torah
+DI	2032-09-29	holiday	modern	Swords of Iron War Memorial Day
+DI	2032-10-02	parashat		Parashat Bereshit
+DI	2032-10-05	roshchodesh		Rosh Chodesh Cheshvan
+DI	2032-10-06	roshchodesh		Rosh Chodesh Cheshvan
+DI	2032-10-09	parashat		Parashat Noach
+DI	2032-10-16	parashat		Parashat Lech-Lecha
+DI	2032-10-23	parashat		Parashat Vayera
+DI	2032-10-30	parashat		Parashat Chayei Sara
+DI	2032-11-03	holiday	modern	Sigd
+DI	2032-11-04	roshchodesh		Rosh Chodesh Kislev
+DI	2032-11-06	parashat		Parashat Toldot
+DI	2032-11-13	parashat		Parashat Vayetzei
+DI	2032-11-20	parashat		Parashat Vayishlach
+DI	2032-11-27	parashat		Parashat Vayeshev
+DI	2032-11-27	holiday	major	Chanukah: 1 Candle
+DI	2032-11-28	holiday	major	Chanukah: 2 Candles
+DI	2032-11-29	holiday	major	Chanukah: 3 Candles
+DI	2032-11-30	holiday	major	Chanukah: 4 Candles
+DI	2032-12-01	holiday	major	Chanukah: 5 Candles
+DI	2032-12-02	holiday	major	Chanukah: 6 Candles
+DI	2032-12-03	holiday	minor	Chag HaBanot
+DI	2032-12-03	roshchodesh		Rosh Chodesh Tevet
+DI	2032-12-03	holiday	major	Chanukah: 7 Candles
+DI	2032-12-04	parashat		Parashat Miketz
+DI	2032-12-04	holiday	major	Chanukah: 8 Candles
+DI	2032-12-05	holiday	major	Chanukah: 8th Day
+DI	2032-12-11	parashat		Parashat Vayigash
+DI	2032-12-12	holiday	fast	Asara B’Tevet
+DI	2032-12-18	parashat		Parashat Vayechi
+DI	2032-12-25	parashat		Parashat Shemot
+IL	2032-01-03	parashat		Parashat Shemot
+IL	2032-01-05	holiday	modern	Hebrew Language Day
+IL	2032-01-10	parashat		Parashat Vaera
+IL	2032-01-14	roshchodesh		Rosh Chodesh Sh’vat
+IL	2032-01-17	parashat		Parashat Bo
+IL	2032-01-24	parashat		Parashat Beshalach
+IL	2032-01-24	holiday	shabbat	Shabbat Shirah
+IL	2032-01-28	holiday	minor	Tu BiShvat
+IL	2032-01-31	parashat		Parashat Yitro
+IL	2032-02-07	parashat		Parashat Mishpatim
+IL	2032-02-07	holiday	shabbat	Shabbat Shekalim
+IL	2032-02-12	holiday	modern	Family Day
+IL	2032-02-12	roshchodesh		Rosh Chodesh Adar
+IL	2032-02-13	roshchodesh		Rosh Chodesh Adar
+IL	2032-02-14	parashat		Parashat Terumah
+IL	2032-02-21	parashat		Parashat Tetzaveh
+IL	2032-02-21	holiday	shabbat	Shabbat Zachor
+IL	2032-02-25	holiday	fast	Ta’anit Esther
+IL	2032-02-25	holiday	major	Erev Purim
+IL	2032-02-26	holiday	major	Purim
+IL	2032-02-27	holiday	minor	Shushan Purim
+IL	2032-02-28	parashat		Parashat Ki Tisa
+IL	2032-03-06	parashat		Parashat Vayakhel-Pekudei
+IL	2032-03-06	holiday	shabbat	Shabbat Parah
+IL	2032-03-13	parashat		Parashat Vayikra
+IL	2032-03-13	holiday	shabbat	Shabbat HaChodesh
+IL	2032-03-13	roshchodesh		Rosh Chodesh Nisan
+IL	2032-03-20	parashat		Parashat Tzav
+IL	2032-03-20	holiday	shabbat	Shabbat HaGadol
+IL	2032-03-22	holiday	modern	Yom HaAliyah
+IL	2032-03-26	holiday	fast	Ta’anit Bechorot
+IL	2032-03-26	holiday	major	Erev Pesach
+IL	2032-03-27	holiday	major	Pesach I
+IL	2032-03-28	holiday	major	Pesach II (CH’’M)
+IL	2032-03-28	omer		1st day of the Omer
+IL	2032-03-29	holiday	major	Pesach III (CH’’M)
+IL	2032-03-29	omer		2nd day of the Omer
+IL	2032-03-30	holiday	major	Pesach IV (CH’’M)
+IL	2032-03-30	omer		3rd day of the Omer
+IL	2032-03-31	holiday	major	Pesach V (CH’’M)
+IL	2032-03-31	omer		4th day of the Omer
+IL	2032-04-01	holiday	major	Pesach VI (CH’’M)
+IL	2032-04-01	omer		5th day of the Omer
+IL	2032-04-02	holiday	major	Pesach VII
+IL	2032-04-02	omer		6th day of the Omer
+IL	2032-04-03	parashat		Parashat Shmini
+IL	2032-04-03	omer		7th day of the Omer
+IL	2032-04-04	omer		8th day of the Omer
+IL	2032-04-05	omer		9th day of the Omer
+IL	2032-04-06	omer		10th day of the Omer
+IL	2032-04-07	omer		11th day of the Omer
+IL	2032-04-08	holiday	modern	Yom HaShoah
+IL	2032-04-08	omer		12th day of the Omer
+IL	2032-04-09	omer		13th day of the Omer
+IL	2032-04-10	parashat		Parashat Tazria-Metzora
+IL	2032-04-10	omer		14th day of the Omer
+IL	2032-04-11	roshchodesh		Rosh Chodesh Iyyar
+IL	2032-04-11	omer		15th day of the Omer
+IL	2032-04-12	roshchodesh		Rosh Chodesh Iyyar
+IL	2032-04-12	omer		16th day of the Omer
+IL	2032-04-13	omer		17th day of the Omer
+IL	2032-04-14	holiday	modern	Yom HaZikaron
+IL	2032-04-14	omer		18th day of the Omer
+IL	2032-04-15	holiday	modern	Yom HaAtzma’ut
+IL	2032-04-15	omer		19th day of the Omer
+IL	2032-04-16	omer		20th day of the Omer
+IL	2032-04-17	parashat		Parashat Achrei Mot-Kedoshim
+IL	2032-04-17	omer		21st day of the Omer
+IL	2032-04-18	omer		22nd day of the Omer
+IL	2032-04-19	omer		23rd day of the Omer
+IL	2032-04-20	omer		24th day of the Omer
+IL	2032-04-21	holiday	modern	Herzl Day
+IL	2032-04-21	omer		25th day of the Omer
+IL	2032-04-22	omer		26th day of the Omer
+IL	2032-04-23	omer		27th day of the Omer
+IL	2032-04-24	parashat		Parashat Emor
+IL	2032-04-24	omer		28th day of the Omer
+IL	2032-04-25	holiday	minor	Pesach Sheni
+IL	2032-04-25	omer		29th day of the Omer
+IL	2032-04-26	omer		30th day of the Omer
+IL	2032-04-27	omer		31st day of the Omer
+IL	2032-04-28	omer		32nd day of the Omer
+IL	2032-04-29	holiday	minor	Lag BaOmer
+IL	2032-04-29	omer		33rd day of the Omer
+IL	2032-04-30	omer		34th day of the Omer
+IL	2032-05-01	parashat		Parashat Behar
+IL	2032-05-01	omer		35th day of the Omer
+IL	2032-05-02	omer		36th day of the Omer
+IL	2032-05-03	omer		37th day of the Omer
+IL	2032-05-04	omer		38th day of the Omer
+IL	2032-05-05	omer		39th day of the Omer
+IL	2032-05-06	omer		40th day of the Omer
+IL	2032-05-07	omer		41st day of the Omer
+IL	2032-05-08	parashat		Parashat Bechukotai
+IL	2032-05-08	omer		42nd day of the Omer
+IL	2032-05-09	holiday	modern	Yom Yerushalayim
+IL	2032-05-09	omer		43rd day of the Omer
+IL	2032-05-10	omer		44th day of the Omer
+IL	2032-05-11	roshchodesh		Rosh Chodesh Sivan
+IL	2032-05-11	omer		45th day of the Omer
+IL	2032-05-12	omer		46th day of the Omer
+IL	2032-05-13	omer		47th day of the Omer
+IL	2032-05-14	omer		48th day of the Omer
+IL	2032-05-15	parashat		Parashat Bamidbar
+IL	2032-05-15	omer		49th day of the Omer
+IL	2032-05-15	holiday	major	Erev Shavuot
+IL	2032-05-16	holiday	major	Shavuot
+IL	2032-05-22	parashat		Parashat Nasso
+IL	2032-05-29	parashat		Parashat Beha’alotcha
+IL	2032-06-05	parashat		Parashat Sh’lach
+IL	2032-06-09	roshchodesh		Rosh Chodesh Tamuz
+IL	2032-06-10	roshchodesh		Rosh Chodesh Tamuz
+IL	2032-06-12	parashat		Parashat Korach
+IL	2032-06-19	parashat		Parashat Chukat
+IL	2032-06-26	parashat		Parashat Balak
+IL	2032-06-27	holiday	fast	Tzom Tammuz
+IL	2032-07-03	parashat		Parashat Pinchas
+IL	2032-07-08	holiday	modern	Jabotinsky Day
+IL	2032-07-09	roshchodesh		Rosh Chodesh Av
+IL	2032-07-10	parashat		Parashat Matot-Masei
+IL	2032-07-17	parashat		Parashat Devarim
+IL	2032-07-17	holiday	shabbat	Shabbat Chazon
+IL	2032-07-17	holiday	major	Erev Tish’a B’Av
+IL	2032-07-18	holiday	major	Tish’a B’Av (observed)
+IL	2032-07-23	holiday	minor	Tu B’Av
+IL	2032-07-24	parashat		Parashat Vaetchanan
+IL	2032-07-24	holiday	shabbat	Shabbat Nachamu
+IL	2032-07-31	parashat		Parashat Eikev
+IL	2032-08-07	parashat		Parashat Re’eh
+IL	2032-08-07	roshchodesh		Rosh Chodesh Elul
+IL	2032-08-08	holiday	minor	Rosh Hashana LaBehemot
+IL	2032-08-08	roshchodesh		Rosh Chodesh Elul
+IL	2032-08-14	parashat		Parashat Shoftim
+IL	2032-08-21	parashat		Parashat Ki Teitzei
+IL	2032-08-28	parashat		Parashat Ki Tavo
+IL	2032-08-28	holiday	minor	Leil Selichot
+IL	2032-09-04	parashat		Parashat Nitzavim
+IL	2032-09-05	holiday	major	Erev Rosh Hashana
+IL	2032-09-06	holiday	major	Rosh Hashana 5793
+IL	2032-09-07	holiday	major	Rosh Hashana II
+IL	2032-09-08	holiday	fast	Tzom Gedaliah
+IL	2032-09-11	parashat		Parashat Vayeilech
+IL	2032-09-11	holiday	shabbat	Shabbat Shuva
+IL	2032-09-14	holiday	major	Erev Yom Kippur
+IL	2032-09-15	holiday	major	Yom Kippur
+IL	2032-09-18	parashat		Parashat Ha’azinu
+IL	2032-09-19	holiday	major	Erev Sukkot
+IL	2032-09-20	holiday	major	Sukkot I
+IL	2032-09-21	holiday	major	Sukkot II (CH’’M)
+IL	2032-09-22	holiday	major	Sukkot III (CH’’M)
+IL	2032-09-23	holiday	major	Sukkot IV (CH’’M)
+IL	2032-09-24	holiday	major	Sukkot V (CH’’M)
+IL	2032-09-25	holiday	major	Sukkot VI (CH’’M)
+IL	2032-09-26	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2032-09-27	holiday	major	Shmini Atzeret
+IL	2032-09-29	holiday	modern	Swords of Iron War Memorial Day
+IL	2032-10-02	parashat		Parashat Bereshit
+IL	2032-10-05	roshchodesh		Rosh Chodesh Cheshvan
+IL	2032-10-06	roshchodesh		Rosh Chodesh Cheshvan
+IL	2032-10-09	parashat		Parashat Noach
+IL	2032-10-12	holiday	modern	Yom HaAliyah School Observance
+IL	2032-10-16	parashat		Parashat Lech-Lecha
+IL	2032-10-17	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2032-10-23	parashat		Parashat Vayera
+IL	2032-10-30	parashat		Parashat Chayei Sara
+IL	2032-11-03	holiday	modern	Sigd
+IL	2032-11-04	roshchodesh		Rosh Chodesh Kislev
+IL	2032-11-06	parashat		Parashat Toldot
+IL	2032-11-09	holiday	modern	Ben-Gurion Day
+IL	2032-11-13	parashat		Parashat Vayetzei
+IL	2032-11-20	parashat		Parashat Vayishlach
+IL	2032-11-27	parashat		Parashat Vayeshev
+IL	2032-11-27	holiday	major	Chanukah: 1 Candle
+IL	2032-11-28	holiday	major	Chanukah: 2 Candles
+IL	2032-11-29	holiday	major	Chanukah: 3 Candles
+IL	2032-11-30	holiday	major	Chanukah: 4 Candles
+IL	2032-12-01	holiday	major	Chanukah: 5 Candles
+IL	2032-12-02	holiday	major	Chanukah: 6 Candles
+IL	2032-12-03	holiday	minor	Chag HaBanot
+IL	2032-12-03	roshchodesh		Rosh Chodesh Tevet
+IL	2032-12-03	holiday	major	Chanukah: 7 Candles
+IL	2032-12-04	parashat		Parashat Miketz
+IL	2032-12-04	holiday	major	Chanukah: 8 Candles
+IL	2032-12-05	holiday	major	Chanukah: 8th Day
+IL	2032-12-11	parashat		Parashat Vayigash
+IL	2032-12-12	holiday	fast	Asara B’Tevet
+IL	2032-12-18	parashat		Parashat Vayechi
+IL	2032-12-23	holiday	modern	Hebrew Language Day
+IL	2032-12-25	parashat		Parashat Shemot
+DI	2033-01-01	parashat		Parashat Vaera
+DI	2033-01-01	roshchodesh		Rosh Chodesh Sh’vat
+DI	2033-01-08	parashat		Parashat Bo
+DI	2033-01-15	parashat		Parashat Beshalach
+DI	2033-01-15	holiday	shabbat	Shabbat Shirah
+DI	2033-01-15	holiday	minor	Tu BiShvat
+DI	2033-01-22	parashat		Parashat Yitro
+DI	2033-01-29	parashat		Parashat Mishpatim
+DI	2033-01-30	roshchodesh		Rosh Chodesh Adar I
+DI	2033-01-31	roshchodesh		Rosh Chodesh Adar I
+DI	2033-02-05	parashat		Parashat Terumah
+DI	2033-02-12	parashat		Parashat Tetzaveh
+DI	2033-02-13	holiday	minor	Purim Katan
+DI	2033-02-14	holiday	minor	Shushan Purim Katan
+DI	2033-02-19	parashat		Parashat Ki Tisa
+DI	2033-02-26	parashat		Parashat Vayakhel
+DI	2033-02-26	holiday	shabbat	Shabbat Shekalim
+DI	2033-03-01	roshchodesh		Rosh Chodesh Adar II
+DI	2033-03-02	roshchodesh		Rosh Chodesh Adar II
+DI	2033-03-05	parashat		Parashat Pekudei
+DI	2033-03-12	parashat		Parashat Vayikra
+DI	2033-03-12	holiday	shabbat	Shabbat Zachor
+DI	2033-03-14	holiday	fast	Ta’anit Esther
+DI	2033-03-14	holiday	major	Erev Purim
+DI	2033-03-15	holiday	major	Purim
+DI	2033-03-16	holiday	minor	Shushan Purim
+DI	2033-03-19	parashat		Parashat Tzav
+DI	2033-03-19	holiday	shabbat	Shabbat Parah
+DI	2033-03-26	parashat		Parashat Shmini
+DI	2033-03-26	holiday	shabbat	Shabbat HaChodesh
+DI	2033-03-31	roshchodesh		Rosh Chodesh Nisan
+DI	2033-04-02	parashat		Parashat Tazria
+DI	2033-04-09	parashat		Parashat Metzora
+DI	2033-04-09	holiday	shabbat	Shabbat HaGadol
+DI	2033-04-09	holiday	modern	Yom HaAliyah
+DI	2033-04-13	holiday	fast	Ta’anit Bechorot
+DI	2033-04-13	holiday	major	Erev Pesach
+DI	2033-04-14	holiday	major	Pesach I
+DI	2033-04-15	holiday	major	Pesach II
+DI	2033-04-15	omer		1st day of the Omer
+DI	2033-04-16	holiday	major	Pesach III (CH’’M)
+DI	2033-04-16	omer		2nd day of the Omer
+DI	2033-04-17	holiday	major	Pesach IV (CH’’M)
+DI	2033-04-17	omer		3rd day of the Omer
+DI	2033-04-18	holiday	major	Pesach V (CH’’M)
+DI	2033-04-18	omer		4th day of the Omer
+DI	2033-04-19	holiday	major	Pesach VI (CH’’M)
+DI	2033-04-19	omer		5th day of the Omer
+DI	2033-04-20	holiday	major	Pesach VII
+DI	2033-04-20	omer		6th day of the Omer
+DI	2033-04-21	holiday	major	Pesach VIII
+DI	2033-04-21	omer		7th day of the Omer
+DI	2033-04-22	omer		8th day of the Omer
+DI	2033-04-23	parashat		Parashat Achrei Mot
+DI	2033-04-23	omer		9th day of the Omer
+DI	2033-04-24	omer		10th day of the Omer
+DI	2033-04-25	omer		11th day of the Omer
+DI	2033-04-26	holiday	modern	Yom HaShoah
+DI	2033-04-26	omer		12th day of the Omer
+DI	2033-04-27	omer		13th day of the Omer
+DI	2033-04-28	omer		14th day of the Omer
+DI	2033-04-29	roshchodesh		Rosh Chodesh Iyyar
+DI	2033-04-29	omer		15th day of the Omer
+DI	2033-04-30	parashat		Parashat Kedoshim
+DI	2033-04-30	roshchodesh		Rosh Chodesh Iyyar
+DI	2033-04-30	omer		16th day of the Omer
+DI	2033-05-01	omer		17th day of the Omer
+DI	2033-05-02	omer		18th day of the Omer
+DI	2033-05-03	holiday	modern	Yom HaZikaron
+DI	2033-05-03	omer		19th day of the Omer
+DI	2033-05-04	holiday	modern	Yom HaAtzma’ut
+DI	2033-05-04	omer		20th day of the Omer
+DI	2033-05-05	omer		21st day of the Omer
+DI	2033-05-06	omer		22nd day of the Omer
+DI	2033-05-07	parashat		Parashat Emor
+DI	2033-05-07	omer		23rd day of the Omer
+DI	2033-05-08	omer		24th day of the Omer
+DI	2033-05-09	omer		25th day of the Omer
+DI	2033-05-10	omer		26th day of the Omer
+DI	2033-05-11	omer		27th day of the Omer
+DI	2033-05-12	omer		28th day of the Omer
+DI	2033-05-13	holiday	minor	Pesach Sheni
+DI	2033-05-13	omer		29th day of the Omer
+DI	2033-05-14	parashat		Parashat Behar
+DI	2033-05-14	omer		30th day of the Omer
+DI	2033-05-15	omer		31st day of the Omer
+DI	2033-05-16	omer		32nd day of the Omer
+DI	2033-05-17	holiday	minor	Lag BaOmer
+DI	2033-05-17	omer		33rd day of the Omer
+DI	2033-05-18	omer		34th day of the Omer
+DI	2033-05-19	omer		35th day of the Omer
+DI	2033-05-20	omer		36th day of the Omer
+DI	2033-05-21	parashat		Parashat Bechukotai
+DI	2033-05-21	omer		37th day of the Omer
+DI	2033-05-22	omer		38th day of the Omer
+DI	2033-05-23	omer		39th day of the Omer
+DI	2033-05-24	omer		40th day of the Omer
+DI	2033-05-25	omer		41st day of the Omer
+DI	2033-05-26	omer		42nd day of the Omer
+DI	2033-05-27	holiday	modern	Yom Yerushalayim
+DI	2033-05-27	omer		43rd day of the Omer
+DI	2033-05-28	parashat		Parashat Bamidbar
+DI	2033-05-28	omer		44th day of the Omer
+DI	2033-05-29	roshchodesh		Rosh Chodesh Sivan
+DI	2033-05-29	omer		45th day of the Omer
+DI	2033-05-30	omer		46th day of the Omer
+DI	2033-05-31	omer		47th day of the Omer
+DI	2033-06-01	omer		48th day of the Omer
+DI	2033-06-02	omer		49th day of the Omer
+DI	2033-06-02	holiday	major	Erev Shavuot
+DI	2033-06-03	holiday	major	Shavuot I
+DI	2033-06-04	holiday	major	Shavuot II
+DI	2033-06-11	parashat		Parashat Nasso
+DI	2033-06-18	parashat		Parashat Beha’alotcha
+DI	2033-06-25	parashat		Parashat Sh’lach
+DI	2033-06-27	roshchodesh		Rosh Chodesh Tamuz
+DI	2033-06-28	roshchodesh		Rosh Chodesh Tamuz
+DI	2033-07-02	parashat		Parashat Korach
+DI	2033-07-09	parashat		Parashat Chukat-Balak
+DI	2033-07-14	holiday	fast	Tzom Tammuz
+DI	2033-07-16	parashat		Parashat Pinchas
+DI	2033-07-23	parashat		Parashat Matot-Masei
+DI	2033-07-27	roshchodesh		Rosh Chodesh Av
+DI	2033-07-30	parashat		Parashat Devarim
+DI	2033-07-30	holiday	shabbat	Shabbat Chazon
+DI	2033-08-03	holiday	major	Erev Tish’a B’Av
+DI	2033-08-04	holiday	major	Tish’a B’Av
+DI	2033-08-06	parashat		Parashat Vaetchanan
+DI	2033-08-06	holiday	shabbat	Shabbat Nachamu
+DI	2033-08-10	holiday	minor	Tu B’Av
+DI	2033-08-13	parashat		Parashat Eikev
+DI	2033-08-20	parashat		Parashat Re’eh
+DI	2033-08-25	roshchodesh		Rosh Chodesh Elul
+DI	2033-08-26	holiday	minor	Rosh Hashana LaBehemot
+DI	2033-08-26	roshchodesh		Rosh Chodesh Elul
+DI	2033-08-27	parashat		Parashat Shoftim
+DI	2033-09-03	parashat		Parashat Ki Teitzei
+DI	2033-09-10	parashat		Parashat Ki Tavo
+DI	2033-09-17	parashat		Parashat Nitzavim-Vayeilech
+DI	2033-09-17	holiday	minor	Leil Selichot
+DI	2033-09-23	holiday	major	Erev Rosh Hashana
+DI	2033-09-24	holiday	major	Rosh Hashana 5794
+DI	2033-09-25	holiday	major	Rosh Hashana II
+DI	2033-09-26	holiday	fast	Tzom Gedaliah
+DI	2033-10-01	parashat		Parashat Ha’azinu
+DI	2033-10-01	holiday	shabbat	Shabbat Shuva
+DI	2033-10-02	holiday	major	Erev Yom Kippur
+DI	2033-10-03	holiday	major	Yom Kippur
+DI	2033-10-07	holiday	major	Erev Sukkot
+DI	2033-10-08	holiday	major	Sukkot I
+DI	2033-10-09	holiday	major	Sukkot II
+DI	2033-10-10	holiday	major	Sukkot III (CH’’M)
+DI	2033-10-11	holiday	major	Sukkot IV (CH’’M)
+DI	2033-10-12	holiday	major	Sukkot V (CH’’M)
+DI	2033-10-13	holiday	major	Sukkot VI (CH’’M)
+DI	2033-10-14	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2033-10-15	holiday	major	Shmini Atzeret
+DI	2033-10-16	holiday	major	Simchat Torah
+DI	2033-10-17	holiday	modern	Swords of Iron War Memorial Day
+DI	2033-10-22	parashat		Parashat Bereshit
+DI	2033-10-23	roshchodesh		Rosh Chodesh Cheshvan
+DI	2033-10-24	roshchodesh		Rosh Chodesh Cheshvan
+DI	2033-10-29	parashat		Parashat Noach
+DI	2033-11-05	parashat		Parashat Lech-Lecha
+DI	2033-11-12	parashat		Parashat Vayera
+DI	2033-11-19	parashat		Parashat Chayei Sara
+DI	2033-11-21	holiday	modern	Sigd
+DI	2033-11-22	roshchodesh		Rosh Chodesh Kislev
+DI	2033-11-23	roshchodesh		Rosh Chodesh Kislev
+DI	2033-11-26	parashat		Parashat Toldot
+DI	2033-12-03	parashat		Parashat Vayetzei
+DI	2033-12-10	parashat		Parashat Vayishlach
+DI	2033-12-16	holiday	major	Chanukah: 1 Candle
+DI	2033-12-17	parashat		Parashat Vayeshev
+DI	2033-12-17	holiday	major	Chanukah: 2 Candles
+DI	2033-12-18	holiday	major	Chanukah: 3 Candles
+DI	2033-12-19	holiday	major	Chanukah: 4 Candles
+DI	2033-12-20	holiday	major	Chanukah: 5 Candles
+DI	2033-12-21	holiday	major	Chanukah: 6 Candles
+DI	2033-12-22	holiday	minor	Chag HaBanot
+DI	2033-12-22	roshchodesh		Rosh Chodesh Tevet
+DI	2033-12-22	holiday	major	Chanukah: 7 Candles
+DI	2033-12-23	roshchodesh		Rosh Chodesh Tevet
+DI	2033-12-23	holiday	major	Chanukah: 8 Candles
+DI	2033-12-24	parashat		Parashat Miketz
+DI	2033-12-24	holiday	major	Chanukah: 8th Day
+DI	2033-12-31	parashat		Parashat Vayigash
+IL	2033-01-01	parashat		Parashat Vaera
+IL	2033-01-01	roshchodesh		Rosh Chodesh Sh’vat
+IL	2033-01-08	parashat		Parashat Bo
+IL	2033-01-15	parashat		Parashat Beshalach
+IL	2033-01-15	holiday	shabbat	Shabbat Shirah
+IL	2033-01-15	holiday	minor	Tu BiShvat
+IL	2033-01-22	parashat		Parashat Yitro
+IL	2033-01-29	parashat		Parashat Mishpatim
+IL	2033-01-30	holiday	modern	Family Day
+IL	2033-01-30	roshchodesh		Rosh Chodesh Adar I
+IL	2033-01-31	roshchodesh		Rosh Chodesh Adar I
+IL	2033-02-05	parashat		Parashat Terumah
+IL	2033-02-12	parashat		Parashat Tetzaveh
+IL	2033-02-13	holiday	minor	Purim Katan
+IL	2033-02-14	holiday	minor	Shushan Purim Katan
+IL	2033-02-19	parashat		Parashat Ki Tisa
+IL	2033-02-26	parashat		Parashat Vayakhel
+IL	2033-02-26	holiday	shabbat	Shabbat Shekalim
+IL	2033-03-01	roshchodesh		Rosh Chodesh Adar II
+IL	2033-03-02	roshchodesh		Rosh Chodesh Adar II
+IL	2033-03-05	parashat		Parashat Pekudei
+IL	2033-03-12	parashat		Parashat Vayikra
+IL	2033-03-12	holiday	shabbat	Shabbat Zachor
+IL	2033-03-14	holiday	fast	Ta’anit Esther
+IL	2033-03-14	holiday	major	Erev Purim
+IL	2033-03-15	holiday	major	Purim
+IL	2033-03-16	holiday	minor	Shushan Purim
+IL	2033-03-19	parashat		Parashat Tzav
+IL	2033-03-19	holiday	shabbat	Shabbat Parah
+IL	2033-03-26	parashat		Parashat Shmini
+IL	2033-03-26	holiday	shabbat	Shabbat HaChodesh
+IL	2033-03-31	roshchodesh		Rosh Chodesh Nisan
+IL	2033-04-02	parashat		Parashat Tazria
+IL	2033-04-09	parashat		Parashat Metzora
+IL	2033-04-09	holiday	shabbat	Shabbat HaGadol
+IL	2033-04-09	holiday	modern	Yom HaAliyah
+IL	2033-04-13	holiday	fast	Ta’anit Bechorot
+IL	2033-04-13	holiday	major	Erev Pesach
+IL	2033-04-14	holiday	major	Pesach I
+IL	2033-04-15	holiday	major	Pesach II (CH’’M)
+IL	2033-04-15	omer		1st day of the Omer
+IL	2033-04-16	holiday	major	Pesach III (CH’’M)
+IL	2033-04-16	omer		2nd day of the Omer
+IL	2033-04-17	holiday	major	Pesach IV (CH’’M)
+IL	2033-04-17	omer		3rd day of the Omer
+IL	2033-04-18	holiday	major	Pesach V (CH’’M)
+IL	2033-04-18	omer		4th day of the Omer
+IL	2033-04-19	holiday	major	Pesach VI (CH’’M)
+IL	2033-04-19	omer		5th day of the Omer
+IL	2033-04-20	holiday	major	Pesach VII
+IL	2033-04-20	omer		6th day of the Omer
+IL	2033-04-21	omer		7th day of the Omer
+IL	2033-04-22	omer		8th day of the Omer
+IL	2033-04-23	parashat		Parashat Achrei Mot
+IL	2033-04-23	omer		9th day of the Omer
+IL	2033-04-24	omer		10th day of the Omer
+IL	2033-04-25	omer		11th day of the Omer
+IL	2033-04-26	holiday	modern	Yom HaShoah
+IL	2033-04-26	omer		12th day of the Omer
+IL	2033-04-27	omer		13th day of the Omer
+IL	2033-04-28	omer		14th day of the Omer
+IL	2033-04-29	roshchodesh		Rosh Chodesh Iyyar
+IL	2033-04-29	omer		15th day of the Omer
+IL	2033-04-30	parashat		Parashat Kedoshim
+IL	2033-04-30	roshchodesh		Rosh Chodesh Iyyar
+IL	2033-04-30	omer		16th day of the Omer
+IL	2033-05-01	omer		17th day of the Omer
+IL	2033-05-02	omer		18th day of the Omer
+IL	2033-05-03	holiday	modern	Yom HaZikaron
+IL	2033-05-03	omer		19th day of the Omer
+IL	2033-05-04	holiday	modern	Yom HaAtzma’ut
+IL	2033-05-04	omer		20th day of the Omer
+IL	2033-05-05	omer		21st day of the Omer
+IL	2033-05-06	omer		22nd day of the Omer
+IL	2033-05-07	parashat		Parashat Emor
+IL	2033-05-07	omer		23rd day of the Omer
+IL	2033-05-08	omer		24th day of the Omer
+IL	2033-05-09	holiday	modern	Herzl Day
+IL	2033-05-09	omer		25th day of the Omer
+IL	2033-05-10	omer		26th day of the Omer
+IL	2033-05-11	omer		27th day of the Omer
+IL	2033-05-12	omer		28th day of the Omer
+IL	2033-05-13	holiday	minor	Pesach Sheni
+IL	2033-05-13	omer		29th day of the Omer
+IL	2033-05-14	parashat		Parashat Behar
+IL	2033-05-14	omer		30th day of the Omer
+IL	2033-05-15	omer		31st day of the Omer
+IL	2033-05-16	omer		32nd day of the Omer
+IL	2033-05-17	holiday	minor	Lag BaOmer
+IL	2033-05-17	omer		33rd day of the Omer
+IL	2033-05-18	omer		34th day of the Omer
+IL	2033-05-19	omer		35th day of the Omer
+IL	2033-05-20	omer		36th day of the Omer
+IL	2033-05-21	parashat		Parashat Bechukotai
+IL	2033-05-21	omer		37th day of the Omer
+IL	2033-05-22	omer		38th day of the Omer
+IL	2033-05-23	omer		39th day of the Omer
+IL	2033-05-24	omer		40th day of the Omer
+IL	2033-05-25	omer		41st day of the Omer
+IL	2033-05-26	omer		42nd day of the Omer
+IL	2033-05-27	holiday	modern	Yom Yerushalayim
+IL	2033-05-27	omer		43rd day of the Omer
+IL	2033-05-28	parashat		Parashat Bamidbar
+IL	2033-05-28	omer		44th day of the Omer
+IL	2033-05-29	roshchodesh		Rosh Chodesh Sivan
+IL	2033-05-29	omer		45th day of the Omer
+IL	2033-05-30	omer		46th day of the Omer
+IL	2033-05-31	omer		47th day of the Omer
+IL	2033-06-01	omer		48th day of the Omer
+IL	2033-06-02	omer		49th day of the Omer
+IL	2033-06-02	holiday	major	Erev Shavuot
+IL	2033-06-03	holiday	major	Shavuot
+IL	2033-06-04	parashat		Parashat Nasso
+IL	2033-06-11	parashat		Parashat Beha’alotcha
+IL	2033-06-18	parashat		Parashat Sh’lach
+IL	2033-06-25	parashat		Parashat Korach
+IL	2033-06-27	roshchodesh		Rosh Chodesh Tamuz
+IL	2033-06-28	roshchodesh		Rosh Chodesh Tamuz
+IL	2033-07-02	parashat		Parashat Chukat
+IL	2033-07-09	parashat		Parashat Balak
+IL	2033-07-14	holiday	fast	Tzom Tammuz
+IL	2033-07-16	parashat		Parashat Pinchas
+IL	2033-07-23	parashat		Parashat Matot-Masei
+IL	2033-07-26	holiday	modern	Jabotinsky Day
+IL	2033-07-27	roshchodesh		Rosh Chodesh Av
+IL	2033-07-30	parashat		Parashat Devarim
+IL	2033-07-30	holiday	shabbat	Shabbat Chazon
+IL	2033-08-03	holiday	major	Erev Tish’a B’Av
+IL	2033-08-04	holiday	major	Tish’a B’Av
+IL	2033-08-06	parashat		Parashat Vaetchanan
+IL	2033-08-06	holiday	shabbat	Shabbat Nachamu
+IL	2033-08-10	holiday	minor	Tu B’Av
+IL	2033-08-13	parashat		Parashat Eikev
+IL	2033-08-20	parashat		Parashat Re’eh
+IL	2033-08-25	roshchodesh		Rosh Chodesh Elul
+IL	2033-08-26	holiday	minor	Rosh Hashana LaBehemot
+IL	2033-08-26	roshchodesh		Rosh Chodesh Elul
+IL	2033-08-27	parashat		Parashat Shoftim
+IL	2033-09-03	parashat		Parashat Ki Teitzei
+IL	2033-09-10	parashat		Parashat Ki Tavo
+IL	2033-09-17	parashat		Parashat Nitzavim-Vayeilech
+IL	2033-09-17	holiday	minor	Leil Selichot
+IL	2033-09-23	holiday	major	Erev Rosh Hashana
+IL	2033-09-24	holiday	major	Rosh Hashana 5794
+IL	2033-09-25	holiday	major	Rosh Hashana II
+IL	2033-09-26	holiday	fast	Tzom Gedaliah
+IL	2033-10-01	parashat		Parashat Ha’azinu
+IL	2033-10-01	holiday	shabbat	Shabbat Shuva
+IL	2033-10-02	holiday	major	Erev Yom Kippur
+IL	2033-10-03	holiday	major	Yom Kippur
+IL	2033-10-07	holiday	major	Erev Sukkot
+IL	2033-10-08	holiday	major	Sukkot I
+IL	2033-10-09	holiday	major	Sukkot II (CH’’M)
+IL	2033-10-10	holiday	major	Sukkot III (CH’’M)
+IL	2033-10-11	holiday	major	Sukkot IV (CH’’M)
+IL	2033-10-12	holiday	major	Sukkot V (CH’’M)
+IL	2033-10-13	holiday	major	Sukkot VI (CH’’M)
+IL	2033-10-14	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2033-10-15	holiday	major	Shmini Atzeret
+IL	2033-10-17	holiday	modern	Swords of Iron War Memorial Day
+IL	2033-10-22	parashat		Parashat Bereshit
+IL	2033-10-23	roshchodesh		Rosh Chodesh Cheshvan
+IL	2033-10-24	roshchodesh		Rosh Chodesh Cheshvan
+IL	2033-10-29	parashat		Parashat Noach
+IL	2033-10-30	holiday	modern	Yom HaAliyah School Observance
+IL	2033-11-03	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2033-11-05	parashat		Parashat Lech-Lecha
+IL	2033-11-12	parashat		Parashat Vayera
+IL	2033-11-19	parashat		Parashat Chayei Sara
+IL	2033-11-21	holiday	modern	Sigd
+IL	2033-11-22	roshchodesh		Rosh Chodesh Kislev
+IL	2033-11-23	roshchodesh		Rosh Chodesh Kislev
+IL	2033-11-26	parashat		Parashat Toldot
+IL	2033-11-28	holiday	modern	Ben-Gurion Day
+IL	2033-12-03	parashat		Parashat Vayetzei
+IL	2033-12-10	parashat		Parashat Vayishlach
+IL	2033-12-16	holiday	major	Chanukah: 1 Candle
+IL	2033-12-17	parashat		Parashat Vayeshev
+IL	2033-12-17	holiday	major	Chanukah: 2 Candles
+IL	2033-12-18	holiday	major	Chanukah: 3 Candles
+IL	2033-12-19	holiday	major	Chanukah: 4 Candles
+IL	2033-12-20	holiday	major	Chanukah: 5 Candles
+IL	2033-12-21	holiday	major	Chanukah: 6 Candles
+IL	2033-12-22	holiday	minor	Chag HaBanot
+IL	2033-12-22	roshchodesh		Rosh Chodesh Tevet
+IL	2033-12-22	holiday	major	Chanukah: 7 Candles
+IL	2033-12-23	roshchodesh		Rosh Chodesh Tevet
+IL	2033-12-23	holiday	major	Chanukah: 8 Candles
+IL	2033-12-24	parashat		Parashat Miketz
+IL	2033-12-24	holiday	major	Chanukah: 8th Day
+IL	2033-12-31	parashat		Parashat Vayigash
+DI	2034-01-01	holiday	fast	Asara B’Tevet
+DI	2034-01-07	parashat		Parashat Vayechi
+DI	2034-01-14	parashat		Parashat Shemot
+DI	2034-01-21	parashat		Parashat Vaera
+DI	2034-01-21	roshchodesh		Rosh Chodesh Sh’vat
+DI	2034-01-28	parashat		Parashat Bo
+DI	2034-02-04	parashat		Parashat Beshalach
+DI	2034-02-04	holiday	shabbat	Shabbat Shirah
+DI	2034-02-04	holiday	minor	Tu BiShvat
+DI	2034-02-11	parashat		Parashat Yitro
+DI	2034-02-18	parashat		Parashat Mishpatim
+DI	2034-02-18	holiday	shabbat	Shabbat Shekalim
+DI	2034-02-19	roshchodesh		Rosh Chodesh Adar
+DI	2034-02-20	roshchodesh		Rosh Chodesh Adar
+DI	2034-02-25	parashat		Parashat Terumah
+DI	2034-03-02	holiday	fast	Ta’anit Esther
+DI	2034-03-04	parashat		Parashat Tetzaveh
+DI	2034-03-04	holiday	shabbat	Shabbat Zachor
+DI	2034-03-04	holiday	major	Erev Purim
+DI	2034-03-05	holiday	major	Purim
+DI	2034-03-06	holiday	minor	Shushan Purim
+DI	2034-03-11	parashat		Parashat Ki Tisa
+DI	2034-03-11	holiday	shabbat	Shabbat Parah
+DI	2034-03-18	parashat		Parashat Vayakhel-Pekudei
+DI	2034-03-18	holiday	shabbat	Shabbat HaChodesh
+DI	2034-03-21	roshchodesh		Rosh Chodesh Nisan
+DI	2034-03-25	parashat		Parashat Vayikra
+DI	2034-03-30	holiday	modern	Yom HaAliyah
+DI	2034-04-01	parashat		Parashat Tzav
+DI	2034-04-01	holiday	shabbat	Shabbat HaGadol
+DI	2034-04-03	holiday	fast	Ta’anit Bechorot
+DI	2034-04-03	holiday	major	Erev Pesach
+DI	2034-04-04	holiday	major	Pesach I
+DI	2034-04-05	holiday	major	Pesach II
+DI	2034-04-05	omer		1st day of the Omer
+DI	2034-04-06	holiday	major	Pesach III (CH’’M)
+DI	2034-04-06	omer		2nd day of the Omer
+DI	2034-04-07	holiday	major	Pesach IV (CH’’M)
+DI	2034-04-07	omer		3rd day of the Omer
+DI	2034-04-08	holiday	major	Pesach V (CH’’M)
+DI	2034-04-08	omer		4th day of the Omer
+DI	2034-04-09	holiday	major	Pesach VI (CH’’M)
+DI	2034-04-09	omer		5th day of the Omer
+DI	2034-04-10	holiday	major	Pesach VII
+DI	2034-04-10	omer		6th day of the Omer
+DI	2034-04-11	holiday	major	Pesach VIII
+DI	2034-04-11	omer		7th day of the Omer
+DI	2034-04-12	omer		8th day of the Omer
+DI	2034-04-13	omer		9th day of the Omer
+DI	2034-04-14	omer		10th day of the Omer
+DI	2034-04-15	parashat		Parashat Shmini
+DI	2034-04-15	omer		11th day of the Omer
+DI	2034-04-16	omer		12th day of the Omer
+DI	2034-04-17	holiday	modern	Yom HaShoah
+DI	2034-04-17	omer		13th day of the Omer
+DI	2034-04-18	omer		14th day of the Omer
+DI	2034-04-19	roshchodesh		Rosh Chodesh Iyyar
+DI	2034-04-19	omer		15th day of the Omer
+DI	2034-04-20	roshchodesh		Rosh Chodesh Iyyar
+DI	2034-04-20	omer		16th day of the Omer
+DI	2034-04-21	omer		17th day of the Omer
+DI	2034-04-22	parashat		Parashat Tazria-Metzora
+DI	2034-04-22	omer		18th day of the Omer
+DI	2034-04-23	omer		19th day of the Omer
+DI	2034-04-24	holiday	modern	Yom HaZikaron
+DI	2034-04-24	omer		20th day of the Omer
+DI	2034-04-25	holiday	modern	Yom HaAtzma’ut
+DI	2034-04-25	omer		21st day of the Omer
+DI	2034-04-26	omer		22nd day of the Omer
+DI	2034-04-27	omer		23rd day of the Omer
+DI	2034-04-28	omer		24th day of the Omer
+DI	2034-04-29	parashat		Parashat Achrei Mot-Kedoshim
+DI	2034-04-29	omer		25th day of the Omer
+DI	2034-04-30	omer		26th day of the Omer
+DI	2034-05-01	omer		27th day of the Omer
+DI	2034-05-02	omer		28th day of the Omer
+DI	2034-05-03	holiday	minor	Pesach Sheni
+DI	2034-05-03	omer		29th day of the Omer
+DI	2034-05-04	omer		30th day of the Omer
+DI	2034-05-05	omer		31st day of the Omer
+DI	2034-05-06	parashat		Parashat Emor
+DI	2034-05-06	omer		32nd day of the Omer
+DI	2034-05-07	holiday	minor	Lag BaOmer
+DI	2034-05-07	omer		33rd day of the Omer
+DI	2034-05-08	omer		34th day of the Omer
+DI	2034-05-09	omer		35th day of the Omer
+DI	2034-05-10	omer		36th day of the Omer
+DI	2034-05-11	omer		37th day of the Omer
+DI	2034-05-12	omer		38th day of the Omer
+DI	2034-05-13	parashat		Parashat Behar-Bechukotai
+DI	2034-05-13	omer		39th day of the Omer
+DI	2034-05-14	omer		40th day of the Omer
+DI	2034-05-15	omer		41st day of the Omer
+DI	2034-05-16	omer		42nd day of the Omer
+DI	2034-05-17	holiday	modern	Yom Yerushalayim
+DI	2034-05-17	omer		43rd day of the Omer
+DI	2034-05-18	omer		44th day of the Omer
+DI	2034-05-19	roshchodesh		Rosh Chodesh Sivan
+DI	2034-05-19	omer		45th day of the Omer
+DI	2034-05-20	parashat		Parashat Bamidbar
+DI	2034-05-20	omer		46th day of the Omer
+DI	2034-05-21	omer		47th day of the Omer
+DI	2034-05-22	omer		48th day of the Omer
+DI	2034-05-23	omer		49th day of the Omer
+DI	2034-05-23	holiday	major	Erev Shavuot
+DI	2034-05-24	holiday	major	Shavuot I
+DI	2034-05-25	holiday	major	Shavuot II
+DI	2034-05-27	parashat		Parashat Nasso
+DI	2034-06-03	parashat		Parashat Beha’alotcha
+DI	2034-06-10	parashat		Parashat Sh’lach
+DI	2034-06-17	parashat		Parashat Korach
+DI	2034-06-17	roshchodesh		Rosh Chodesh Tamuz
+DI	2034-06-18	roshchodesh		Rosh Chodesh Tamuz
+DI	2034-06-24	parashat		Parashat Chukat
+DI	2034-07-01	parashat		Parashat Balak
+DI	2034-07-04	holiday	fast	Tzom Tammuz
+DI	2034-07-08	parashat		Parashat Pinchas
+DI	2034-07-15	parashat		Parashat Matot-Masei
+DI	2034-07-17	roshchodesh		Rosh Chodesh Av
+DI	2034-07-22	parashat		Parashat Devarim
+DI	2034-07-22	holiday	shabbat	Shabbat Chazon
+DI	2034-07-24	holiday	major	Erev Tish’a B’Av
+DI	2034-07-25	holiday	major	Tish’a B’Av
+DI	2034-07-29	parashat		Parashat Vaetchanan
+DI	2034-07-29	holiday	shabbat	Shabbat Nachamu
+DI	2034-07-31	holiday	minor	Tu B’Av
+DI	2034-08-05	parashat		Parashat Eikev
+DI	2034-08-12	parashat		Parashat Re’eh
+DI	2034-08-15	roshchodesh		Rosh Chodesh Elul
+DI	2034-08-16	holiday	minor	Rosh Hashana LaBehemot
+DI	2034-08-16	roshchodesh		Rosh Chodesh Elul
+DI	2034-08-19	parashat		Parashat Shoftim
+DI	2034-08-26	parashat		Parashat Ki Teitzei
+DI	2034-09-02	parashat		Parashat Ki Tavo
+DI	2034-09-09	parashat		Parashat Nitzavim-Vayeilech
+DI	2034-09-09	holiday	minor	Leil Selichot
+DI	2034-09-13	holiday	major	Erev Rosh Hashana
+DI	2034-09-14	holiday	major	Rosh Hashana 5795
+DI	2034-09-15	holiday	major	Rosh Hashana II
+DI	2034-09-16	parashat		Parashat Ha’azinu
+DI	2034-09-16	holiday	shabbat	Shabbat Shuva
+DI	2034-09-17	holiday	fast	Tzom Gedaliah
+DI	2034-09-22	holiday	major	Erev Yom Kippur
+DI	2034-09-23	holiday	major	Yom Kippur
+DI	2034-09-27	holiday	major	Erev Sukkot
+DI	2034-09-28	holiday	major	Sukkot I
+DI	2034-09-29	holiday	major	Sukkot II
+DI	2034-09-30	holiday	major	Sukkot III (CH’’M)
+DI	2034-10-01	holiday	major	Sukkot IV (CH’’M)
+DI	2034-10-02	holiday	major	Sukkot V (CH’’M)
+DI	2034-10-03	holiday	major	Sukkot VI (CH’’M)
+DI	2034-10-04	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2034-10-05	holiday	major	Shmini Atzeret
+DI	2034-10-06	holiday	major	Simchat Torah
+DI	2034-10-07	parashat		Parashat Bereshit
+DI	2034-10-08	holiday	modern	Swords of Iron War Memorial Day
+DI	2034-10-13	roshchodesh		Rosh Chodesh Cheshvan
+DI	2034-10-14	parashat		Parashat Noach
+DI	2034-10-14	roshchodesh		Rosh Chodesh Cheshvan
+DI	2034-10-21	parashat		Parashat Lech-Lecha
+DI	2034-10-28	parashat		Parashat Vayera
+DI	2034-11-04	parashat		Parashat Chayei Sara
+DI	2034-11-09	holiday	modern	Sigd
+DI	2034-11-11	parashat		Parashat Toldot
+DI	2034-11-12	roshchodesh		Rosh Chodesh Kislev
+DI	2034-11-13	roshchodesh		Rosh Chodesh Kislev
+DI	2034-11-18	parashat		Parashat Vayetzei
+DI	2034-11-25	parashat		Parashat Vayishlach
+DI	2034-12-02	parashat		Parashat Vayeshev
+DI	2034-12-06	holiday	major	Chanukah: 1 Candle
+DI	2034-12-07	holiday	major	Chanukah: 2 Candles
+DI	2034-12-08	holiday	major	Chanukah: 3 Candles
+DI	2034-12-09	parashat		Parashat Miketz
+DI	2034-12-09	holiday	major	Chanukah: 4 Candles
+DI	2034-12-10	holiday	major	Chanukah: 5 Candles
+DI	2034-12-11	holiday	major	Chanukah: 6 Candles
+DI	2034-12-12	holiday	minor	Chag HaBanot
+DI	2034-12-12	roshchodesh		Rosh Chodesh Tevet
+DI	2034-12-12	holiday	major	Chanukah: 7 Candles
+DI	2034-12-13	roshchodesh		Rosh Chodesh Tevet
+DI	2034-12-13	holiday	major	Chanukah: 8 Candles
+DI	2034-12-14	holiday	major	Chanukah: 8th Day
+DI	2034-12-16	parashat		Parashat Vayigash
+DI	2034-12-22	holiday	fast	Asara B’Tevet
+DI	2034-12-23	parashat		Parashat Vayechi
+DI	2034-12-30	parashat		Parashat Shemot
+IL	2034-01-01	holiday	fast	Asara B’Tevet
+IL	2034-01-07	parashat		Parashat Vayechi
+IL	2034-01-12	holiday	modern	Hebrew Language Day
+IL	2034-01-14	parashat		Parashat Shemot
+IL	2034-01-21	parashat		Parashat Vaera
+IL	2034-01-21	roshchodesh		Rosh Chodesh Sh’vat
+IL	2034-01-28	parashat		Parashat Bo
+IL	2034-02-04	parashat		Parashat Beshalach
+IL	2034-02-04	holiday	shabbat	Shabbat Shirah
+IL	2034-02-04	holiday	minor	Tu BiShvat
+IL	2034-02-11	parashat		Parashat Yitro
+IL	2034-02-18	parashat		Parashat Mishpatim
+IL	2034-02-18	holiday	shabbat	Shabbat Shekalim
+IL	2034-02-19	holiday	modern	Family Day
+IL	2034-02-19	roshchodesh		Rosh Chodesh Adar
+IL	2034-02-20	roshchodesh		Rosh Chodesh Adar
+IL	2034-02-25	parashat		Parashat Terumah
+IL	2034-03-02	holiday	fast	Ta’anit Esther
+IL	2034-03-04	parashat		Parashat Tetzaveh
+IL	2034-03-04	holiday	shabbat	Shabbat Zachor
+IL	2034-03-04	holiday	major	Erev Purim
+IL	2034-03-05	holiday	major	Purim
+IL	2034-03-06	holiday	minor	Shushan Purim
+IL	2034-03-11	parashat		Parashat Ki Tisa
+IL	2034-03-11	holiday	shabbat	Shabbat Parah
+IL	2034-03-18	parashat		Parashat Vayakhel-Pekudei
+IL	2034-03-18	holiday	shabbat	Shabbat HaChodesh
+IL	2034-03-21	roshchodesh		Rosh Chodesh Nisan
+IL	2034-03-25	parashat		Parashat Vayikra
+IL	2034-03-30	holiday	modern	Yom HaAliyah
+IL	2034-04-01	parashat		Parashat Tzav
+IL	2034-04-01	holiday	shabbat	Shabbat HaGadol
+IL	2034-04-03	holiday	fast	Ta’anit Bechorot
+IL	2034-04-03	holiday	major	Erev Pesach
+IL	2034-04-04	holiday	major	Pesach I
+IL	2034-04-05	holiday	major	Pesach II (CH’’M)
+IL	2034-04-05	omer		1st day of the Omer
+IL	2034-04-06	holiday	major	Pesach III (CH’’M)
+IL	2034-04-06	omer		2nd day of the Omer
+IL	2034-04-07	holiday	major	Pesach IV (CH’’M)
+IL	2034-04-07	omer		3rd day of the Omer
+IL	2034-04-08	holiday	major	Pesach V (CH’’M)
+IL	2034-04-08	omer		4th day of the Omer
+IL	2034-04-09	holiday	major	Pesach VI (CH’’M)
+IL	2034-04-09	omer		5th day of the Omer
+IL	2034-04-10	holiday	major	Pesach VII
+IL	2034-04-10	omer		6th day of the Omer
+IL	2034-04-11	omer		7th day of the Omer
+IL	2034-04-12	omer		8th day of the Omer
+IL	2034-04-13	omer		9th day of the Omer
+IL	2034-04-14	omer		10th day of the Omer
+IL	2034-04-15	parashat		Parashat Shmini
+IL	2034-04-15	omer		11th day of the Omer
+IL	2034-04-16	omer		12th day of the Omer
+IL	2034-04-17	holiday	modern	Yom HaShoah
+IL	2034-04-17	omer		13th day of the Omer
+IL	2034-04-18	omer		14th day of the Omer
+IL	2034-04-19	roshchodesh		Rosh Chodesh Iyyar
+IL	2034-04-19	omer		15th day of the Omer
+IL	2034-04-20	roshchodesh		Rosh Chodesh Iyyar
+IL	2034-04-20	omer		16th day of the Omer
+IL	2034-04-21	omer		17th day of the Omer
+IL	2034-04-22	parashat		Parashat Tazria-Metzora
+IL	2034-04-22	omer		18th day of the Omer
+IL	2034-04-23	omer		19th day of the Omer
+IL	2034-04-24	holiday	modern	Yom HaZikaron
+IL	2034-04-24	omer		20th day of the Omer
+IL	2034-04-25	holiday	modern	Yom HaAtzma’ut
+IL	2034-04-25	omer		21st day of the Omer
+IL	2034-04-26	omer		22nd day of the Omer
+IL	2034-04-27	omer		23rd day of the Omer
+IL	2034-04-28	omer		24th day of the Omer
+IL	2034-04-29	parashat		Parashat Achrei Mot-Kedoshim
+IL	2034-04-29	omer		25th day of the Omer
+IL	2034-04-30	holiday	modern	Herzl Day
+IL	2034-04-30	omer		26th day of the Omer
+IL	2034-05-01	omer		27th day of the Omer
+IL	2034-05-02	omer		28th day of the Omer
+IL	2034-05-03	holiday	minor	Pesach Sheni
+IL	2034-05-03	omer		29th day of the Omer
+IL	2034-05-04	omer		30th day of the Omer
+IL	2034-05-05	omer		31st day of the Omer
+IL	2034-05-06	parashat		Parashat Emor
+IL	2034-05-06	omer		32nd day of the Omer
+IL	2034-05-07	holiday	minor	Lag BaOmer
+IL	2034-05-07	omer		33rd day of the Omer
+IL	2034-05-08	omer		34th day of the Omer
+IL	2034-05-09	omer		35th day of the Omer
+IL	2034-05-10	omer		36th day of the Omer
+IL	2034-05-11	omer		37th day of the Omer
+IL	2034-05-12	omer		38th day of the Omer
+IL	2034-05-13	parashat		Parashat Behar-Bechukotai
+IL	2034-05-13	omer		39th day of the Omer
+IL	2034-05-14	omer		40th day of the Omer
+IL	2034-05-15	omer		41st day of the Omer
+IL	2034-05-16	omer		42nd day of the Omer
+IL	2034-05-17	holiday	modern	Yom Yerushalayim
+IL	2034-05-17	omer		43rd day of the Omer
+IL	2034-05-18	omer		44th day of the Omer
+IL	2034-05-19	roshchodesh		Rosh Chodesh Sivan
+IL	2034-05-19	omer		45th day of the Omer
+IL	2034-05-20	parashat		Parashat Bamidbar
+IL	2034-05-20	omer		46th day of the Omer
+IL	2034-05-21	omer		47th day of the Omer
+IL	2034-05-22	omer		48th day of the Omer
+IL	2034-05-23	omer		49th day of the Omer
+IL	2034-05-23	holiday	major	Erev Shavuot
+IL	2034-05-24	holiday	major	Shavuot
+IL	2034-05-27	parashat		Parashat Nasso
+IL	2034-06-03	parashat		Parashat Beha’alotcha
+IL	2034-06-10	parashat		Parashat Sh’lach
+IL	2034-06-17	parashat		Parashat Korach
+IL	2034-06-17	roshchodesh		Rosh Chodesh Tamuz
+IL	2034-06-18	roshchodesh		Rosh Chodesh Tamuz
+IL	2034-06-24	parashat		Parashat Chukat
+IL	2034-07-01	parashat		Parashat Balak
+IL	2034-07-04	holiday	fast	Tzom Tammuz
+IL	2034-07-08	parashat		Parashat Pinchas
+IL	2034-07-15	parashat		Parashat Matot-Masei
+IL	2034-07-16	holiday	modern	Jabotinsky Day
+IL	2034-07-17	roshchodesh		Rosh Chodesh Av
+IL	2034-07-22	parashat		Parashat Devarim
+IL	2034-07-22	holiday	shabbat	Shabbat Chazon
+IL	2034-07-24	holiday	major	Erev Tish’a B’Av
+IL	2034-07-25	holiday	major	Tish’a B’Av
+IL	2034-07-29	parashat		Parashat Vaetchanan
+IL	2034-07-29	holiday	shabbat	Shabbat Nachamu
+IL	2034-07-31	holiday	minor	Tu B’Av
+IL	2034-08-05	parashat		Parashat Eikev
+IL	2034-08-12	parashat		Parashat Re’eh
+IL	2034-08-15	roshchodesh		Rosh Chodesh Elul
+IL	2034-08-16	holiday	minor	Rosh Hashana LaBehemot
+IL	2034-08-16	roshchodesh		Rosh Chodesh Elul
+IL	2034-08-19	parashat		Parashat Shoftim
+IL	2034-08-26	parashat		Parashat Ki Teitzei
+IL	2034-09-02	parashat		Parashat Ki Tavo
+IL	2034-09-09	parashat		Parashat Nitzavim-Vayeilech
+IL	2034-09-09	holiday	minor	Leil Selichot
+IL	2034-09-13	holiday	major	Erev Rosh Hashana
+IL	2034-09-14	holiday	major	Rosh Hashana 5795
+IL	2034-09-15	holiday	major	Rosh Hashana II
+IL	2034-09-16	parashat		Parashat Ha’azinu
+IL	2034-09-16	holiday	shabbat	Shabbat Shuva
+IL	2034-09-17	holiday	fast	Tzom Gedaliah
+IL	2034-09-22	holiday	major	Erev Yom Kippur
+IL	2034-09-23	holiday	major	Yom Kippur
+IL	2034-09-27	holiday	major	Erev Sukkot
+IL	2034-09-28	holiday	major	Sukkot I
+IL	2034-09-29	holiday	major	Sukkot II (CH’’M)
+IL	2034-09-30	holiday	major	Sukkot III (CH’’M)
+IL	2034-10-01	holiday	major	Sukkot IV (CH’’M)
+IL	2034-10-02	holiday	major	Sukkot V (CH’’M)
+IL	2034-10-03	holiday	major	Sukkot VI (CH’’M)
+IL	2034-10-04	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2034-10-05	holiday	major	Shmini Atzeret
+IL	2034-10-07	parashat		Parashat Bereshit
+IL	2034-10-08	holiday	modern	Swords of Iron War Memorial Day
+IL	2034-10-13	roshchodesh		Rosh Chodesh Cheshvan
+IL	2034-10-14	parashat		Parashat Noach
+IL	2034-10-14	roshchodesh		Rosh Chodesh Cheshvan
+IL	2034-10-20	holiday	modern	Yom HaAliyah School Observance
+IL	2034-10-21	parashat		Parashat Lech-Lecha
+IL	2034-10-25	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2034-10-28	parashat		Parashat Vayera
+IL	2034-11-04	parashat		Parashat Chayei Sara
+IL	2034-11-09	holiday	modern	Sigd
+IL	2034-11-11	parashat		Parashat Toldot
+IL	2034-11-12	roshchodesh		Rosh Chodesh Kislev
+IL	2034-11-13	roshchodesh		Rosh Chodesh Kislev
+IL	2034-11-18	parashat		Parashat Vayetzei
+IL	2034-11-19	holiday	modern	Ben-Gurion Day
+IL	2034-11-25	parashat		Parashat Vayishlach
+IL	2034-12-02	parashat		Parashat Vayeshev
+IL	2034-12-06	holiday	major	Chanukah: 1 Candle
+IL	2034-12-07	holiday	major	Chanukah: 2 Candles
+IL	2034-12-08	holiday	major	Chanukah: 3 Candles
+IL	2034-12-09	parashat		Parashat Miketz
+IL	2034-12-09	holiday	major	Chanukah: 4 Candles
+IL	2034-12-10	holiday	major	Chanukah: 5 Candles
+IL	2034-12-11	holiday	major	Chanukah: 6 Candles
+IL	2034-12-12	holiday	minor	Chag HaBanot
+IL	2034-12-12	roshchodesh		Rosh Chodesh Tevet
+IL	2034-12-12	holiday	major	Chanukah: 7 Candles
+IL	2034-12-13	roshchodesh		Rosh Chodesh Tevet
+IL	2034-12-13	holiday	major	Chanukah: 8 Candles
+IL	2034-12-14	holiday	major	Chanukah: 8th Day
+IL	2034-12-16	parashat		Parashat Vayigash
+IL	2034-12-22	holiday	fast	Asara B’Tevet
+IL	2034-12-23	parashat		Parashat Vayechi
+IL	2034-12-30	parashat		Parashat Shemot
+DI	2035-01-06	parashat		Parashat Vaera
+DI	2035-01-11	roshchodesh		Rosh Chodesh Sh’vat
+DI	2035-01-13	parashat		Parashat Bo
+DI	2035-01-20	parashat		Parashat Beshalach
+DI	2035-01-20	holiday	shabbat	Shabbat Shirah
+DI	2035-01-25	holiday	minor	Tu BiShvat
+DI	2035-01-27	parashat		Parashat Yitro
+DI	2035-02-03	parashat		Parashat Mishpatim
+DI	2035-02-09	roshchodesh		Rosh Chodesh Adar I
+DI	2035-02-10	parashat		Parashat Terumah
+DI	2035-02-10	roshchodesh		Rosh Chodesh Adar I
+DI	2035-02-17	parashat		Parashat Tetzaveh
+DI	2035-02-23	holiday	minor	Purim Katan
+DI	2035-02-24	parashat		Parashat Ki Tisa
+DI	2035-02-24	holiday	minor	Shushan Purim Katan
+DI	2035-03-03	parashat		Parashat Vayakhel
+DI	2035-03-10	parashat		Parashat Pekudei
+DI	2035-03-10	holiday	shabbat	Shabbat Shekalim
+DI	2035-03-11	roshchodesh		Rosh Chodesh Adar II
+DI	2035-03-12	roshchodesh		Rosh Chodesh Adar II
+DI	2035-03-17	parashat		Parashat Vayikra
+DI	2035-03-22	holiday	fast	Ta’anit Esther
+DI	2035-03-24	parashat		Parashat Tzav
+DI	2035-03-24	holiday	shabbat	Shabbat Zachor
+DI	2035-03-24	holiday	major	Erev Purim
+DI	2035-03-25	holiday	major	Purim
+DI	2035-03-26	holiday	minor	Shushan Purim
+DI	2035-03-31	parashat		Parashat Shmini
+DI	2035-03-31	holiday	shabbat	Shabbat Parah
+DI	2035-04-07	parashat		Parashat Tazria
+DI	2035-04-07	holiday	shabbat	Shabbat HaChodesh
+DI	2035-04-10	roshchodesh		Rosh Chodesh Nisan
+DI	2035-04-14	parashat		Parashat Metzora
+DI	2035-04-19	holiday	modern	Yom HaAliyah
+DI	2035-04-21	parashat		Parashat Achrei Mot
+DI	2035-04-21	holiday	shabbat	Shabbat HaGadol
+DI	2035-04-23	holiday	fast	Ta’anit Bechorot
+DI	2035-04-23	holiday	major	Erev Pesach
+DI	2035-04-24	holiday	major	Pesach I
+DI	2035-04-25	holiday	major	Pesach II
+DI	2035-04-25	omer		1st day of the Omer
+DI	2035-04-26	holiday	major	Pesach III (CH’’M)
+DI	2035-04-26	omer		2nd day of the Omer
+DI	2035-04-27	holiday	major	Pesach IV (CH’’M)
+DI	2035-04-27	omer		3rd day of the Omer
+DI	2035-04-28	holiday	major	Pesach V (CH’’M)
+DI	2035-04-28	omer		4th day of the Omer
+DI	2035-04-29	holiday	major	Pesach VI (CH’’M)
+DI	2035-04-29	omer		5th day of the Omer
+DI	2035-04-30	holiday	major	Pesach VII
+DI	2035-04-30	omer		6th day of the Omer
+DI	2035-05-01	holiday	major	Pesach VIII
+DI	2035-05-01	omer		7th day of the Omer
+DI	2035-05-02	omer		8th day of the Omer
+DI	2035-05-03	omer		9th day of the Omer
+DI	2035-05-04	omer		10th day of the Omer
+DI	2035-05-05	parashat		Parashat Kedoshim
+DI	2035-05-05	omer		11th day of the Omer
+DI	2035-05-06	omer		12th day of the Omer
+DI	2035-05-07	holiday	modern	Yom HaShoah
+DI	2035-05-07	omer		13th day of the Omer
+DI	2035-05-08	omer		14th day of the Omer
+DI	2035-05-09	roshchodesh		Rosh Chodesh Iyyar
+DI	2035-05-09	omer		15th day of the Omer
+DI	2035-05-10	roshchodesh		Rosh Chodesh Iyyar
+DI	2035-05-10	omer		16th day of the Omer
+DI	2035-05-11	omer		17th day of the Omer
+DI	2035-05-12	parashat		Parashat Emor
+DI	2035-05-12	omer		18th day of the Omer
+DI	2035-05-13	omer		19th day of the Omer
+DI	2035-05-14	holiday	modern	Yom HaZikaron
+DI	2035-05-14	omer		20th day of the Omer
+DI	2035-05-15	holiday	modern	Yom HaAtzma’ut
+DI	2035-05-15	omer		21st day of the Omer
+DI	2035-05-16	omer		22nd day of the Omer
+DI	2035-05-17	omer		23rd day of the Omer
+DI	2035-05-18	omer		24th day of the Omer
+DI	2035-05-19	parashat		Parashat Behar
+DI	2035-05-19	omer		25th day of the Omer
+DI	2035-05-20	omer		26th day of the Omer
+DI	2035-05-21	omer		27th day of the Omer
+DI	2035-05-22	omer		28th day of the Omer
+DI	2035-05-23	holiday	minor	Pesach Sheni
+DI	2035-05-23	omer		29th day of the Omer
+DI	2035-05-24	omer		30th day of the Omer
+DI	2035-05-25	omer		31st day of the Omer
+DI	2035-05-26	parashat		Parashat Bechukotai
+DI	2035-05-26	omer		32nd day of the Omer
+DI	2035-05-27	holiday	minor	Lag BaOmer
+DI	2035-05-27	omer		33rd day of the Omer
+DI	2035-05-28	omer		34th day of the Omer
+DI	2035-05-29	omer		35th day of the Omer
+DI	2035-05-30	omer		36th day of the Omer
+DI	2035-05-31	omer		37th day of the Omer
+DI	2035-06-01	omer		38th day of the Omer
+DI	2035-06-02	parashat		Parashat Bamidbar
+DI	2035-06-02	omer		39th day of the Omer
+DI	2035-06-03	omer		40th day of the Omer
+DI	2035-06-04	omer		41st day of the Omer
+DI	2035-06-05	omer		42nd day of the Omer
+DI	2035-06-06	holiday	modern	Yom Yerushalayim
+DI	2035-06-06	omer		43rd day of the Omer
+DI	2035-06-07	omer		44th day of the Omer
+DI	2035-06-08	roshchodesh		Rosh Chodesh Sivan
+DI	2035-06-08	omer		45th day of the Omer
+DI	2035-06-09	parashat		Parashat Nasso
+DI	2035-06-09	omer		46th day of the Omer
+DI	2035-06-10	omer		47th day of the Omer
+DI	2035-06-11	omer		48th day of the Omer
+DI	2035-06-12	omer		49th day of the Omer
+DI	2035-06-12	holiday	major	Erev Shavuot
+DI	2035-06-13	holiday	major	Shavuot I
+DI	2035-06-14	holiday	major	Shavuot II
+DI	2035-06-16	parashat		Parashat Beha’alotcha
+DI	2035-06-23	parashat		Parashat Sh’lach
+DI	2035-06-30	parashat		Parashat Korach
+DI	2035-07-07	parashat		Parashat Chukat
+DI	2035-07-07	roshchodesh		Rosh Chodesh Tamuz
+DI	2035-07-08	roshchodesh		Rosh Chodesh Tamuz
+DI	2035-07-14	parashat		Parashat Balak
+DI	2035-07-21	parashat		Parashat Pinchas
+DI	2035-07-24	holiday	fast	Tzom Tammuz
+DI	2035-07-28	parashat		Parashat Matot
+DI	2035-08-04	parashat		Parashat Masei
+DI	2035-08-06	roshchodesh		Rosh Chodesh Av
+DI	2035-08-11	parashat		Parashat Devarim
+DI	2035-08-11	holiday	shabbat	Shabbat Chazon
+DI	2035-08-13	holiday	major	Erev Tish’a B’Av
+DI	2035-08-14	holiday	major	Tish’a B’Av
+DI	2035-08-18	parashat		Parashat Vaetchanan
+DI	2035-08-18	holiday	shabbat	Shabbat Nachamu
+DI	2035-08-20	holiday	minor	Tu B’Av
+DI	2035-08-25	parashat		Parashat Eikev
+DI	2035-09-01	parashat		Parashat Re’eh
+DI	2035-09-04	roshchodesh		Rosh Chodesh Elul
+DI	2035-09-05	holiday	minor	Rosh Hashana LaBehemot
+DI	2035-09-05	roshchodesh		Rosh Chodesh Elul
+DI	2035-09-08	parashat		Parashat Shoftim
+DI	2035-09-15	parashat		Parashat Ki Teitzei
+DI	2035-09-22	parashat		Parashat Ki Tavo
+DI	2035-09-29	parashat		Parashat Nitzavim-Vayeilech
+DI	2035-09-29	holiday	minor	Leil Selichot
+DI	2035-10-03	holiday	major	Erev Rosh Hashana
+DI	2035-10-04	holiday	major	Rosh Hashana 5796
+DI	2035-10-05	holiday	major	Rosh Hashana II
+DI	2035-10-06	parashat		Parashat Ha’azinu
+DI	2035-10-06	holiday	shabbat	Shabbat Shuva
+DI	2035-10-07	holiday	fast	Tzom Gedaliah
+DI	2035-10-12	holiday	major	Erev Yom Kippur
+DI	2035-10-13	holiday	major	Yom Kippur
+DI	2035-10-17	holiday	major	Erev Sukkot
+DI	2035-10-18	holiday	major	Sukkot I
+DI	2035-10-19	holiday	major	Sukkot II
+DI	2035-10-20	holiday	major	Sukkot III (CH’’M)
+DI	2035-10-21	holiday	major	Sukkot IV (CH’’M)
+DI	2035-10-22	holiday	major	Sukkot V (CH’’M)
+DI	2035-10-23	holiday	major	Sukkot VI (CH’’M)
+DI	2035-10-24	holiday	major	Sukkot VII (Hoshana Raba)
+DI	2035-10-25	holiday	major	Shmini Atzeret
+DI	2035-10-26	holiday	major	Simchat Torah
+DI	2035-10-27	parashat		Parashat Bereshit
+DI	2035-10-28	holiday	modern	Swords of Iron War Memorial Day
+DI	2035-11-02	roshchodesh		Rosh Chodesh Cheshvan
+DI	2035-11-03	parashat		Parashat Noach
+DI	2035-11-03	roshchodesh		Rosh Chodesh Cheshvan
+DI	2035-11-10	parashat		Parashat Lech-Lecha
+DI	2035-11-17	parashat		Parashat Vayera
+DI	2035-11-24	parashat		Parashat Chayei Sara
+DI	2035-11-29	holiday	modern	Sigd
+DI	2035-12-01	parashat		Parashat Toldot
+DI	2035-12-02	roshchodesh		Rosh Chodesh Kislev
+DI	2035-12-08	parashat		Parashat Vayetzei
+DI	2035-12-15	parashat		Parashat Vayishlach
+DI	2035-12-22	parashat		Parashat Vayeshev
+DI	2035-12-25	holiday	major	Chanukah: 1 Candle
+DI	2035-12-26	holiday	major	Chanukah: 2 Candles
+DI	2035-12-27	holiday	major	Chanukah: 3 Candles
+DI	2035-12-28	holiday	major	Chanukah: 4 Candles
+DI	2035-12-29	parashat		Parashat Miketz
+DI	2035-12-29	holiday	major	Chanukah: 5 Candles
+DI	2035-12-30	holiday	major	Chanukah: 6 Candles
+DI	2035-12-31	holiday	minor	Chag HaBanot
+DI	2035-12-31	roshchodesh		Rosh Chodesh Tevet
+DI	2035-12-31	holiday	major	Chanukah: 7 Candles
+IL	2035-01-02	holiday	modern	Hebrew Language Day
+IL	2035-01-06	parashat		Parashat Vaera
+IL	2035-01-11	roshchodesh		Rosh Chodesh Sh’vat
+IL	2035-01-13	parashat		Parashat Bo
+IL	2035-01-20	parashat		Parashat Beshalach
+IL	2035-01-20	holiday	shabbat	Shabbat Shirah
+IL	2035-01-25	holiday	minor	Tu BiShvat
+IL	2035-01-27	parashat		Parashat Yitro
+IL	2035-02-03	parashat		Parashat Mishpatim
+IL	2035-02-09	holiday	modern	Family Day
+IL	2035-02-09	roshchodesh		Rosh Chodesh Adar I
+IL	2035-02-10	parashat		Parashat Terumah
+IL	2035-02-10	roshchodesh		Rosh Chodesh Adar I
+IL	2035-02-17	parashat		Parashat Tetzaveh
+IL	2035-02-23	holiday	minor	Purim Katan
+IL	2035-02-24	parashat		Parashat Ki Tisa
+IL	2035-02-24	holiday	minor	Shushan Purim Katan
+IL	2035-03-03	parashat		Parashat Vayakhel
+IL	2035-03-10	parashat		Parashat Pekudei
+IL	2035-03-10	holiday	shabbat	Shabbat Shekalim
+IL	2035-03-11	roshchodesh		Rosh Chodesh Adar II
+IL	2035-03-12	roshchodesh		Rosh Chodesh Adar II
+IL	2035-03-17	parashat		Parashat Vayikra
+IL	2035-03-22	holiday	fast	Ta’anit Esther
+IL	2035-03-24	parashat		Parashat Tzav
+IL	2035-03-24	holiday	shabbat	Shabbat Zachor
+IL	2035-03-24	holiday	major	Erev Purim
+IL	2035-03-25	holiday	major	Purim
+IL	2035-03-26	holiday	minor	Shushan Purim
+IL	2035-03-31	parashat		Parashat Shmini
+IL	2035-03-31	holiday	shabbat	Shabbat Parah
+IL	2035-04-07	parashat		Parashat Tazria
+IL	2035-04-07	holiday	shabbat	Shabbat HaChodesh
+IL	2035-04-10	roshchodesh		Rosh Chodesh Nisan
+IL	2035-04-14	parashat		Parashat Metzora
+IL	2035-04-19	holiday	modern	Yom HaAliyah
+IL	2035-04-21	parashat		Parashat Achrei Mot
+IL	2035-04-21	holiday	shabbat	Shabbat HaGadol
+IL	2035-04-23	holiday	fast	Ta’anit Bechorot
+IL	2035-04-23	holiday	major	Erev Pesach
+IL	2035-04-24	holiday	major	Pesach I
+IL	2035-04-25	holiday	major	Pesach II (CH’’M)
+IL	2035-04-25	omer		1st day of the Omer
+IL	2035-04-26	holiday	major	Pesach III (CH’’M)
+IL	2035-04-26	omer		2nd day of the Omer
+IL	2035-04-27	holiday	major	Pesach IV (CH’’M)
+IL	2035-04-27	omer		3rd day of the Omer
+IL	2035-04-28	holiday	major	Pesach V (CH’’M)
+IL	2035-04-28	omer		4th day of the Omer
+IL	2035-04-29	holiday	major	Pesach VI (CH’’M)
+IL	2035-04-29	omer		5th day of the Omer
+IL	2035-04-30	holiday	major	Pesach VII
+IL	2035-04-30	omer		6th day of the Omer
+IL	2035-05-01	omer		7th day of the Omer
+IL	2035-05-02	omer		8th day of the Omer
+IL	2035-05-03	omer		9th day of the Omer
+IL	2035-05-04	omer		10th day of the Omer
+IL	2035-05-05	parashat		Parashat Kedoshim
+IL	2035-05-05	omer		11th day of the Omer
+IL	2035-05-06	omer		12th day of the Omer
+IL	2035-05-07	holiday	modern	Yom HaShoah
+IL	2035-05-07	omer		13th day of the Omer
+IL	2035-05-08	omer		14th day of the Omer
+IL	2035-05-09	roshchodesh		Rosh Chodesh Iyyar
+IL	2035-05-09	omer		15th day of the Omer
+IL	2035-05-10	roshchodesh		Rosh Chodesh Iyyar
+IL	2035-05-10	omer		16th day of the Omer
+IL	2035-05-11	omer		17th day of the Omer
+IL	2035-05-12	parashat		Parashat Emor
+IL	2035-05-12	omer		18th day of the Omer
+IL	2035-05-13	omer		19th day of the Omer
+IL	2035-05-14	holiday	modern	Yom HaZikaron
+IL	2035-05-14	omer		20th day of the Omer
+IL	2035-05-15	holiday	modern	Yom HaAtzma’ut
+IL	2035-05-15	omer		21st day of the Omer
+IL	2035-05-16	omer		22nd day of the Omer
+IL	2035-05-17	omer		23rd day of the Omer
+IL	2035-05-18	omer		24th day of the Omer
+IL	2035-05-19	parashat		Parashat Behar
+IL	2035-05-19	omer		25th day of the Omer
+IL	2035-05-20	holiday	modern	Herzl Day
+IL	2035-05-20	omer		26th day of the Omer
+IL	2035-05-21	omer		27th day of the Omer
+IL	2035-05-22	omer		28th day of the Omer
+IL	2035-05-23	holiday	minor	Pesach Sheni
+IL	2035-05-23	omer		29th day of the Omer
+IL	2035-05-24	omer		30th day of the Omer
+IL	2035-05-25	omer		31st day of the Omer
+IL	2035-05-26	parashat		Parashat Bechukotai
+IL	2035-05-26	omer		32nd day of the Omer
+IL	2035-05-27	holiday	minor	Lag BaOmer
+IL	2035-05-27	omer		33rd day of the Omer
+IL	2035-05-28	omer		34th day of the Omer
+IL	2035-05-29	omer		35th day of the Omer
+IL	2035-05-30	omer		36th day of the Omer
+IL	2035-05-31	omer		37th day of the Omer
+IL	2035-06-01	omer		38th day of the Omer
+IL	2035-06-02	parashat		Parashat Bamidbar
+IL	2035-06-02	omer		39th day of the Omer
+IL	2035-06-03	omer		40th day of the Omer
+IL	2035-06-04	omer		41st day of the Omer
+IL	2035-06-05	omer		42nd day of the Omer
+IL	2035-06-06	holiday	modern	Yom Yerushalayim
+IL	2035-06-06	omer		43rd day of the Omer
+IL	2035-06-07	omer		44th day of the Omer
+IL	2035-06-08	roshchodesh		Rosh Chodesh Sivan
+IL	2035-06-08	omer		45th day of the Omer
+IL	2035-06-09	parashat		Parashat Nasso
+IL	2035-06-09	omer		46th day of the Omer
+IL	2035-06-10	omer		47th day of the Omer
+IL	2035-06-11	omer		48th day of the Omer
+IL	2035-06-12	omer		49th day of the Omer
+IL	2035-06-12	holiday	major	Erev Shavuot
+IL	2035-06-13	holiday	major	Shavuot
+IL	2035-06-16	parashat		Parashat Beha’alotcha
+IL	2035-06-23	parashat		Parashat Sh’lach
+IL	2035-06-30	parashat		Parashat Korach
+IL	2035-07-07	parashat		Parashat Chukat
+IL	2035-07-07	roshchodesh		Rosh Chodesh Tamuz
+IL	2035-07-08	roshchodesh		Rosh Chodesh Tamuz
+IL	2035-07-14	parashat		Parashat Balak
+IL	2035-07-21	parashat		Parashat Pinchas
+IL	2035-07-24	holiday	fast	Tzom Tammuz
+IL	2035-07-28	parashat		Parashat Matot
+IL	2035-08-04	parashat		Parashat Masei
+IL	2035-08-05	holiday	modern	Jabotinsky Day
+IL	2035-08-06	roshchodesh		Rosh Chodesh Av
+IL	2035-08-11	parashat		Parashat Devarim
+IL	2035-08-11	holiday	shabbat	Shabbat Chazon
+IL	2035-08-13	holiday	major	Erev Tish’a B’Av
+IL	2035-08-14	holiday	major	Tish’a B’Av
+IL	2035-08-18	parashat		Parashat Vaetchanan
+IL	2035-08-18	holiday	shabbat	Shabbat Nachamu
+IL	2035-08-20	holiday	minor	Tu B’Av
+IL	2035-08-25	parashat		Parashat Eikev
+IL	2035-09-01	parashat		Parashat Re’eh
+IL	2035-09-04	roshchodesh		Rosh Chodesh Elul
+IL	2035-09-05	holiday	minor	Rosh Hashana LaBehemot
+IL	2035-09-05	roshchodesh		Rosh Chodesh Elul
+IL	2035-09-08	parashat		Parashat Shoftim
+IL	2035-09-15	parashat		Parashat Ki Teitzei
+IL	2035-09-22	parashat		Parashat Ki Tavo
+IL	2035-09-29	parashat		Parashat Nitzavim-Vayeilech
+IL	2035-09-29	holiday	minor	Leil Selichot
+IL	2035-10-03	holiday	major	Erev Rosh Hashana
+IL	2035-10-04	holiday	major	Rosh Hashana 5796
+IL	2035-10-05	holiday	major	Rosh Hashana II
+IL	2035-10-06	parashat		Parashat Ha’azinu
+IL	2035-10-06	holiday	shabbat	Shabbat Shuva
+IL	2035-10-07	holiday	fast	Tzom Gedaliah
+IL	2035-10-12	holiday	major	Erev Yom Kippur
+IL	2035-10-13	holiday	major	Yom Kippur
+IL	2035-10-17	holiday	major	Erev Sukkot
+IL	2035-10-18	holiday	major	Sukkot I
+IL	2035-10-19	holiday	major	Sukkot II (CH’’M)
+IL	2035-10-20	holiday	major	Sukkot III (CH’’M)
+IL	2035-10-21	holiday	major	Sukkot IV (CH’’M)
+IL	2035-10-22	holiday	major	Sukkot V (CH’’M)
+IL	2035-10-23	holiday	major	Sukkot VI (CH’’M)
+IL	2035-10-24	holiday	major	Sukkot VII (Hoshana Raba)
+IL	2035-10-25	holiday	major	Shmini Atzeret
+IL	2035-10-27	parashat		Parashat Bereshit
+IL	2035-10-28	holiday	modern	Swords of Iron War Memorial Day
+IL	2035-11-02	roshchodesh		Rosh Chodesh Cheshvan
+IL	2035-11-03	parashat		Parashat Noach
+IL	2035-11-03	roshchodesh		Rosh Chodesh Cheshvan
+IL	2035-11-09	holiday	modern	Yom HaAliyah School Observance
+IL	2035-11-10	parashat		Parashat Lech-Lecha
+IL	2035-11-14	holiday	modern	Yitzhak Rabin Memorial Day
+IL	2035-11-17	parashat		Parashat Vayera
+IL	2035-11-24	parashat		Parashat Chayei Sara
+IL	2035-11-29	holiday	modern	Sigd
+IL	2035-12-01	parashat		Parashat Toldot
+IL	2035-12-02	roshchodesh		Rosh Chodesh Kislev
+IL	2035-12-08	parashat		Parashat Vayetzei
+IL	2035-12-09	holiday	modern	Ben-Gurion Day
+IL	2035-12-15	parashat		Parashat Vayishlach
+IL	2035-12-22	parashat		Parashat Vayeshev
+IL	2035-12-25	holiday	major	Chanukah: 1 Candle
+IL	2035-12-26	holiday	major	Chanukah: 2 Candles
+IL	2035-12-27	holiday	major	Chanukah: 3 Candles
+IL	2035-12-28	holiday	major	Chanukah: 4 Candles
+IL	2035-12-29	parashat		Parashat Miketz
+IL	2035-12-29	holiday	major	Chanukah: 5 Candles
+IL	2035-12-30	holiday	major	Chanukah: 6 Candles
+IL	2035-12-31	holiday	minor	Chag HaBanot
+IL	2035-12-31	roshchodesh		Rosh Chodesh Tevet
+IL	2035-12-31	holiday	major	Chanukah: 7 Candles
