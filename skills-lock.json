@@ -1,0 +1,103 @@
+{
+  "skills": {
+    "hebrew-ai-text-humanizer": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "e4b567e99b25f3c7d9e3b02857a8b81deba90104995ef3096641265a31f55262",
+      "skillPath": "hebrew-ai-text-humanizer/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-book-typesetter": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "af96831b52225a5a21264a8c053c70943129889820195d80a55842186c6fae52",
+      "skillPath": "hebrew-book-typesetter/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-content-writer": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "a4ede0f4704d8f5247ef838ab6b55150d217f937732f4b98b857c29bdbd74864",
+      "skillPath": "hebrew-content-writer/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-document-generator": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "3a554632459ed0aca459ffaccb96054ac55f13909a557338f54e24c21a0de587",
+      "skillPath": "hebrew-document-generator/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-i18n": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "34035f03a4c60e247413a7b5d821d5cfa7366e40150a34b459d747c1c6ef021e",
+      "skillPath": "hebrew-i18n/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-nlp-toolkit": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "95302513d1ee5bef5651c80b8d14a9a7e0ac7ae413242cc1cc14e3d3cac91994",
+      "skillPath": "hebrew-nlp-toolkit/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-ocr-forms": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "a175c235e77ef62175c36d4528fc16e69297b7a682a8a13555544ecc5b9221f6",
+      "skillPath": "hebrew-ocr-forms/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-rtl-best-practices": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "8ef9ed7e2d9ed87ede03cbc9001816ac597a43ef2be0f039c5da9ce517b84b94",
+      "skillPath": "hebrew-rtl-best-practices/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "hebrew-tailwind-preset": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "c1774c05b0eb5c13134ee711e86ce2c6a33f6c8c0ac68afe4840a78288f507ca",
+      "skillPath": "hebrew-tailwind-preset/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "israeli-accessibility-compliance": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "e6ab386fed65d729ead8332da53a65d738d19a241295731f475bfc1fb2f825b2",
+      "skillPath": "israeli-accessibility-compliance/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "israeli-apartment-hunting": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "1439190a1358e73eb6ed5b6a14177e617ee29a6d36be1793a0544e9eddf5833d",
+      "skillPath": "israeli-apartment-hunting/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "israeli-ui-design-system": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "5b65b0cf8e2d9461f3f4e19e600cc868c97205f8e31294f51c52a156830ce9fc",
+      "skillPath": "israeli-ui-design-system/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "israeli-wedding-planner": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "dc7dbdaeb55d78bcd0ae38a89c3a98d430cb07bb97d7138353e4c7c5652ca748",
+      "skillPath": "israeli-wedding-planner/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    },
+    "shabbat-aware-scheduler": {
+      "commit": "ef17a8a79500c19072b3b8c0d28be69c50ab7ffd",
+      "computedHash": "fede28f8a75dc1097764823ffa74f871adec9dd8e383f59cc877bbff9ff68c43",
+      "skillPath": "shabbat-aware-scheduler/SKILL.md",
+      "source": "skills-il/localization",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

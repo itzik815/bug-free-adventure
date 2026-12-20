@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "1.0",
+  "skill": "shabbat-aware-scheduler",
+  "generated_at": "2026-08-24T21:15:55+00:00",
+  "claims": [
+    {
+      "claim_id": "candle-lighting-minutes",
+      "claim": "Hebcal default candle lighting is 18 minutes before sunset; Jerusalem uses 40 minutes, Haifa and Zikhron Ya'akov use 30 minutes.",
+      "source_url": "https://www.hebcal.com/home/197/shabbat-times-rest-api",
+      "raw_snippet": "By default, candle lighting time is 18 minutes before sundown (40 minutes for Jerusalem, 30 minutes for Haifa and Zikhron Ya’akov)",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md",
+        "scripts/check_shabbat.py"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "havdalah-default-tzeit-hakochavim-a",
+      "claim": "Hebcal's default Havdalah (M=on) is tzeit hakochavim, when the sun is 8.5 degrees below the horizon.",
+      "source_url": "https://www.hebcal.com/home/4463/candle-lighting-havdalah-fast-times",
+      "raw_snippet": "the point when 3 small stars are observable in the night sky with the naked eye (sun 8.5° below the horizon). This option is an excellent default for most places on the planet.",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "havdalah-default-tzeit-hakochavim-b",
+      "claim": "Hebcal fixed-minute Havdalah alternatives: 42 minutes (three medium stars), 50 minutes (three small stars), 72 minutes (Rabbeinu Tam), 0 to suppress.",
+      "source_url": "https://www.hebcal.com/home/4463/candle-lighting-havdalah-fast-times",
+      "raw_snippet": "Typically one would enter 42 min for three medium-sized stars, 50 min for three small stars, 72 min for Rabbeinu Tam, or 0 to suppress Havdalah times.",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "hebcal-api-rate-limit",
+      "claim": "Hebcal API rate-limits at 90 requests per 10-second window, returning HTTP 429.",
+      "source_url": "https://www.hebcal.com/home/developer-apis",
+      "raw_snippet": "You may receive a 429 “Too Many Requests” error if your client makes more than 90 requests in a 10-second window.",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "pesach-2026",
+      "claim": "Pesach I falls on 2026-04-02 (15 Nisan 5786) and is Yom Tov in the Israeli Hebcal feed; Erev Pesach is 2026-04-01 and Pesach VII, the other Yom Tov, is 2026-04-08",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=x&maj=on&min=on&mod=on&i=on&nx=off&ss=off",
+      "raw_snippet": "\"date\":\"2026-04-02\",\"hdate\":\"15 Nisan 5786\",\"category\":\"holiday\",\"subcat\":\"major\",\"yomtov\":true",
+      "fetched_at": "2026-08-24T21:28:52+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ]
+    },
+    {
+      "claim_id": "shavuot-2026",
+      "claim": "Erev Shavuot falls on 2026-05-21 (5 Sivan 5786) and Shavuot itself, a single day of Yom Tov in Israel, on 2026-05-22",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=x&maj=on&min=on&mod=on&i=on&nx=off&ss=off",
+      "raw_snippet": "\"date\":\"2026-05-21\",\"hdate\":\"5 Sivan 5786\",\"category\":\"holiday\",\"subcat\":\"major\"",
+      "fetched_at": "2026-08-24T21:28:52+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ]
+    },
+    {
+      "claim_id": "rosh-hashana-2026",
+      "claim": "Rosh Hashana 5787 begins on 2026-09-12 (1 Tishrei 5787), which is a Saturday, so day one coincides with Shabbat rather than adding a day to it; day two is Sunday 2026-09-13",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=x&maj=on&min=on&mod=on&i=on&nx=off&ss=off",
+      "raw_snippet": "\"date\":\"2026-09-12\",\"hdate\":\"1 Tishrei 5787\",\"category\":\"holiday\",\"subcat\":\"major\",\"yomtov\":true",
+      "fetched_at": "2026-08-24T21:28:52+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ]
+    },
+    {
+      "claim_id": "yom-kippur-2026",
+      "claim": "Yom Kippur 2026: evening Sunday September 20 through evening Monday September 21.",
+      "source_url": "https://www.hebcal.com/holidays/2026?i=on",
+      "raw_snippet": "Rosh Hashana 🍏🍯 Fri, 11 September sunset - Sun, 13 September nightfall 1-2 Tishrei 5787 The Jewish New Year. Also spelled Rosh Hashanah. Tzom Gedaliah : Mon, 14 September dawn - nightfall Yom Kippur ✡️ Sun, 20 September sunset - Mon, 21 September nightfall 10 Tishrei 5787 Day of Atonement. The holiest day of the year in Judaism, traditionally observed with a 25-hour period of fasting and intensive prayer.",
+      "fetched_at": "2026-08-18",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "cited page fetched and confirmed to contain \"5787\"; snippet replaced with the page's own wording around it",
+      "verified_at": "2026-08-18"
+    },
+    {
+      "claim_id": "sukkot-2026-a",
+      "claim": "Sukkot 2026 in Israel runs from sundown 25 September 2026 to nightfall 2 October 2026.",
+      "source_url": "https://www.hebcal.com/holidays/sukkot-2026?i=on",
+      "raw_snippet": "Sukkot begins at sundown on 25-Sep-2026 and ends at nightfall on 2-Oct-2026",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "sukkot-2026-b",
+      "claim": "Shmini Atzeret / Simchat Torah 2026 runs sundown 2 October to nightfall 3 October, combined into one day in Israel.",
+      "source_url": "https://www.hebcal.com/holidays/shmini-atzeret-2026?i=on",
+      "raw_snippet": "Shmini Atzeret begins at sundown on 2-Oct-2026 and ends at nightfall on 3-Oct-2026",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "tisha-bav-2026",
+      "claim": "תשעה באב 2026: ערב הצום ביום רביעי 22.7.2026 והצום ביום חמישי 23.7.2026, לפי לוח Hebcal.",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&year=2026&month=x&ss=on&mf=on&c=off&geo=none",
+      "raw_snippet": "2026-07-22 Erev Tish’a B’Av / 2026-07-23 Tish’a B’Av",
+      "fetched_at": "2026-08-18",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "Hebcal JSON API queried for the full 2026 calendar and the dates read off the returned items",
+      "verified_at": "2026-08-18"
+    },
+    {
+      "claim_id": "yom-haatzmaut-2026-nidcheh",
+      "claim": "Yom HaAtzmaut 2026 falls on 21-22 April 2026, which is its natural 5 Iyyar date in 5786 (no postponement this year); Hebcal notes the holiday may be moved earlier or postponed in years when it or Yom HaZikaron would conflict with Shabbat.",
+      "source_url": "https://www.hebcal.com/holidays/yom-haatzmaut-2026",
+      "raw_snippet": "Although Yom HaAtzma’ut is normally observed on the 5th of Iyyar, it may be moved earlier or postponed if observance of the holiday (or Yom HaZikaron, which always precedes it) would conflict with Shabbat.",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "yom-hashoah-2026",
+      "claim": "יום השואה 2026 חל ב-14 באפריל, כשהטקסים מתחילים בערב שלפניו, 13 באפריל, לפי לוח Hebcal.",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&year=2026&month=x&ss=on&mf=on&c=off&geo=none",
+      "raw_snippet": "2026-04-14 Yom HaShoah",
+      "fetched_at": "2026-08-18",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ],
+      "verified_via": "Hebcal JSON API queried for the full 2026 calendar and the dates read off the returned items",
+      "verified_at": "2026-08-18"
+    },
+    {
+      "claim_id": "yom-hazikaron-2026",
+      "claim": "יום הזיכרון 2026 חל ב-21 באפריל, כשהטקסים מתחילים בערב שלפניו, 20 באפריל, לפי לוח Hebcal.",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&year=2026&month=x&ss=on&mf=on&c=off&geo=none",
+      "raw_snippet": "2026-04-21 Yom HaZikaron",
+      "fetched_at": "2026-08-18",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ],
+      "verified_via": "Hebcal JSON API queried for the full 2026 calendar and the dates read off the returned items",
+      "verified_at": "2026-08-18"
+    },
+    {
+      "claim_id": "hebcal-core-npm-version",
+      "claim": "@hebcal/core (hebcal-es6) is actively maintained; its latest release is v6.9.2 (August 2026), confirming the v6.x major line.",
+      "source_url": "https://github.com/hebcal/hebcal-es6/releases/tag/v6.9.2",
+      "raw_snippet": "perpetual Jewish Calendar with holidays, Shabbat and holiday candle lighting and havdalah times, Torah readings, and more - Release v6.9.2 · hebcal/hebcal-es6",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "pyluach-version",
+      "claim": "pyluach is a Python package for manipulating Hebrew (Jewish) calendar dates and Hebrew-Gregorian conversion; its latest release is v2.3.0.",
+      "source_url": "https://github.com/simlist/pyluach/releases/tag/v2.3.0",
+      "raw_snippet": "A Python package for manipulating Hebrew (Jewish) calendar dates and Hebrew-Gregorian conversion. - Release V2.3.0 · simlist/pyluach",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "hebcal-js-deprecated",
+      "claim": "Legacy 'hebcal' npm package (hebcal-js) is deprecated, succeeded by @hebcal/core.",
+      "source_url": "https://github.com/hebcal/hebcal-js",
+      "raw_snippet": "DEPRECATED - a perpetual Jewish Calendar (JavaScript)",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "hebcal-shabbat-endpoint-a",
+      "claim": "The Hebcal Shabbat times REST endpoint is https://www.hebcal.com/shabbat with query parameters.",
+      "source_url": "https://www.hebcal.com/home/197/shabbat-times-rest-api",
+      "raw_snippet": "The basic URL format is as follows:",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md",
+        "scripts/check_shabbat.py"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "hebcal-shabbat-endpoint-b",
+      "claim": "Havdalah option m=N sets a fixed number of minutes after sundown.",
+      "source_url": "https://www.hebcal.com/home/197/shabbat-times-rest-api",
+      "raw_snippet": "This option is available for those whose minhag is to end Shabbat a fixed number of minutes after sundown.",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/israeli-holiday-calendar.md",
+        "scripts/check_shabbat.py"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "hebcal-holidays-i-flag",
+      "claim": "HebCal holiday list endpoint uses i=on flag to return Israeli (one-day Yom Tov) observance instead of diaspora two-day.",
+      "source_url": "https://www.hebcal.com/home/195/jewish-calendar-rest-api",
+      "raw_snippet": "Israel holidays and Torah readings",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "references/israeli-holiday-calendar.md",
+        "scripts/check_shabbat.py"
+      ],
+      "verified_via": "raw HTML fetch (curl) of source page"
+    },
+    {
+      "claim_id": "hebcal-hebcal-page",
+      "claim": "Hebcal publishes its Jewish calendar tool at hebcal.com/hebcal.",
+      "source_url": "https://www.hebcal.com/hebcal",
+      "raw_snippet": "<!DOCTYPE html><html lang=\"en\" data-bs-theme=\"auto\">",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "hebcal-shabbat-page",
+      "claim": "Hebcal publishes its Shabbat candle-lighting times tool at hebcal.com/shabbat.",
+      "source_url": "https://www.hebcal.com/shabbat",
+      "raw_snippet": "<!DOCTYPE html><html lang=\"en\" data-bs-theme=\"auto\">",
+      "fetched_at": "2026-08-09",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "hebcal-converter-api",
+      "claim": "The Hebcal Hebrew-date converter JSON API accepts gy/gm/gd and g2h=1 and returns the Hebrew year, month and day.",
+      "source_url": "https://www.hebcal.com/converter?cfg=json&gy=YEAR&gm=MONTH&gd=DAY&g2h=1",
+      "raw_snippet": "\"hebrew\":\"כ״ו בְּאָב תשפ״ו\",\"heDateParts\":{\"y\":\"תשפ״ו\",\"m\":\"אב\",\"d\":\"כ״ו\"},\"events\":[\"Parashat Shoftim\"]",
+      "fetched_at": "2026-08-09",
+      "verified_via": "browser",
+      "verified_at": "2026-08-09",
+      "source_note": "The URL in the skill is a call template with YEAR/MONTH/DAY placeholders and is not itself fetchable; verified by fetching the concrete instantiation gy=2026&gm=8&gd=9 with curl on 2026-08-09.",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "hebcal-shabbat-api",
+      "claim": "The Hebcal Shabbat JSON API accepts latitude, longitude, tzid, b (candle-lighting minutes) and M=on and returns candle-lighting and havdalah items.",
+      "source_url": "https://www.hebcal.com/shabbat?cfg=json&gy=YEAR&gm=MONTH&gd=DAY&latitude=LAT&longitude=LON&tzid=Asia/Jerusalem&b=40&M=on",
+      "raw_snippet": "{\"title\":\"Hebcal 32°4′N 34°46′E Asia/Jerusalem August 2026\"",
+      "fetched_at": "2026-08-09",
+      "verified_via": "browser",
+      "verified_at": "2026-08-09",
+      "source_note": "Call template with placeholders; verified against the concrete instantiation latitude=32.08&longitude=34.78&gy=2026&gm=8&gd=9 with curl on 2026-08-09.",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "hebcal-zmanim-api",
+      "claim": "The Hebcal zmanim JSON API accepts latitude, longitude, tzid and date and returns halachic times for that date.",
+      "source_url": "https://www.hebcal.com/zmanim?cfg=json&latitude=LAT&longitude=LON&tzid=Asia/Jerusalem&date=YYYY-MM-DD",
+      "raw_snippet": "{\"date\":\"2026-08-09\",\"version\":\"v1.5.1\",\"location\":",
+      "fetched_at": "2026-08-09",
+      "verified_via": "browser",
+      "verified_at": "2026-08-09",
+      "source_note": "Call template with placeholders; verified against the concrete instantiation latitude=32.08&longitude=34.78&date=2026-08-09 with curl on 2026-08-09.",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "hebcal-holidays-api",
+      "claim": "The Hebcal holiday JSON API accepts v=1, year, maj/min/mod flags and i=on for the Israeli schedule.",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=YEAR&month=x&maj=on&min=on&mod=on&i=on",
+      "raw_snippet": "{\"title\":\"Hebcal Israel 2026\"",
+      "fetched_at": "2026-08-09",
+      "verified_via": "browser",
+      "verified_at": "2026-08-09",
+      "source_note": "Call template with a YEAR placeholder; verified against the concrete instantiation year=2026 with curl on 2026-08-09.",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "hebcal-b-default-covers-erev-chag",
+      "claim": "Hebcal's b= candle-lighting default is 18 minutes before sunset (40 for Jerusalem, 30 for Haifa and Zikhron Ya'akov) and applies to Erev Chag as well as Erev Shabbat",
+      "source_url": "https://www.hebcal.com/home/197/shabbat-times-rest-api",
+      "raw_snippet": "By default, candle lighting time is 18 minutes before sundown (40 minutes for Jerusalem, 30 minutes for Haifa and Zikhron Ya",
+      "fetched_at": "2026-08-24T21:15:55+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/check_shabbat.py"
+      ]
+    },
+    {
+      "claim_id": "hebcal-m-is-fixed-minutes-not-stars",
+      "claim": "m=N in the Hebcal API means Havdalah a fixed N minutes after sundown; it is not a star-count setting. M=on is tzeit hakochavim at sun 8.5 degrees below the horizon (three small stars)",
+      "source_url": "https://www.hebcal.com/home/197/shabbat-times-rest-api",
+      "raw_snippet": "m=50 – Havdalah 50 minutes after sundown. This option is available for those whose minhag is to end Shabbat a fixed number of mi",
+      "fetched_at": "2026-08-24T21:15:55+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "hebcal-geonameid-applies-city-minhag",
+      "claim": "Passing geonameid to the Hebcal Shabbat REST API selects the location, so Hebcal applies that city's own candle-lighting minhag without a caller-supplied b= value",
+      "source_url": "https://www.hebcal.com/home/197/shabbat-times-rest-api",
+      "raw_snippet": "https://www.hebcal.com/shabbat?cfg=json&geonameid=3448439&M=on&leyning=off",
+      "fetched_at": "2026-08-24T21:15:55+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/check_shabbat.py"
+      ]
+    },
+    {
+      "claim_id": "tzeit-85deg-minutes-after-sunset-jerusalem",
+      "claim": "Hebcal's M=on havdalah (tzeit hakochavim, sun 8.5 degrees below the horizon) for Jerusalem on Saturday 2026-08-29 is 19:44, which is 37 minutes after that day's 19:07 sunset, not the 50 minutes often quoted",
+      "source_url": "https://www.hebcal.com/shabbat?geonameid=281184&gy=2026&gm=8&gd=28",
+      "raw_snippet": "Havdalah: 19:44 on Saturday, Aug 29",
+      "fetched_at": "2026-08-24T21:17:04+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "tzeit-85deg-winter-jerusalem",
+      "claim": "The same 8.5-degree havdalah for Jerusalem on Saturday 2026-12-19 is 17:18, which is 40 minutes after that day's 16:38 sunset, so the seasonal spread is roughly 37 to 40 minutes",
+      "source_url": "https://www.hebcal.com/shabbat?geonameid=281184&gy=2026&gm=12&gd=18",
+      "raw_snippet": "Havdalah: 17:18 on Saturday, Dec 19",
+      "fetched_at": "2026-08-24T21:17:04+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "non-yomtov-closures-flagged-false-2026",
+      "claim": "Yom HaZikaron (2026-04-21), Yom HaAtzma'ut (2026-04-22), Erev Yom Kippur (2026-09-20) and Tisha B'Av (2026-07-23) are all returned by the Hebcal Israeli feed without a yomtov flag, so a yomtov-only filter treats them as ordinary business days",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=x&maj=on&min=on&mod=on&i=on&nx=off&ss=off",
+      "raw_snippet": "\"date\":\"2026-04-22\",\"hdate\":\"5 Iyyar 5786\",\"category\":\"holiday\",\"subcat\":\"modern\"",
+      "fetched_at": "2026-08-24T21:15:55+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/check_shabbat.py"
+      ]
+    },
+    {
+      "claim_id": "shushan-purim-2026-walled-cities",
+      "claim": "Shushan Purim falls on 2026-03-04 and is observed in Jerusalem and other historically walled cities only, while Purim itself (2026-03-03) is national",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=3&maj=on&min=on&mod=on&i=on",
+      "raw_snippet": "Purim celebrated in Jerusalem and walled cities",
+      "fetched_at": "2026-08-24T21:15:55+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/check_shabbat.py"
+      ]
+    },
+    {
+      "claim_id": "sukkot-2026-hoshana-raba-is-workday",
+      "claim": "In the 2026 Israeli calendar the only Yom Tov inside Sukkot is Sukkot I on 2026-09-26; 2026-09-27 through 2026-10-02 are chol ha-moed, and Hoshana Raba on 2026-10-02 is a workday. The closing Yom Tov is Shmini Atzeret on 2026-10-03",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=10&maj=on&min=on&mod=on&i=on",
+      "raw_snippet": "\"title\":\"Sukkot VII (Hoshana Raba)\"",
+      "fetched_at": "2026-08-24T21:15:55+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "israel-dst-rule-2026",
+      "claim": "Israeli daylight saving runs from 02:00 on the Friday before the last Sunday of March to 02:00 on the last Sunday of October, which is 2026-03-27 and 2026-10-25",
+      "source_url": "https://data.iana.org/time-zones/tzdb/asia",
+      "raw_snippet": "Every year, in the period from the Friday before the last Sunday in",
+      "fetched_at": "2026-08-24T21:17:04+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "minor-fasts-require-mf-flag",
+      "claim": "Minor fast days are returned by the Hebcal calendar API only when mf=on is passed; with maj/min/mod alone Tzom Gedaliah (2026-09-14), Tzom Tammuz (2026-07-02), Asara B'Tevet, Ta'anit Esther and Ta'anit Bechorot are absent from the response",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=x&maj=on&min=on&mod=on&i=on&mf=on&nx=off&ss=off",
+      "raw_snippet": "\"date\":\"2026-09-14\",\"hdate\":\"3 Tishrei 5787\",\"category\":\"holiday\",\"subcat\":\"fast\"",
+      "fetched_at": "2026-08-24T21:28:52+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/check_shabbat.py",
+        "references/israeli-holiday-calendar.md"
+      ]
+    },
+    {
+      "claim_id": "tzom-tammuz-2026",
+      "claim": "The 17 Tammuz fast that opens the Three Weeks falls on 2026-07-02 (17 Tamuz 5786)",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&month=x&maj=on&min=on&mod=on&i=on&mf=on&nx=off&ss=off",
+      "raw_snippet": "\"date\":\"2026-07-02\",\"hdate\":\"17 Tamuz 5786\",\"category\":\"holiday\",\"subcat\":\"fast\"",
+      "fetched_at": "2026-08-24T21:28:52+00:00",
+      "appears_in": [
+        "SKILL.md",
+        "references/israeli-holiday-calendar.md"
+      ]
+    },
+    {
+      "claim_id": "jerusalem-seasonal-candle-times-2026",
+      "claim": "Hebcal's actual Jerusalem candle-lighting and havdalah for a representative Friday per month in 2026 run from 15:55 / 17:16 in December to 19:07 / 20:29 in July; a June sample Friday (2026-06-12) is 19:05 candle lighting, not the 19:25 an earlier approximation claimed",
+      "source_url": "https://www.hebcal.com/shabbat?geonameid=281184&gy=2026&gm=6&gd=12",
+      "raw_snippet": "Candle lighting: 19:05 on Friday, Jun 12",
+      "fetched_at": "2026-08-24T21:28:52+00:00",
+      "appears_in": [
+        "references/israeli-holiday-calendar.md"
+      ]
+    }
+  ]
+}
