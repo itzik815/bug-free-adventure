@@ -14,8 +14,8 @@ android {
         applicationId = "app.lifeos"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {
@@ -40,7 +40,10 @@ android {
 
     buildFeatures { compose = true }
 
-    testOptions { unitTests.isReturnDefaultValues = true }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
@@ -67,9 +70,16 @@ dependencies {
     implementation(libs.work.runtime)
     implementation(libs.datastore.preferences)
     implementation(libs.biometric)
+    implementation(libs.fragment.ktx) // biometric pulls fragment 1.2.5, which crashes ActivityResult permission requests
 
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.compose.ui.test.manifest)
+    testRuntimeOnly(libs.junit.vintage)
 }
 
 tasks.withType<Test>().configureEach { useJUnitPlatform() }

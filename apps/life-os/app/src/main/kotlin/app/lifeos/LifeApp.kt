@@ -20,7 +20,10 @@ class AppContainer(val context: Context) {
     fun changed() = ReminderScheduler.request(context)
 }
 
-class LifeApp : Application() {
+class LifeApp : Application(), androidx.work.Configuration.Provider {
+    override val workManagerConfiguration: androidx.work.Configuration
+        get() = androidx.work.Configuration.Builder().build()
+
     lateinit var container: AppContainer
         private set
 
