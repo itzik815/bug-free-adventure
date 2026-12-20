@@ -1,0 +1,2 @@
+# Built APKs are sent directly, not committed
+/dist/
