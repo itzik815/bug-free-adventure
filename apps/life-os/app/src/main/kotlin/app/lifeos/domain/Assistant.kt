@@ -125,6 +125,9 @@ object Assistant {
             Regex("השבוע|שבוע הזה").containsMatchIn(t) -> week(s)
             Regex("עסק|הזמנות|מלאי|לקוחות").containsMatchIn(t) -> business(s)
             Regex("מטר(ה|ות)|יעד").containsMatchIn(t) -> goals(s)
+            // "לקנות חלב מחר", "צריך להתקשר לאמא": an infinitive is almost always a to-do.
+            NEED.containsMatchIn(t) -> addTask(NEED.replace(t, ""), s)
+            Regex("^ל(קנות|התקשר|שלם|סדר|הזמין|שלוח|כתוב|בדוק|נקות|תקן|הביא|קחת|אסוף|החזיר|הכין)(?=\\s|$)").containsMatchIn(t) -> addTask(t, s)
             else -> AssistantReply(HELP, understood = false)
         }
     }
@@ -145,6 +148,8 @@ object Assistant {
         t = t.replaceFirst(Regex("^(לקבוע|תקבעי)"), "תקבע")
         return t.replace(Regex("\\s+"), " ").trim()
     }
+
+    private val NEED = Regex("^((אני|אנחנו)\\s+)?(צריך|צריכה|צריכים|חייב|חייבת|לא לשכוח)\\s+(?=ל)")
 
     const val HELP = "אני עוזר מקומי שעובד על המידע שבטלפון. אפשר לבקש למשל:\n" +
         "• תכנן לי את היום\n• כמה הוצאתי החודש?\n• איפה אפשר לחסוך?\n• תמצא לי זמן פנוי מחר\n" +

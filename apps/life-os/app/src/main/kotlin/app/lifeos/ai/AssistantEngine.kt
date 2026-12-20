@@ -18,6 +18,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import app.lifeos.security.ApiKeyStore
+import kotlinx.coroutines.flow.first
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.LocalDate
@@ -34,22 +36,51 @@ object AssistantEngine {
     /** Handles one user message: stores it, gets a reply (server if configured, else local), stores reply and pending actions. */
     suspend fun send(c: AppContainer, text: String): String? {
         val db = c.db.ai()
+        val history = db.messages().first().map { ClaudeDirect.Turn(it.role == ChatRole.USER, it.text) }
         db.insertMessage(AiMessageEntity(role = ChatRole.USER, text = text))
         val snap = SnapshotSource.now(c)
         val url = c.settings.current().aiServerUrl
+        val key = ApiKeyStore.load(c.context)
         var note: String? = null
-        val reply = if (url.isNotBlank()) {
-            runCatching { Remote.ask(url, text, snap) }.getOrElse {
-                note = "השרת לא זמין (${it.message ?: "שגיאה"}), עניתי במצב מקומי."
-                Assistant.respond(text, snap)
+        val reply = when {
+            !key.isNullOrBlank() -> try {
+                ClaudeDirect.ask(key, text, snap, history)
+            } catch (e: ClaudeDirect.Failure) {
+                note = e.message + " עניתי במצב בסיסי."
+                local(text, snap, history)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // Never crash the chat on an unexpected SDK/runtime error; show it so it can be reported.
+                note = "תקלה בחיבור ל־Claude (${e.javaClass.simpleName}: ${e.message?.take(120)}). עניתי במצב בסיסי."
+                local(text, snap, history)
             }
-        } else Assistant.respond(text, snap)
+            url.isNotBlank() -> runCatching { Remote.ask(url, text, snap) }.getOrElse {
+                note = "השרת לא זמין (${it.message ?: "שגיאה"}), עניתי במצב בסיסי."
+                local(text, snap, history)
+            }
+            else -> local(text, snap, history)
+        }
         val id = db.insertMessage(AiMessageEntity(role = ChatRole.ASSISTANT, text = reply.text))
         reply.actions.filter { it.type in KNOWN_ACTIONS }.forEach {
             db.insertAction(AiActionEntity(messageId = id, type = it.type, payload = encode(it.payload), summary = it.summary, status = ActionStatus.PENDING))
         }
         return note
     }
+
+    /** The on-device assistant. Doesn't repeat the long help text twice in a row. */
+    internal fun local(text: String, snap: Snapshot, history: List<ClaudeDirect.Turn>): AssistantReply {
+        val r = Assistant.respond(text, snap)
+        if (r.understood) return r
+        val helpShownLast = history.lastOrNull { !it.fromUser }?.text?.let { it == Assistant.HELP || it.startsWith(NOT_UNDERSTOOD) } == true
+        return if (!helpShownLast) r else AssistantReply(
+            "$NOT_UNDERSTOOD \"${text.take(60)}\".\nבמצב הבסיסי אני מבין רק בקשות כמו \"תוסיף משימה…\", \"תזכיר לי…\", \"תקבע פגישה…\" ושאלות על כסף, יעדים והיום.\n" +
+                "כדי שאבין כל דבר שתגידו, מחברים את Claude: הגדרות ← העוזר ← מפתח API.",
+            understood = false,
+        )
+    }
+
+    const val NOT_UNDERSTOOD = "לא הבנתי את"
 
     /** Executes an approved action. Returns false if the payload was invalid. */
     suspend fun approve(c: AppContainer, a: AiActionEntity): Boolean {
@@ -118,7 +149,7 @@ object Remote {
     }
 
     /** A compact summary of the user's data for the server: today and the coming week only. */
-    private fun context(s: Snapshot): JSONObject {
+    internal fun context(s: Snapshot): JSONObject {
         val today = s.today
         val weekEnd = today.plusDays(7)
         val zone = s.zone
@@ -128,7 +159,8 @@ object Remote {
         }
         val sum = FinanceStats.summary(YearMonth.from(today), s.transactions, s.budgets)
         return JSONObject()
-            .put("now", s.now.toString()).put("timezone", zone.id)
+            .put("now", s.now.atZone(zone).toLocalDateTime().withSecond(0).withNano(0).toString() + " (" + app.lifeos.ui.Fmt.dayName(today.dayOfWeek) + ")")
+            .put("timezone", zone.id)
             .put("events", JSONArray(events.map { JSONObject().put("title", it.title).put("start", it.startMillis).put("end", it.endMillis) }))
             .put("openTasks", JSONArray(s.tasks.filter { !it.done }.take(50).map { JSONObject().put("title", it.title).put("due", it.dueDate?.let { d -> LocalDate.ofEpochDay(d).toString() }) }))
             .put("month", JSONObject().put("income", sum.income).put("expenses", sum.expenses).put("budget", sum.totalBudget)

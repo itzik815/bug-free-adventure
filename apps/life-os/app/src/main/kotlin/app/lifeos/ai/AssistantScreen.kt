@@ -78,6 +78,7 @@ fun AssistantScreen(back: () -> Unit, open: (String) -> Unit) {
         text = ""; busy = true; note = null
         scope.launch { note = AssistantEngine.send(c, v); busy = false }
     }
+    val hasKey = remember { app.lifeos.security.ApiKeyStore.has(c.context) }
     val listen = rememberVoiceInput(onText = { send(it) }, onError = { note = it })
 
     ScreenScaffold("העוזר", onBack = back, actions = {
@@ -87,8 +88,11 @@ fun AssistantScreen(back: () -> Unit, open: (String) -> Unit) {
             LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
                     Text(
-                        if (s?.aiServerUrl.isNullOrBlank()) "העוזר עובד במכשיר, על המידע שלך בלבד. כל פעולה שהוא מכין מחכה לאישור שלך."
-                        else "העוזר מחובר לשרת שהגדרת. ההודעה וסיכום קצר של השבוע נשלחים אליו. כל פעולה מחכה לאישור שלך.",
+                        when {
+                            hasKey -> "העוזר מחובר ל־Claude ומבין שפה חופשית. כל פעולה שהוא מכין מחכה לאישור שלך."
+                            !s?.aiServerUrl.isNullOrBlank() -> "העוזר מחובר לשרת שהגדרת. ההודעה וסיכום קצר של השבוע נשלחים אליו. כל פעולה מחכה לאישור שלך."
+                            else -> "מצב בסיסי: העוזר מבין רק כמה סוגי בקשות. כדי שיבין הכול, מחברים את Claude בהגדרות ← העוזר."
+                        },
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

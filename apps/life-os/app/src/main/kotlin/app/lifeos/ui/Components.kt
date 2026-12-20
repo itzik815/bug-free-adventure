@@ -216,6 +216,8 @@ fun Field(
         singleLine = singleLine,
         minLines = minLines,
         keyboardOptions = KeyboardOptions(keyboardType = keyboard),
+        visualTransformation = if (keyboard == KeyboardType.Password) androidx.compose.ui.text.input.PasswordVisualTransformation()
+            else androidx.compose.ui.text.input.VisualTransformation.None,
         supportingText = supporting?.let { { Text(it) } },
         shape = MaterialTheme.shapes.small,
     )

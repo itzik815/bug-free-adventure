@@ -38,6 +38,8 @@ import app.lifeos.integrations.DeviceCalendar
 import app.lifeos.notifications.Notifier
 import app.lifeos.overlay.Overlay
 import app.lifeos.security.Biometric
+import app.lifeos.security.ApiKeyStore
+import app.lifeos.lifeApp
 import app.lifeos.security.DataWipe
 import app.lifeos.ui.ConfirmDialog
 import app.lifeos.ui.Field
@@ -116,6 +118,9 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
 
             SectionTitle("העוזר")
             LifeCard {
+                ClaudeKeySection()
+            }
+            LifeCard {
                 SwitchRow("כפתור צף מעל כל האפליקציות", s.floatingBubble && Overlay.canDraw(context), { v ->
                     if (v && !Overlay.canDraw(context)) { wantBubble = true; context.startActivity(Overlay.permissionIntent(context)) }
                     else Overlay.setEnabled(context, v)
@@ -164,4 +169,47 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
     }
     if (wipe) ConfirmDialog("למחוק את כל הנתונים?", "כל המשימות, האירועים, הכספים, המסמכים וההגדרות יימחקו מהטלפון. אי אפשר לבטל את זה.",
         "מחיקה", onConfirm = { wipe = false; scope.launch { DataWipe.wipe(context) } }, onDismiss = { wipe = false }, destructive = true)
+}
+
+/** The user's own Claude API key: makes the assistant understand anything, by voice or text. */
+@androidx.compose.runtime.Composable
+private fun ClaudeKeySection() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var stored by remember { mutableStateOf(ApiKeyStore.load(context)) }
+    var input by remember { mutableStateOf("") }
+    var status by remember { mutableStateOf<String?>(null) }
+    var checking by remember { mutableStateOf(false) }
+
+    Text("חיבור ל־Claude", style = MaterialTheme.typography.titleMedium)
+    val key = stored
+    if (key == null) {
+        Hint("בלי חיבור, העוזר מבין רק כמה סוגי בקשות קבועים. עם מפתח API של Claude הוא מבין כל מה שאומרים או כותבים, בעברית חופשית.")
+        Hint("איך משיגים מפתח: נכנסים ל־console.anthropic.com, נרשמים, טוענים קרדיט, ובוחרים API Keys ← Create Key. התשלום לפי שימוש, ולשיחה רגילה זה בדרך כלל אגורות בודדות לבקשה.")
+        Field(input, { input = it.trim() }, "מפתח API (מתחיל ב־sk-ant-)", keyboard = KeyboardType.Password)
+        androidx.compose.material3.Button(
+            onClick = {
+                ApiKeyStore.save(context, input); stored = ApiKeyStore.load(context); input = ""; status = "המפתח נשמר מוצפן בטלפון."
+            },
+            enabled = input.startsWith("sk-") && input.length > 20,
+        ) { Text("שמירה") }
+    } else {
+        Text("מחובר · ${ApiKeyStore.masked(key)}", color = app.lifeos.ui.LocalExtra.current.income)
+        Hint("ההודעה וסיכום קצר של השבוע (אירועים, משימות, כספי החודש ויעדים) נשלחים ל־Anthropic כדי לענות. המפתח שמור מוצפן ולא יוצא מהטלפון לשום מקום אחר.")
+        Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(enabled = !checking, onClick = {
+                checking = true; status = "בודק…"
+                scope.launch {
+                    status = try {
+                        val c = context.lifeApp.container
+                        app.lifeos.ai.ClaudeDirect.ask(key, "בדיקת חיבור. תענה במילה אחת: מחובר.", app.lifeos.data.SnapshotSource.now(c), emptyList())
+                        "החיבור עובד ✓"
+                    } catch (e: app.lifeos.ai.ClaudeDirect.Failure) { e.message } catch (e: Exception) { "שגיאה: ${e.message}" }
+                    checking = false
+                }
+            }) { Text("בדיקת חיבור") }
+            OutlinedButton(onClick = { ApiKeyStore.clear(context); stored = null; status = "המפתח נמחק." }) { Text("הסרת המפתח") }
+        }
+    }
+    status?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 }
