@@ -56,6 +56,11 @@ object BankNotifications {
     fun enabled(c: Context) = prefs(c).getBoolean("enabled", true)
     fun setEnabled(c: Context, v: Boolean) = prefs(c).edit().putBoolean("enabled", v).apply()
 
+    /** False in the "lite" build, where the notification reader isn't part of the app at all. */
+    fun available(c: Context): Boolean = runCatching {
+        c.packageManager.getServiceInfo(ComponentName(c, BankNotificationListener::class.java), 0); true
+    }.getOrDefault(false)
+
     /** True if the user granted notification access to LIFE OS in the system settings. */
     fun hasAccess(c: Context): Boolean {
         val flat = Settings.Secure.getString(c.contentResolver, "enabled_notification_listeners").orEmpty()

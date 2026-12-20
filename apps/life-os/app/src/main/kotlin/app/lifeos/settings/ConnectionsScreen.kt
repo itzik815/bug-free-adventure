@@ -142,24 +142,27 @@ fun ConnectionsScreen(back: () -> Unit) {
                 Hint("בהוספת לקוח או ספק בעסק אפשר גם לבחור אותו ישירות מאנשי הקשר.")
             }
 
-            SectionTitle("הבנק וכרטיס האשראי")
-            LifeCard {
-                val access = remember(resumed) { BankNotifications.hasAccess(context) }
-                var on by remember { mutableStateOf(BankNotifications.enabled(context)) }
-                Text("הוצאות מהתראות של הבנק", style = MaterialTheme.typography.titleMedium)
-                Hint("כשמגיעה התראה או SMS על חיוב בכרטיס, העוזר מציע לרשום את ההוצאה, עם סכום, בית עסק וקטגוריה. שום דבר לא נרשם בלי אישור שלך.")
-                Hint("הודעות וואטסאפ, טלגרם ומייל לא נקראות. המידע לא יוצא מהטלפון.")
-                if (!access) {
-                    Button(onClick = {
-                        context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    }, modifier = Modifier.padding(top = 8.dp)) { Text("מתן גישה להתראות") }
-                    Hint("ברשימה שתיפתח: LIFE OS ← הפעלה.")
-                } else {
-                    SwitchRow("זיהוי חיובים פעיל", on, { v -> BankNotifications.setEnabled(context, v); on = v })
-                    Text("ביטול הגישה בהגדרות הטלפון", color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth().clickable {
-                        context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    }.padding(vertical = 8.dp))
+            if (BankNotifications.available(context)) {
+                SectionTitle("הבנק וכרטיס האשראי")
+                LifeCard {
+                    val access = remember(resumed) { BankNotifications.hasAccess(context) }
+                    var on by remember { mutableStateOf(BankNotifications.enabled(context)) }
+                    Text("הוצאות מהתראות של הבנק", style = MaterialTheme.typography.titleMedium)
+                    Hint("כשמגיעה התראה או SMS על חיוב בכרטיס, העוזר מציע לרשום את ההוצאה, עם סכום, בית עסק וקטגוריה. שום דבר לא נרשם בלי אישור שלך.")
+                    Hint("הודעות וואטסאפ, טלגרם ומייל לא נקראות. המידע לא יוצא מהטלפון.")
+                    if (!access) {
+                        Button(onClick = {
+                            context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }, modifier = Modifier.padding(top = 8.dp)) { Text("מתן גישה להתראות") }
+                        Hint("ברשימה שתיפתח: LIFE OS ← הפעלה.")
+                    } else {
+                        SwitchRow("זיהוי חיובים פעיל", on, { v -> BankNotifications.setEnabled(context, v); on = v })
+                        Text("ביטול הגישה בהגדרות הטלפון", color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth().clickable {
+                            context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }.padding(vertical = 8.dp))
+                    }
                 }
+
             }
 
             SectionTitle("גיבוי ל־Google Drive")

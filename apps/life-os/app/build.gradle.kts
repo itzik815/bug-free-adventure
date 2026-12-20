@@ -30,6 +30,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("debug")
         }
+        // Same app without the notification reader (bank charges). Some phones' Play Protect blocks
+        // sideloaded apps that can read notifications; this build installs over the regular one.
+        create("lite") {
+            initWith(getByName("release"))
+            matchingFallbacks += listOf("release")
+        }
     }
 
     compileOptions {
