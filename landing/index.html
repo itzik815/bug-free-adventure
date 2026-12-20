@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RE:LIVE דף נחיתה</title>
+<meta name="claude:search" content="דף נחיתה בעברית לאפליקציית RE:LIVE, שהופכת סרטונים ישנים מהגלריה לרילסים ערוכים בכל יום. כולל הדמיית טלפון עם מסך הבית, שלבי פעולה, סוגי רילסים, סגנונות עריכה ופרטיות. עיצוב קורל וטורקיז כהה, מימין לשמאל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1414);--ink:light-dark(#14201f,#eef3f2);--soft:light-dark(#4b5b5a,#a9b8b6);
+--coral:#ff5a3c;--coral2:#ff7a5c;--teal:#0f3d3e;--teal2:#16595a;--sun:#ffd23f;
+--card:light-dark(#f4f7f6,#162020);--line:light-dark(#dfe7e5,#243332)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--soft);max-width:60ch;margin-block-start:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding-inline:26px;border-radius:999px;font:700 17px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--coral);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font:800 22px Rubik,sans-serif;direction:ltr;unicode-bidi:isolate;text-decoration:none}
+.logo b{color:var(--teal)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;margin-inline-start:auto;font-weight:500}
+nav ul a{text-decoration:none;opacity:.92}
+nav ul a:hover{opacity:1;text-decoration:underline}
+@media(max-width:720px){nav ul{display:none}nav .btn{margin-inline-start:auto}}
+nav .btn{min-height:42px;padding-inline:18px;font-size:15px;background:#fff;color:var(--teal)}
+
+/* hero */
+.hero{background:var(--coral);color:#fff;padding-block-start:clamp(32px,5vw,64px);padding-block-end:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:end}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.01em}
+.hero .lead{color:#fff;opacity:.95}
+.hero .copy{padding-block-end:clamp(40px,6vw,88px)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-block-start:30px}
+.cta .btn{background:var(--teal);color:#fff}
+.cta .btn:hover{background:var(--teal2)}
+.soon{font-weight:500;font-size:15px;opacity:.95}
+
+/* phone */
+.stage{position:relative;display:flex;justify-content:center}
+.stage::before{content:"";position:absolute;inset-inline:6%;bottom:0;height:72%;border-radius:220px 220px 0 0;background:var(--sun)}
+.phone{position:relative;width:min(340px,86vw);background:#0b1111;border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 30px 60px rgba(60,10,0,.35)}
+.screen{background:#f6f8f7;color:#14201f;border-radius:34px 34px 0 0;padding:18px 16px 22px;height:560px;overflow:hidden;position:relative}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .screen{background:#111a1a;color:#eef3f2}}
+:root[data-theme=dark] .screen{background:#111a1a;color:#eef3f2}
+.notch{width:96px;height:24px;background:#0b1111;border-radius:0 0 14px 14px;margin:-18px auto 10px}
+.s-top{display:flex;justify-content:space-between;align-items:center;font:700 13px Rubik,sans-serif;opacity:.6}
+.s-h{font:800 24px/1.15 Rubik,sans-serif;margin:10px 0 4px}
+.s-sub{font-size:13px;opacity:.65;margin-bottom:14px}
+.reel{position:relative;border-radius:22px;overflow:hidden;margin-bottom:12px;height:178px;color:#fff}
+.reel svg.art{position:absolute;inset:0;width:100%;height:100%}
+.reel .meta{position:absolute;inset-inline:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.reel .t{font:700 17px Rubik,sans-serif}
+.reel .d{font-size:13px;opacity:.9}
+.reel .dur{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.45);border-radius:99px;padding:2px 10px;font:500 12px Rubik,sans-serif}
+.reel .play{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.reel .play svg{width:14px;height:14px;fill:var(--coral);transform:scaleX(-1)}
+.badge-new{position:absolute;bottom:12px;inset-inline-end:12px;background:var(--sun);color:#14201f;font:700 12px Rubik,sans-serif;border-radius:99px;padding:3px 10px}
+.sample{font-size:13px;opacity:.85;text-align:center;padding-block:10px 14px;position:relative}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-block-start:44px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;padding-block-start:22px;border-block-start:4px solid var(--teal)}
+:root[data-theme=dark] .step{border-color:var(--coral)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step{border-color:var(--coral)}}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--coral);display:grid;place-items:center;margin-bottom:16px}
+.step .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step p{color:var(--soft);margin-block-start:8px}
+
+/* types */
+.types{background:var(--teal);color:#fff}
+.types .lead{color:#cfe2e0}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block-start:40px}
+@media(max-width:900px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid6{grid-template-columns:minmax(0,1fr)}}
+.type{background:var(--teal2);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.type .tag{align-self:flex-start;background:var(--sun);color:#14201f;font:700 13px Rubik,sans-serif;border-radius:99px;padding:3px 12px}
+.type p{color:#d9ebe9;font-size:16px}
+.type em{font-style:normal;color:#fff;font-weight:700}
+
+/* styles */
+.styles{display:grid;gap:12px;margin-block-start:40px}
+.srow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;padding:14px 18px;border-radius:18px;background:var(--card)}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);gap:8px}}
+.srow h3{font-size:19px}
+.srow .note{font-size:14px;color:var(--soft)}
+.cuts{display:flex;gap:4px;height:34px}
+.cuts i{display:block;border-radius:6px;background:var(--coral)}
+.cuts i:nth-child(3n+2){background:var(--teal2)}
+.cuts i:nth-child(3n){background:var(--sun)}
+.legend{font-size:14px;color:var(--soft);margin-block-start:14px}
+
+/* ask */
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}}
+.chat{background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.bub{max-width:86%;padding:12px 16px;border-radius:20px;font-size:16px}
+.bub.me{align-self:flex-start;background:var(--coral);color:#fff;border-start-start-radius:6px}
+.bub.app{align-self:flex-end;background:var(--bg);border:1px solid var(--line);border-start-end-radius:6px}
+.mini{display:flex;gap:6px;margin-block-start:10px}
+.mini span{flex:1;height:58px;border-radius:10px}
+.later{display:inline-block;margin-block-start:18px;font:700 14px Rubik,sans-serif;background:var(--sun);color:#14201f;border-radius:99px;padding:4px 14px}
+
+/* privacy */
+.priv{background:#0b1111;color:#eef3f2}
+.priv .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.priv .wrap{grid-template-columns:minmax(0,1fr)}}
+.priv .lead{color:#b6c6c4}
+.priv ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.priv li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding-block:16px;border-block-end:1px solid #233131}
+.priv li svg{width:28px;height:28px;stroke:var(--sun);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.priv li b{display:block;font:700 18px Rubik,sans-serif;color:#fff}
+.priv li span{color:#b6c6c4;font-size:16px}
+
+/* final */
+.final{background:var(--sun);color:#14201f;text-align:center}
+.final h2{font-size:clamp(34px,5vw,58px)}
+.final .lead{color:#3b3a2a;margin-inline:auto}
+.final .btn{background:var(--coral);color:#fff;margin-block-start:28px}
+.final .btn:hover{background:var(--coral2)}
+.plat{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-block-start:22px}
+.plat span{border:2px solid #14201f;border-radius:99px;padding:6px 16px;font:700 15px Rubik,sans-serif}
+.note-box{margin:22px auto 0;max-width:46ch;font-size:15px;min-height:24px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-block-start:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">RE<b>:</b>LIVE</a>
+    <ul>
+      <li><a href="#how">איך זה עובד</a></li>
+      <li><a href="#types">סוגי רילסים</a></li>
+      <li><a href="#styles">סגנונות עריכה</a></li>
+      <li><a href="#privacy">פרטיות</a></li>
+    </ul>
+    <a class="btn" href="#join">עדכנו אותי</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>כל יום מחכים לך זיכרונות חדשים.</h1>
+      <p class="lead">יש לך אלפי סרטונים בגלריה שאף פעם לא פתחת שוב. <span class="ltr">RE:LIVE</span> הופכת אותם לרילסים ערוכים, עם מוזיקה, כל יום מחדש. בלי לחפש, בלי לבחור ובלי לערוך.</p>
+      <div class="cta">
+        <a class="btn" href="#join">אני רוצה להיות בין הראשונים
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </a>
+        <span class="soon">בקרוב ל-iPhone ול-Android</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="phone" aria-label="הדמיה של מסך הבית באפליקציה">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="s-top"><span>היום</span><span class="ltr">RE:LIVE</span></div>
+          <div class="s-h">היום מחכים לך<br>3 זיכרונות חדשים</div>
+          <div class="s-sub">נוצרו הלילה מהגלריה שלך</div>
+          <div id="reels"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sample">הכרטיסים בהדמיה הם דוגמה להמחשה</p>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>את העבודה היא עושה. לך נשאר רק לצפות.</h2>
+    <p class="lead">בזמן שהטלפון בטעינה, האפליקציה עוברת על הסרטונים שלך ומכינה לך רילסים כמו עורך וידאו מקצועי.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band types" id="types">
+  <div class="wrap">
+    <h2>שישה סוגים של רילסים. אף פעם לא אותו דבר פעמיים.</h2>
+    <p class="lead">כל ריל בנוי רק מסרטונים אמיתיים שצילמת, בלי תמונות סטטיות ובלי מילוי. ריל שכבר ראית לא יחזור אליך בגרסה כמעט זהה.</p>
+    <div class="grid6" id="types-grid"></div>
+  </div>
+</section>
+
+<section class="band" id="styles">
+  <div class="wrap">
+    <h2>חמישה סגנונות עריכה. כל אחד עם קצב משלו.</h2>
+    <p class="lead">החיתוכים מתיישרים לביט של המוזיקה. המעברים עדינים, והצבעים מתוקנים בלי להגזים. יוצא סרטון אנכי שמוכן לשיתוף ב-Reels וב-TikTok.</p>
+    <div class="styles" id="style-rows"></div>
+    <p class="legend">כל פס הוא קטע וידאו אחד. פס רחב: קטע ארוך. הרבה פסים צרים: עריכה מהירה.</p>
+  </div>
+</section>
+
+<section class="band" id="ask">
+  <div class="wrap ask">
+    <div>
+      <h2>פשוט תבקש.</h2>
+      <p class="lead">רוצה ריל מהחופשה האחרונה? מכל הטיולים? מהרגעים הכי מצחיקים? כותבים בעברית רגילה, והאפליקציה מוצאת את הסרטונים ומכינה ריל.</p>
+      <span class="later">מגיע בהמשך</span>
+    </div>
+    <div class="chat" id="chat"></div>
+  </div>
+</section>
+
+<section class="band priv" id="privacy">
+  <div class="wrap">
+    <div>
+      <h2>הסרטונים שלך נשארים בטלפון שלך.</h2>
+      <p class="lead">כל הניתוח והעריכה קורים על המכשיר. אין שרת שמקבל את הסרטונים שלך, ואין העלאה של אף קובץ בלי אישור מפורש ממך.</p>
+    </div>
+    <ul id="priv-list"></ul>
+  </div>
+</section>
+
+<section class="band final" id="join">
+  <div class="wrap">
+    <h2>הזיכרונות שלך כבר מחכים.</h2>
+    <p class="lead"><span class="ltr">RE:LIVE</span> בפיתוח עכשיו. ההרשמה לגרסה המוקדמת תיפתח בקרוב.</p>
+    <button class="btn" id="notify" type="button">עדכנו אותי כשנפתח
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <p class="note-box" id="notify-msg" aria-live="polite"></p>
+    <div class="plat"><span>iPhone</span><span>Android</span></div>
+  </div>
+</section>
+
+<footer>
+  <span class="ltr">RE:LIVE</span>
+  <span>הזיכרונות שלך, ערוכים ומחכים לך כל בוקר.</span>
+</footer>
+
+<script>
+{
+const art = {
+  beach:`<svg class="art" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset="1" stop-color="#ffd6a0"/></linearGradient><linearGradient id="se1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a8c"/><stop offset="1" stop-color="#0f3d3e"/></linearGradient></defs><rect width="300" height="180" fill="url(#sk1)"/><circle cx="210" cy="92" r="30" fill="#fff3c4"/><rect y="98" width="300" height="82" fill="url(#se1)"/><path d="M0 98h300" stroke="#ffe7b8" stroke-width="2"/><path d="M180 112h60M195 124h40M205 136h22" stroke="#ffe7b8" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M0 160c60-14 120-14 300 6v14H0z" fill="#f2c58a"/><path d="M52 160c2-30 6-48 18-66" stroke="#3a2a20" stroke-width="4" fill="none"/><path d="M70 94c-18-4-30 2-38 12M70 94c-6-14-18-20-32-18M70 94c10-12 26-14 38-8M70 94c14 0 24 8 28 18" stroke="#174f3c" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+  hills:`<svg class="art" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3e8"/><stop offset="1" stop-color="#e6f6f2"/></linearGradient></defs><rect width="300" height="180" fill="url(#sk2)"/><circle cx="70" cy="46" r="18" fill="#fff6cc"/><path d="M0 110 70 50l50 40 60-56 120 84v62H0z" fill="#9bbfb8"/><path d="M180 34l26 18-14 2-12-8-10 8-12-2z" fill="#fff"/><path d="M0 130c60-30 110-34 170-14s90 10 130-6v70H0z" fill="#3f8f6a"/><path d="M0 152c80-20 160-22 300 0v28H0z" fill="#2a6b4d"/><path d="M228 150v-22l12-16 12 16v22" fill="#1d4d38"/><path d="M60 162v-16l9-12 9 12v16" fill="#1d4d38"/></svg>`,
+  party:`<svg class="art" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f3d"/><stop offset="1" stop-color="#5a2c3c"/></linearGradient></defs><rect width="300" height="180" fill="url(#sk3)"/><g fill="#ffd23f"><circle cx="40" cy="30" r="3"/><circle cx="260" cy="40" r="3"/><circle cx="90" cy="60" r="2"/><circle cx="220" cy="20" r="2"/></g><g stroke-width="4" stroke-linecap="round"><path d="M30 70l10 6" stroke="#ff5a3c"/><path d="M250 80l-8 8" stroke="#4fd1c5"/><path d="M200 50l6-8" stroke="#ff5a3c"/></g><ellipse cx="150" cy="158" rx="96" ry="12" fill="#00000055"/><rect x="88" y="104" width="124" height="52" rx="10" fill="#fbe3d6"/><path d="M88 118c20 10 30-8 41 2s22-8 41 2 22-8 42 0v-8c0-6-4-10-10-10H98c-6 0-10 4-10 10z" fill="#ff5a3c"/><rect x="100" y="82" width="100" height="26" rx="8" fill="#fff"/><path d="M100 92c14 8 22-6 33 1s20-6 33 1 20-6 34 0v-4c0-5-3-8-8-8h-84c-5 0-8 3-8 8z" fill="#ffd23f"/><g fill="#fff"><rect x="122" y="60" width="6" height="22" rx="2"/><rect x="147" y="56" width="6" height="26" rx="2"/><rect x="172" y="60" width="6" height="22" rx="2"/></g><g fill="#ffd23f"><ellipse cx="125" cy="54" rx="4" ry="7"/><ellipse cx="150" cy="50" rx="4" ry="7"/><ellipse cx="175" cy="54" rx="4" ry="7"/></g></svg>`
+};
+const reels = [
+  {t:"טיול צפון, אביב", d:"אפריל 2022 · 18 סרטונים", dur:"0:42", a:"hills", n:true},
+  {t:"ימים בים", d:"אוגוסט 2021 · רגע שנשכח", dur:"0:31", a:"beach"},
+  {t:"יום ההולדת של סבא", d:"מרץ 2019 · סיכום אירוע", dur:"0:55", a:"party"}
+];
+const play = `<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>`;
+document.getElementById('reels').innerHTML = reels.map(r=>`
+  <div class="reel">${art[r.a]}
+    <span class="dur ltr">${r.dur}</span>
+    <span class="play">${play}</span>
+    ${r.n?'<span class="badge-new">חדש</span>':''}
+    <div class="meta"><div class="t">${r.t}</div><div class="d">${r.d}</div></div>
+  </div>`).join('');
+
+const ic = {
+  scan:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg>',
+  group:'<svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="16" r="3"/><path d="M9 10l2 4M15 10l-2 4"/></svg>',
+  cut:'<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>',
+  lock:'<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  hand:'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>',
+  eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>'
+};
+const steps = [
+  {i:'scan', h:'סורקת את הגלריה', p:'רק באלבומים שבחרת. סרטונים חדשים נכנסים אוטומטית, וישנים שנשכחו חוזרים לחיים.'},
+  {i:'group', h:'מזהה אירועים', p:'לפי תאריך, מקום ומה שרואים בסרטונים. 18 סרטונים מטיול אחד הופכים לאירוע אחד.'},
+  {i:'cut', h:'עורכת כמו מקצוען', p:'בוחרת את הרגעים הכי טובים, חותכת את המשעמם, מוסיפה מוזיקה ומעברים ומייצאת סרטון אנכי.'}
+];
+document.getElementById('steps').innerHTML = steps.map(s=>`
+  <div class="step"><div class="ic">${ic[s.i]}</div><h3>${s.h}</h3><p>${s.p}</p></div>`).join('');
+
+const types = [
+  {tag:'סיכום אירוע', h:'הטיול, החתונה, יום ההולדת', p:'כל הסרטונים מאותו אירוע, <em>בריל אחד</em> של פחות מדקה.'},
+  {tag:'רגעים ששכחת', h:'סרטונים שלא פתחת שנים', p:'האפליקציה מוצאת את מה שנקבר בגלריה ומחזירה אותו <em>אליך</em>.'},
+  {tag:'לפני ואחרי', h:'אותו מקום, שנים אחרות', p:'הים של 2018 מול הים של 2024. <em>אותו חוף</em>, הרבה שינויים.'},
+  {tag:'האנשים שלך', h:'אדם אחד לאורך השנים', p:'כל הרגעים עם מישהו קרוב, <em>מהישן לחדש</em>. רק אחרי שאישרת זיהוי אנשים.'},
+  {tag:'סיכום תקופה', h:'החודש שלי, השנה שלי', p:'החופשות, הרגעים המשפחתיים, <em>כל השנה</em> בריל אחד.'},
+  {tag:'הפתעה יומית', h:'משהו שלא ביקשת', p:'כל יום האפליקציה בוחרת רגע מהעבר <em>ומפתיעה אותך</em>.'}
+];
+document.getElementById('types-grid').innerHTML = types.map(t=>`
+  <div class="type"><span class="tag">${t.tag}</span><h3>${t.h}</h3><p>${t.p}</p></div>`).join('');
+
+const styles = [
+  {h:'קולנועי', n:'רחב, איטי ומרגש', c:[22,14,18,10,20,16]},
+  {h:'דינמי', n:'מהיר ואנרגטי', c:[5,4,6,3,5,4,7,3,4,6,5,3,4,5,6]},
+  {h:'רגשי', n:'עדין, עם נשימות', c:[26,18,24,20]},
+  {h:'קליל', n:'מצחיק וקופצני', c:[8,4,12,5,6,10,4,8,5,9]},
+  {h:'תיעודי', n:'לפי סדר הזמנים', c:[12,12,12,12,12,12,12]}
+];
+document.getElementById('style-rows').innerHTML = styles.map(s=>`
+  <div class="srow"><div><h3>${s.h}</h3><div class="note">${s.n}</div></div>
+  <div class="cuts" aria-hidden="true">${s.c.map(w=>`<i style="flex:${w}"></i>`).join('')}</div></div>`).join('');
+
+const chat = [
+  {me:true, t:'תכין לי ריל מכל הטיולים שלי'},
+  {me:false, t:'מצאתי 64 סרטונים מ-9 טיולים. מכין ריל בסגנון קולנועי.', m:['#9bbfb8','#3f8f6a','#ff9a6b','#1f8a8c','#ffd23f']},
+  {me:true, t:'ועכשיו את הרגעים הכי מצחיקים מהשנה'}
+];
+document.getElementById('chat').innerHTML = chat.map(c=>`
+  <div class="bub ${c.me?'me':'app'}">${c.t}${c.m?`<div class="mini">${c.m.map(x=>`<span style="background:${x}"></span>`).join('')}</div>`:''}</div>`).join('');
+
+const priv = [
+  {i:'lock', h:'הכול קורה על המכשיר', p:'הניתוח, הזיהוי והעריכה רצים מקומית. אין שרת בדרך.'},
+  {i:'eye', h:'את בוחר מה נסרק', p:'בוחרים אלבומים, ומחריגים סרטונים או אירועים שלא רוצים לראות.'},
+  {i:'shield', h:'המקור לא נוגעים בו', p:'הסרטונים המקוריים לא משתנים ולא נמחקים. הרילסים נשמרים בנפרד.'},
+  {i:'hand', h:'זיהוי אנשים רק באישור', p:'כבוי כברירת מחדל. אפשר למחוק את כל נתוני הזיהוי בלחיצה.'},
+  {i:'trash', h:'כל ריל אפשר למחוק', p:'לא אהבת? מוחקים, והוא לא חוזר.'}
+];
+document.getElementById('priv-list').innerHTML = priv.map(x=>`
+  <li>${ic[x.i]}<div><b>${x.h}</b><span>${x.p}</span></div></li>`).join('');
+
+document.getElementById('notify').addEventListener('click',()=>{
+  document.getElementById('notify-msg').textContent='ההרשמה עוד לא פתוחה. כשתיפתח, הכפתור הזה יוביל אליה.';
+});
+}
+</script>
+</body>
+</html>
