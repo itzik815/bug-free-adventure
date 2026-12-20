@@ -14,10 +14,11 @@ object Biometric {
     fun available(activity: FragmentActivity): Boolean =
         BiometricManager.from(activity).canAuthenticate(AUTH) == BiometricManager.BIOMETRIC_SUCCESS
 
-    fun prompt(activity: FragmentActivity, onSuccess: () -> Unit) {
+    fun prompt(activity: FragmentActivity, onFail: (() -> Unit)? = null, onSuccess: () -> Unit) {
         if (!available(activity)) { onSuccess(); return } // lock removed from the phone: don't lock the user out
         val prompt = BiometricPrompt(activity, ContextCompat.getMainExecutor(activity), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = onSuccess()
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) { onFail?.invoke() }
         })
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()

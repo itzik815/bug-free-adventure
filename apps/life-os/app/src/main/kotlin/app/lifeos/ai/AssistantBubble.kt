@@ -184,6 +184,18 @@ fun FloatingAssistant(bottomInset: androidx.compose.ui.unit.Dp, onOpenFull: () -
     if (sheet) QuickAssistantSheet(c, sender, listen, onDismiss = { sheet = false }, onOpenFull = { sheet = false; onOpenFull() })
 }
 
+/** Quick chat sheet on its own (used by the overlay window). [startVoice] starts listening once. */
+@Composable
+fun QuickAssistant(startVoice: Boolean, onDismiss: () -> Unit, onOpenFull: () -> Unit) {
+    val c = container()
+    val scope = rememberCoroutineScope()
+    val sender = remember { Sender(c) }
+    val listen = rememberVoiceInput(onText = { heard -> scope.launch { sender.send(heard) } }, onError = { sender.note = it })
+    var voiceDone by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(startVoice) { if (startVoice && !voiceDone) { voiceDone = true; listen() } }
+    QuickAssistantSheet(c, sender, listen, onDismiss, onOpenFull)
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun QuickAssistantSheet(c: AppContainer, sender: Sender, listen: () -> Unit, onDismiss: () -> Unit, onOpenFull: () -> Unit) {

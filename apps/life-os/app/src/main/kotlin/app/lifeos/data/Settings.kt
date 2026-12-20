@@ -69,6 +69,8 @@ data class AppSettings(
     /** Hold notifications from candle lighting until havdalah. */
     val shabbatQuiet: Boolean = true,
     val deviceCalendar: Boolean = false,
+    /** Assistant bubble floating over other apps (needs "display over other apps"). */
+    val floatingBubble: Boolean = false,
     val aiServerUrl: String = "",
     val onboarded: Boolean = false,
 ) {
@@ -118,6 +120,7 @@ class SettingsRepository(private val context: Context) {
         val biometric = booleanPreferencesKey("biometric")
         val dailySummary = booleanPreferencesKey("daily_summary")
         val shabbatQuiet = booleanPreferencesKey("shabbat_quiet")
+        val floatingBubble = booleanPreferencesKey("floating_bubble")
         val deviceCalendar = booleanPreferencesKey("device_calendar")
         val aiUrl = stringPreferencesKey("ai_url")
         val onboarded = booleanPreferencesKey("onboarded")
@@ -167,6 +170,7 @@ class SettingsRepository(private val context: Context) {
             biometricLock = p[K.biometric] ?: false,
             dailySummary = p[K.dailySummary] ?: true,
             shabbatQuiet = p[K.shabbatQuiet] ?: true,
+            floatingBubble = p[K.floatingBubble] ?: false,
             deviceCalendar = p[K.deviceCalendar] ?: false,
             aiServerUrl = p[K.aiUrl] ?: "",
             onboarded = p[K.onboarded] ?: false,
@@ -212,6 +216,7 @@ class SettingsRepository(private val context: Context) {
             p[K.biometric] = next.biometricLock
             p[K.dailySummary] = next.dailySummary
             p[K.shabbatQuiet] = next.shabbatQuiet
+            p[K.floatingBubble] = next.floatingBubble
             p[K.deviceCalendar] = next.deviceCalendar
             p[K.aiUrl] = next.aiServerUrl
             p[K.onboarded] = next.onboarded

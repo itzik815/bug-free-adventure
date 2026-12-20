@@ -36,6 +36,7 @@ import app.lifeos.data.AppSettings
 import app.lifeos.data.ThemeMode
 import app.lifeos.integrations.DeviceCalendar
 import app.lifeos.notifications.Notifier
+import app.lifeos.overlay.Overlay
 import app.lifeos.security.Biometric
 import app.lifeos.security.DataWipe
 import app.lifeos.ui.ConfirmDialog
@@ -64,6 +65,19 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
     var wipe by remember { mutableStateOf(false) }
     var canNotify by remember { mutableStateOf(Notifier.canNotify(context)) }
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { canNotify = it }
+    // Returning from the system "display over other apps" screen: turn the bubble on if allowed.
+    var wantBubble by remember { mutableStateOf(false) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    androidx.compose.runtime.DisposableEffect(lifecycle) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME && wantBubble) {
+                wantBubble = false
+                if (Overlay.canDraw(context)) Overlay.setEnabled(context, true)
+            }
+        }
+        lifecycle.addObserver(obs)
+        onDispose { lifecycle.removeObserver(obs) }
+    }
     val calPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) set { it.copy(deviceCalendar = true) } }
     LaunchedEffect(Unit) { canNotify = Notifier.canNotify(context) }
 
@@ -98,6 +112,18 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
                 SwitchRow("שקט בשבת ובחג", s.shabbatQuiet, { v -> set { it.copy(shabbatQuiet = v) } },
                     "מהדלקת נרות ועד צאת השבת או החג לא יוצגו התראות. תזכורות שנופלות בזמן הזה יגיעו במוצאי שבת או חג.")
                 SwitchRow("סיכום יומי ב־21:00", s.dailySummary, { v -> set { it.copy(dailySummary = v) } }, "מה היה היום ומה מחכה מחר")
+            }
+
+            SectionTitle("העוזר")
+            LifeCard {
+                SwitchRow("כפתור צף מעל כל האפליקציות", s.floatingBubble && Overlay.canDraw(context), { v ->
+                    if (v && !Overlay.canDraw(context)) { wantBubble = true; context.startActivity(Overlay.permissionIntent(context)) }
+                    else Overlay.setEnabled(context, v)
+                }, "גם בוואטסאפ ובכל אפליקציה אחרת. לחיצה פותחת את העוזר, לחיצה ארוכה מתחילה הקלטה. גוררים ל־✕ למטה כדי להסתיר.")
+                if (s.floatingBubble && !Overlay.canDraw(context)) {
+                    Text("חסרה הרשאת \"הצגה מעל אפליקציות אחרות\".", color = MaterialTheme.colorScheme.error)
+                    OutlinedButton(onClick = { wantBubble = true; context.startActivity(Overlay.permissionIntent(context)) }) { Text("מתן הרשאה") }
+                }
             }
 
             SectionTitle("חיבורים")

@@ -88,6 +88,7 @@ private fun mapRoute(r: String) = when (r) {
     "summary" -> Routes.SUMMARY
     "finance" -> Routes.FINANCE
     "calendar" -> Routes.CALENDAR
+    "assistant" -> Routes.ASSISTANT
     "tasks" -> Routes.TASKS
     else -> Routes.HOME
 }

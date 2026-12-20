@@ -17,7 +17,10 @@ class AppContainer(val context: Context) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Call after any change that can affect notifications. */
-    fun changed() = ReminderScheduler.request(context)
+    fun changed() {
+        ReminderScheduler.request(context)
+        app.lifeos.widget.TodayWidget.refresh(context)
+    }
 }
 
 class LifeApp : Application(), androidx.work.Configuration.Provider {
@@ -33,6 +36,8 @@ class LifeApp : Application(), androidx.work.Configuration.Provider {
         Notifier.createChannels(this)
         ReminderScheduler.ensurePeriodic(this)
         ReminderScheduler.request(this)
+        registerActivityLifecycleCallbacks(app.lifeos.overlay.Overlay.ForegroundTracker)
+        app.lifeos.overlay.Overlay.syncAsync(this)
     }
 }
 

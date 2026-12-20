@@ -43,6 +43,7 @@ object Notifier {
     const val CH_REMINDERS = "reminders"
     const val CH_JEWISH = "jewish"
     const val CH_SUMMARY = "summary"
+    const val CH_BUBBLE = "bubble"
 
     fun createChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
@@ -53,6 +54,10 @@ object Notifier {
             description = "הדלקת נרות, הבדלה, ערבי חג, צומות, ראש חודש, ימי הולדת ויארצייט"
         })
         nm.createNotificationChannel(NotificationChannel(CH_SUMMARY, "סיכום יומי", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel(CH_BUBBLE, "כפתור העוזר הצף", NotificationManager.IMPORTANCE_MIN).apply {
+            description = "הודעה קבועה שאנדרואיד מחייב כל עוד הכפתור הצף פעיל"
+            setShowBadge(false)
+        })
     }
 
     fun canNotify(context: Context) = Build.VERSION.SDK_INT < 33 ||
@@ -257,5 +262,8 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in actions) return
         ReminderScheduler.request(context)
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            app.lifeos.overlay.Overlay.syncAsync(context)
+        }
     }
 }
