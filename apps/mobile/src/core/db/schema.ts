@@ -1,0 +1,60 @@
+/**
+ * Local database schema. Each entry upgrades the database by one version;
+ * the current version is kept in PRAGMA user_version. Never edit a shipped
+ * migration — append a new one.
+ */
+export const MIGRATIONS: string[] = [
+  // v1 — media library
+  `
+  CREATE TABLE media (
+    id            TEXT PRIMARY KEY,        -- MediaStore _ID
+    uri           TEXT NOT NULL,
+    name          TEXT,
+    album_id      TEXT,
+    album_name    TEXT,
+    taken_at      INTEGER,                 -- ms since epoch
+    modified_at   INTEGER,
+    duration_ms   INTEGER,
+    width         INTEGER,
+    height        INTEGER,
+    rotation      INTEGER,
+    size_bytes    INTEGER,
+    mime          TEXT,
+    generation    INTEGER,
+    lat           REAL,
+    lng           REAL,
+    location_checked INTEGER NOT NULL DEFAULT 0,
+    excluded      INTEGER NOT NULL DEFAULT 0,  -- user chose to hide this video
+    first_seen_at INTEGER NOT NULL,
+    updated_at    INTEGER NOT NULL
+  );
+  CREATE INDEX media_taken_at ON media(taken_at);
+  CREATE INDEX media_album ON media(album_id);
+
+  CREATE TABLE albums (
+    id       TEXT PRIMARY KEY,
+    name     TEXT NOT NULL,
+    count    INTEGER NOT NULL DEFAULT 0,
+    selected INTEGER NOT NULL DEFAULT 1
+  );
+
+  CREATE TABLE scan_runs (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    started_at  INTEGER NOT NULL,
+    finished_at INTEGER,
+    mode        TEXT NOT NULL,
+    scanned     INTEGER NOT NULL DEFAULT 0,
+    inserted    INTEGER NOT NULL DEFAULT 0,
+    updated     INTEGER NOT NULL DEFAULT 0,
+    deleted     INTEGER NOT NULL DEFAULT 0,
+    error       TEXT
+  );
+
+  CREATE TABLE settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT
+  );
+  `,
+];
+
+export const SCHEMA_VERSION = MIGRATIONS.length;

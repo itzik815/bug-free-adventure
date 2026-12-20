@@ -1,0 +1,28 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="app.relive.media" >
+4
+5    <uses-sdk android:minSdkVersion="29" />
+5-->INJECTED
+5-->INJECTED
+6    <!-- Android 12 and below -->
+7    <uses-permission
+7-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:3:3-105
+8        android:name="android.permission.READ_EXTERNAL_STORAGE"
+8-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:3:20-75
+9        android:maxSdkVersion="32" />
+9-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:3:76-102
+10    <!-- Android 13+ -->
+11    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+11-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:5:3-73
+11-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:5:20-70
+12    <!-- Android 14+: partial access ("selected photos and videos") -->
+13    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+13-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:7:3-88
+13-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:7:20-85
+14    <!-- Read GPS location embedded in videos (only used when the user allows it) -->
+15    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+15-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:9:3-78
+15-->/home/user/bug-free-adventure/apps/mobile/modules/relive-media/android/src/main/AndroidManifest.xml:9:20-75
+16
+17</manifest>
