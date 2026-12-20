@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShoppingCart
@@ -55,6 +56,7 @@ private val groups = listOf(
         Entry(Routes.SETTINGS_CALENDAR, "שפה ולוח שנה", "תצוגה, חגים ושיטות חישוב", Icons.Default.Language),
     ),
     "מערכת" to listOf(
+        Entry(Routes.CONNECTIONS, "חיבורים", "יומן Google, אנשי קשר, וואטסאפ, בנק וגיבוי", Icons.Default.Link),
         Entry(Routes.SETTINGS, "הגדרות", "מראה, התראות, אבטחה ונתונים", Icons.Default.Settings),
     ),
 )

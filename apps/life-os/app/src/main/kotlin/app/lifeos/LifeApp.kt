@@ -8,6 +8,7 @@ import app.lifeos.notifications.Notifier
 import app.lifeos.notifications.ReminderScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 
 /** Manual dependency container: one database, one settings store. */
@@ -20,6 +21,9 @@ class AppContainer(val context: Context) {
     fun changed() {
         ReminderScheduler.request(context)
         app.lifeos.widget.TodayWidget.refresh(context)
+        if (app.lifeos.integrations.PhoneCalendarSync.enabled(context)) scope.launch {
+            runCatching { app.lifeos.integrations.PhoneCalendarSync.sync(context, db) }
+        }
     }
 }
 

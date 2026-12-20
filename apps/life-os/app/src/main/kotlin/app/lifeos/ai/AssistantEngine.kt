@@ -27,24 +27,26 @@ import java.time.LocalTime
 import java.time.YearMonth
 
 /** Action types the app knows how to execute. Anything else from a server is ignored. */
-val KNOWN_ACTIONS = setOf("create_task", "create_reminder", "create_event")
+val KNOWN_ACTIONS = setOf("create_task", "create_reminder", "create_event", "create_expense", "create_income", "add_to_list")
 
 object AssistantEngine {
     fun encode(p: Map<String, String>) = p.entries.joinToString("\n") { "${it.key}=${it.value.replace("\n", " ")}" }
     fun decode(s: String): Map<String, String> = s.lines().filter { '=' in it }.associate { it.substringBefore('=') to it.substringAfter('=') }
 
     /** Handles one user message: stores it, gets a reply (server if configured, else local), stores reply and pending actions. */
-    suspend fun send(c: AppContainer, text: String): String? {
+    /** [shared] = text the user shared from another app (WhatsApp, SMS, email…), not typed as a request. */
+    suspend fun send(c: AppContainer, text: String, shared: Boolean = false): String? {
         val db = c.db.ai()
         val history = db.messages().first().map { ClaudeDirect.Turn(it.role == ChatRole.USER, it.text) }
-        db.insertMessage(AiMessageEntity(role = ChatRole.USER, text = text))
+        db.insertMessage(AiMessageEntity(role = ChatRole.USER, text = if (shared) "📩 $text" else text))
+        val ask = if (shared) "שיתפתי איתך את ההודעה הבאה מאפליקציה אחרת. מה צריך לעשות איתה? הצע פעולה מתאימה.\n\n$text" else text
         val snap = SnapshotSource.now(c)
         val url = c.settings.current().aiServerUrl
         val key = ApiKeyStore.load(c.context)
         var note: String? = null
         val reply = when {
             !key.isNullOrBlank() -> try {
-                ClaudeDirect.ask(key, text, snap, history)
+                ClaudeDirect.ask(key, ask, snap, history)
             } catch (e: ClaudeDirect.Failure) {
                 note = e.message + " עניתי במצב בסיסי."
                 local(text, snap, history)
@@ -55,12 +57,12 @@ object AssistantEngine {
                 note = "תקלה בחיבור ל־Claude (${e.javaClass.simpleName}: ${e.message?.take(120)}). עניתי במצב בסיסי."
                 local(text, snap, history)
             }
-            url.isNotBlank() -> runCatching { Remote.ask(url, text, snap) }.getOrElse {
+            url.isNotBlank() -> runCatching { Remote.ask(url, ask, snap) }.getOrElse {
                 note = "השרת לא זמין (${it.message ?: "שגיאה"}), עניתי במצב בסיסי."
                 local(text, snap, history)
             }
             else -> local(text, snap, history)
-        }
+        }.let { r -> if (shared && r.actions.isEmpty()) fromShared(text, snap) else r }
         val id = db.insertMessage(AiMessageEntity(role = ChatRole.ASSISTANT, text = reply.text))
         reply.actions.filter { it.type in KNOWN_ACTIONS }.forEach {
             db.insertAction(AiActionEntity(messageId = id, type = it.type, payload = encode(it.payload), summary = it.summary, status = ActionStatus.PENDING))
@@ -78,6 +80,20 @@ object AssistantEngine {
                 "כדי שאבין כל דבר שתגידו, מחברים את Claude: הגדרות ← העוזר ← מפתח API.",
             understood = false,
         )
+    }
+
+    /** A shared message the parser didn't turn into anything: offer it as a task (dated if a date is mentioned). */
+    internal fun fromShared(text: String, snap: Snapshot): AssistantReply {
+        val firstLine = text.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }.orEmpty()
+        val p = app.lifeos.domain.HebrewWhen.parse(firstLine, snap.today, snap.localTime)
+        val title = firstLine.take(80).let { if (firstLine.length > 80) "$it…" else it }
+        val payload = buildMap {
+            put("title", title)
+            p.date?.let { put("date", it.toString()) }
+            p.time?.let { put("time", it.toString()) }
+        }
+        return AssistantReply("קיבלתי את ההודעה. להפוך אותה למשימה?",
+            listOf(app.lifeos.domain.ProposedAction("create_task", "משימה: $title" + (p.date?.let { " · $it" } ?: ""), payload)))
     }
 
     const val NOT_UNDERSTOOD = "לא הבנתי את"
@@ -105,6 +121,24 @@ object AssistantEngine {
                     val start = p["start"]!!.toLong(); val end = p["end"]!!.toLong()
                     if (end <= start) return@runCatching false
                     c.db.events().insert(EventEntity(title = title, startMillis = start, endMillis = end, reminderMinutes = 30))
+                    true
+                }
+                "create_expense", "create_income" -> {
+                    val amount = p["amount"]?.toLongOrNull()?.takeIf { it > 0 } ?: return@runCatching false
+                    val date = p["date"]?.let(LocalDate::parse) ?: LocalDate.now()
+                    c.db.finance().insert(app.lifeos.data.TransactionEntity(
+                        kind = if (a.type == "create_income") app.lifeos.data.TxKind.INCOME else app.lifeos.data.TxKind.EXPENSE,
+                        amount = amount, category = p["category"]?.ifBlank { null } ?: "אחר", date = date.toEpochDay(), note = p["note"].orEmpty(),
+                    ))
+                    true
+                }
+                "add_to_list" -> {
+                    val items = p["items"].orEmpty().split('|').map { it.trim() }.filter { it.isNotEmpty() }
+                    if (items.isEmpty()) return@runCatching false
+                    val lists = c.db.lists().lists().first()
+                    val listId = lists.firstOrNull { it.kind == app.lifeos.data.ListKind.SHOPPING }?.id
+                        ?: c.db.lists().insertList(app.lifeos.data.ListEntity(name = "קניות", kind = app.lifeos.data.ListKind.SHOPPING))
+                    items.forEach { c.db.lists().insertItem(app.lifeos.data.ListItemEntity(listId = listId, title = it)) }
                     true
                 }
                 else -> false

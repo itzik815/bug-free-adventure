@@ -1,5 +1,6 @@
 package app.lifeos.calendar
 
+import app.lifeos.integrations.PhoneCalendarSync
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -45,7 +46,8 @@ class CalendarViewModel(app: Application) : AndroidViewModel(app) {
                 external.value = if (on) DeviceCalendar.events(
                     getApplication(), r.first.atStartOfDay(zone).toInstant().toEpochMilli(),
                     r.second.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli(),
-                ) else emptyList()
+                ).let { all -> val mine = PhoneCalendarSync.exportedIds(getApplication()); all.filter { it.id !in mine } }
+                else emptyList()
             }
         }
     }

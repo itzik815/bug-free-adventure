@@ -40,10 +40,13 @@ object ClaudeDirect {
         מקבלים סיכום של המידע שלו: אירועים לשבוע הקרוב, משימות פתוחות, כספי החודש (באגורות; 100 אגורות = ₪1) ויעדים, ואת התאריך והשעה עכשיו.
         אל תמציא נתונים שלא מופיעים בסיכום. אם חסר מידע, תגיד בקצרה.
         כשהמשתמש מבקש לרשום, לקבוע, להזכיר או להוסיף משהו – הצע פעולה. הצעה היא לא ביצוע: המשתמש מאשר באפליקציה, אז אל תכתוב שכבר ביצעת.
-        סוגי פעולות: create_task, create_reminder, create_event. לכל פעולה summary בעברית שמתאר בדיוק מה ייווצר ומתי.
+        סוגי פעולות: create_task, create_reminder, create_event, create_expense, create_income, add_to_list. לכל פעולה summary בעברית שמתאר בדיוק מה ייווצר ומתי.
         create_task: title, date (YYYY-MM-DD או ריק), time (HH:MM או ריק).
         create_reminder: title, date (YYYY-MM-DD), time (HH:MM). אם לא נאמרה שעה, בחר 09:00 וכתוב את זה ב-summary.
         create_event: title, start ו-end כמילישניות epoch (מחרוזת), לפי אזור הזמן שבסיכום. בלי משך – שעה אחת.
+        create_expense / create_income: amount באגורות (מחרוזת, 50 ש"ח = "5000"), category (הוצאות: מזון, דיור, חשבונות, תחבורה, בריאות, ביגוד, חינוך, ילדים, בילוי, מתנות, תרומות, עסק, אחר; הכנסות: משכורת, עסק, החזרים, מתנות, אחר), note, date (YYYY-MM-DD). title = תיאור קצר.
+        add_to_list: items – פריטים לרשימת הקניות מופרדים ב-|, title = "רשימת קניות".
+        אם המשתמש משתף הודעה (למשל מוואטסאפ), הבן ממנה מה צריך לעשות והצע פעולה מתאימה.
         תאריכים יחסיים ("מחר", "ביום שלישי") מחשבים לפי "now" שבסיכום. שדות לא רלוונטיים: מחרוזת ריקה. בלי פעולה: actions ריק.
     """.trimIndent()
 
@@ -58,7 +61,7 @@ object ClaudeDirect {
                 "items" to mapOf(
                     "type" to "object",
                     "additionalProperties" to false,
-                    "required" to listOf("type", "summary", "title", "date", "time", "start", "end"),
+                    "required" to listOf("type", "summary", "title", "date", "time", "start", "end", "amount", "category", "note", "items"),
                     "properties" to mapOf(
                         "type" to mapOf("type" to "string", "enum" to KNOWN_ACTIONS.toList()),
                         "summary" to mapOf("type" to "string"),
@@ -67,6 +70,10 @@ object ClaudeDirect {
                         "time" to mapOf("type" to "string"),
                         "start" to mapOf("type" to "string"),
                         "end" to mapOf("type" to "string"),
+                        "amount" to mapOf("type" to "string"),
+                        "category" to mapOf("type" to "string"),
+                        "note" to mapOf("type" to "string"),
+                        "items" to mapOf("type" to "string"),
                     ),
                 ),
             ),
@@ -134,7 +141,7 @@ object ClaudeDirect {
             val a = arr!!.optJSONObject(i) ?: return@mapNotNull null
             val type = a.optString("type")
             if (type !in KNOWN_ACTIONS || a.optString("title").isBlank()) return@mapNotNull null
-            val payload = listOf("title", "date", "time", "start", "end")
+            val payload = listOf("title", "date", "time", "start", "end", "amount", "category", "note", "items")
                 .mapNotNull { k -> a.optString(k).trim().takeIf { it.isNotEmpty() }?.let { k to it } }.toMap()
             ProposedAction(type, a.optString("summary").ifBlank { payload["title"]!! }, payload)
         }

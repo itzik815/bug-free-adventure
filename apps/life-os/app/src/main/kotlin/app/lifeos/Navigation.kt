@@ -67,6 +67,7 @@ object Routes {
     const val SUMMARY = "summary"
     const val SETTINGS = "settings"
     const val SETTINGS_CALENDAR = "settings_calendar"
+    const val CONNECTIONS = "connections"
 }
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
@@ -139,6 +140,7 @@ fun LifeNavigation(activity: MainActivity) {
                 composable(Routes.SUMMARY) { SummaryScreen(back) }
                 composable(Routes.SETTINGS) { SettingsScreen(back, open) }
                 composable(Routes.SETTINGS_CALENDAR) { LanguageCalendarSettingsScreen(back) }
+                composable(Routes.CONNECTIONS) { app.lifeos.settings.ConnectionsScreen(back) }
             }
             if (current != null && current != Routes.ASSISTANT) {
                 val navBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()

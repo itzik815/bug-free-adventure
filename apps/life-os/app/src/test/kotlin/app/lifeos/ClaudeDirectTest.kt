@@ -78,9 +78,9 @@ class ClaudeDirectTest {
     @Test fun localModeUnderstandsMoreAndDoesNotRepeatHelp() {
         assertEquals("create_task", Assistant.respond("לקנות חלב מחר", snap).actions.single().type)
         assertEquals("לקנות חלב", Assistant.respond("אני צריך לקנות חלב מחר", snap).actions.single().payload["title"])
-        val first = AssistantEngine.local("מה שלומך", snap, emptyList())
+        val first = AssistantEngine.local("מה מזג האוויר", snap, emptyList())
         assertEquals(Assistant.HELP, first.text)
-        val second = AssistantEngine.local("ספר לי בדיחה", snap, listOf(ClaudeDirect.Turn(true, "מה שלומך"), ClaudeDirect.Turn(false, first.text)))
+        val second = AssistantEngine.local("ספר לי בדיחה", snap, listOf(ClaudeDirect.Turn(true, "מה מזג האוויר"), ClaudeDirect.Turn(false, first.text)))
         assertFalse(second.text == Assistant.HELP)
         assertTrue(second.text.contains("ספר לי בדיחה"))
         assertTrue(second.text.contains("Claude"))

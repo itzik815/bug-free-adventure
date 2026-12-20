@@ -110,10 +110,10 @@ fun rememberVoiceInput(onText: (String) -> Unit, onError: (String) -> Unit): () 
 private class Sender(val c: AppContainer) {
     var busy by mutableStateOf(false)
     var note by mutableStateOf<String?>(null)
-    suspend fun send(text: String) {
+    suspend fun send(text: String, shared: Boolean = false) {
         val v = text.trim(); if (v.isEmpty() || busy) return
         busy = true; note = null
-        note = runCatching { AssistantEngine.send(c, v) }.getOrElse { "משהו השתבש: ${it.message ?: "שגיאה"}" }
+        note = runCatching { AssistantEngine.send(c, v.take(4000), shared) }.getOrElse { "משהו השתבש: ${it.message ?: "שגיאה"}" }
         busy = false
     }
 }
@@ -186,13 +186,15 @@ fun FloatingAssistant(bottomInset: androidx.compose.ui.unit.Dp, onOpenFull: () -
 
 /** Quick chat sheet on its own (used by the overlay window). [startVoice] starts listening once. */
 @Composable
-fun QuickAssistant(startVoice: Boolean, onDismiss: () -> Unit, onOpenFull: () -> Unit) {
+fun QuickAssistant(startVoice: Boolean, onDismiss: () -> Unit, onOpenFull: () -> Unit, sharedText: String? = null) {
     val c = container()
     val scope = rememberCoroutineScope()
     val sender = remember { Sender(c) }
     val listen = rememberVoiceInput(onText = { heard -> scope.launch { sender.send(heard) } }, onError = { sender.note = it })
     var voiceDone by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(startVoice) { if (startVoice && !voiceDone) { voiceDone = true; listen() } }
+    var sharedDone by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(sharedText) { if (!sharedText.isNullOrBlank() && !sharedDone) { sharedDone = true; sender.send(sharedText, shared = true) } }
     QuickAssistantSheet(c, sender, listen, onDismiss, onOpenFull)
 }
 

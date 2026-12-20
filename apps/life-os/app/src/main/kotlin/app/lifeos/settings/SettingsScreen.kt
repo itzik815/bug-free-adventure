@@ -34,7 +34,6 @@ import androidx.fragment.app.FragmentActivity
 import app.lifeos.Routes
 import app.lifeos.data.AppSettings
 import app.lifeos.data.ThemeMode
-import app.lifeos.integrations.DeviceCalendar
 import app.lifeos.notifications.Notifier
 import app.lifeos.overlay.Overlay
 import app.lifeos.security.Biometric
@@ -80,7 +79,6 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
         lifecycle.addObserver(obs)
         onDispose { lifecycle.removeObserver(obs) }
     }
-    val calPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) set { it.copy(deviceCalendar = true) } }
     LaunchedEffect(Unit) { canNotify = Notifier.canNotify(context) }
 
     ScreenScaffold("הגדרות", onBack = back) { pad ->
@@ -133,10 +131,13 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
 
             SectionTitle("חיבורים")
             LifeCard {
-                SwitchRow("הצגת אירועים מיומן הטלפון", s.deviceCalendar, { v ->
-                    if (v && !DeviceCalendar.hasPermission(context)) calPermission.launch(Manifest.permission.READ_CALENDAR)
-                    else set { it.copy(deviceCalendar = v) }
-                }, "כולל Google Calendar שמסונכרן לטלפון. קריאה בלבד.")
+                Row(Modifier.fillMaxWidth().clickable { open(Routes.CONNECTIONS) }.padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("יומן Google, אנשי קשר, וואטסאפ, בנק וגיבוי", style = MaterialTheme.typography.titleMedium)
+                        Hint("חינם ובלי הרשמה")
+                    }
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null)
+                }
                 Field(url, { url = it }, "כתובת שרת עוזר AI (רשות)", keyboard = KeyboardType.Uri,
                     supporting = "ריק: העוזר עובד במכשיר בלבד. לחיבור שרת ראו docs/ARCHITECTURE.md")
                 if (url != s.aiServerUrl) OutlinedButton(onClick = {

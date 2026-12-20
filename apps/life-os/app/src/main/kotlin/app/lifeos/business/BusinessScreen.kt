@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Remove
@@ -162,6 +163,8 @@ fun BusinessScreen(back: () -> Unit) {
 @Composable
 private fun OrderRow(o: OrderEntity, customers: List<CustomerEntity>, today: Long, onClick: () -> Unit) {
     val x = LocalExtra.current
+    val context = LocalContext.current
+    val cust = customers.firstOrNull { it.id == o.customerId }
     val late = o.status.open && o.dueDate != null && o.dueDate < today
     LifeCard(onClick = onClick, padding = androidx.compose.foundation.layout.PaddingValues(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -182,6 +185,9 @@ private fun OrderRow(o: OrderEntity, customers: List<CustomerEntity>, today: Lon
                     if (!o.paid && o.status != OrderStatus.CANCELLED) Pill("לא שולם", x.gold)
                 }
             }
+            if (cust != null && cust.phone.isNotBlank()) IconButton(onClick = {
+                app.lifeos.integrations.Apps.whatsapp(context, cust.phone, app.lifeos.integrations.Apps.orderMessage(cust.name, o))
+            }) { Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = "עדכון ללקוח בוואטסאפ", tint = androidx.compose.ui.graphics.Color(0xFF25A244)) }
         }
     }
 }
@@ -195,8 +201,13 @@ private fun ContactRow(name: String, phone: String, meta: String, onClick: () ->
                 Text(name, style = MaterialTheme.typography.titleSmall)
                 Text(listOf(ltr(phone).takeIf { phone.isNotBlank() }, meta).filterNotNull().joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (phone.isNotBlank()) IconButton(onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))) }) {
-                Icon(Icons.Default.Call, contentDescription = "חיוג", tint = MaterialTheme.colorScheme.primary)
+            if (phone.isNotBlank()) {
+                IconButton(onClick = { app.lifeos.integrations.Apps.whatsapp(context, phone) }) {
+                    Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = "וואטסאפ", tint = androidx.compose.ui.graphics.Color(0xFF25A244))
+                }
+                IconButton(onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))) }) {
+                    Icon(Icons.Default.Call, contentDescription = "חיוג", tint = MaterialTheme.colorScheme.primary)
+                }
             }
         }
     }
@@ -304,8 +315,13 @@ private fun ContactEditor(kind: String, name0: String, phone0: String, email0: S
     var phone by remember { mutableStateOf(phone0) }
     var email by remember { mutableStateOf(email0) }
     var notes by remember { mutableStateOf(notes0) }
+    val ctx = LocalContext.current
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(app.lifeos.integrations.Apps.PickPhone()) { uri ->
+        uri?.let { app.lifeos.integrations.Apps.readPicked(ctx, it) }?.let { (n, p) -> if (name.isBlank()) name = n; phone = p }
+    }
     FormSheet(if (isNew) "$kind חדש" else "עריכת $kind", onDismiss = onDismiss, onDelete = onDelete, saveEnabled = name.isNotBlank(),
         onSave = { onSave(name.trim(), phone.trim(), email.trim(), notes.trim()) }) {
+        androidx.compose.material3.OutlinedButton(onClick = { runCatching { pick.launch(Unit) } }) { Text("בחירה מאנשי הקשר") }
         Field(name, { name = it }, "שם")
         Field(phone, { phone = it }, "טלפון", keyboard = KeyboardType.Phone)
         Field(email, { email = it }, "אימייל", keyboard = KeyboardType.Email)

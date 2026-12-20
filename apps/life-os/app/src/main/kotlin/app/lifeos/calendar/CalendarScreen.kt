@@ -1,5 +1,6 @@
 package app.lifeos.calendar
 
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -366,8 +367,8 @@ private fun DayDetails(
         if (day.events.isEmpty() && day.tasks.isEmpty() && day.external.isEmpty()) {
             Text("אין אירועים או משימות.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        day.events.sortedBy { it.startMillis }.forEach { e -> EventRow(e.title, timeText(e.allDay, e.startMillis, e.endMillis, zone), e.location, priorityColor(e.priority)) { onEdit(e) } }
-        day.external.forEach { e -> EventRow(e.title, timeText(e.allDay, e.begin, e.end, zone), e.calendar, Color(e.color)) {} }
+        day.events.sortedBy { it.startMillis }.forEach { e -> EventRow(e.title, timeText(e.allDay, e.startMillis, e.endMillis, zone), e.location, priorityColor(e.priority), place = e.location) { onEdit(e) } }
+        day.external.forEach { e -> EventRow(e.title, timeText(e.allDay, e.begin, e.end, zone), listOf(e.calendar, e.location).filter { it.isNotBlank() }.joinToString(" · "), Color(e.color), place = e.location) {} }
         day.tasks.forEach { t ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = t.done, onCheckedChange = { onToggle(t) })
@@ -391,13 +392,19 @@ private fun timeText(allDay: Boolean, start: Long, end: Long, zone: ZoneId) =
     if (allDay) "כל היום" else ltr("${Fmt.time(start, zone)}–${Fmt.time(end, zone)}")
 
 @Composable
-private fun EventRow(title: String, time: String, sub: String, color: Color, onClick: () -> Unit) {
+private fun EventRow(title: String, time: String, sub: String, color: Color, place: String = "", onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(onClick = onClick).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(Modifier.width(4.dp).height(36.dp).clip(RoundedCornerShape(2.dp)).background(color))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(listOf(time, sub).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (place.isNotBlank()) {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            androidx.compose.material3.IconButton(onClick = { app.lifeos.integrations.Apps.navigate(context, place) }) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.LocationOn, contentDescription = "ניווט ל$place", tint = MaterialTheme.colorScheme.primary)
+            }
         }
     }
 }

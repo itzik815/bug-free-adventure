@@ -53,7 +53,7 @@ class AppLaunchTest {
             rule.waitForIdle()
         }
         val more = listOf("העוזר", "העסק", "יעדים", "קניות וסידורים", "מסמכים", "תזכורות", "סיכומים",
-            "זמני היום", "תאריכים עבריים", "שפה ולוח שנה", "הגדרות")
+            "זמני היום", "תאריכים עבריים", "שפה ולוח שנה", "חיבורים", "הגדרות")
         for (title in more) {
             rule.onAllNodesWithText("עוד")[0].performClick()
             rule.waitForIdle()

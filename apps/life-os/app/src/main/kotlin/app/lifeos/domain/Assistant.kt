@@ -36,12 +36,27 @@ data class Snapshot(
     val goals: List<GoalEntity>,
 ) {
     val today: LocalDate get() = now.atZone(zone).toLocalDate()
+    val localTime: LocalTime get() = now.atZone(zone).toLocalTime()
 }
 
 /** An action the assistant prepared. It is only executed after the user approves it. */
 data class ProposedAction(val type: String, val summary: String, val payload: Map<String, String>)
 
 data class AssistantReply(val text: String, val actions: List<ProposedAction> = emptyList(), val understood: Boolean = true)
+
+/** Amounts in speech/text: "50 שקל", "₪120", "35.5 ש״ח", "200 שקלים". Returns agorot and the matched text. */
+object SpokenMoney {
+    private val r = Regex("""(?:₪\s?(\d{1,7}(?:[.,]\d{1,2})?))|(?:(\d{1,7}(?:[.,]\d{1,2})?)\s?(₪|שקלים|שקל|ש״ח|ש"ח|שח)?)""")
+    fun find(t: String): Pair<Long, String>? {
+        // Prefer a number with a currency; else the first bare number that isn't part of a time or a date.
+        val all = r.findAll(t).toList()
+        val m = all.firstOrNull { it.groupValues[1].isNotEmpty() || it.groupValues[3].isNotEmpty() }
+            ?: all.firstOrNull { mm -> val e = mm.range.last + 1; (e >= t.length || t[e] !in ":./") && (mm.range.first == 0 || t[mm.range.first - 1] !in ":./") }
+            ?: return null
+        val agorot = Money.parse(m.groupValues[1].ifEmpty { m.groupValues[2] }.replace(',', '.')) ?: return null
+        return agorot to m.value.trim()
+    }
+}
 
 /** Parses Hebrew date/time phrases: "מחר", "ביום חמישי", "ב־12.5", "בעוד 3 ימים", "בשעה 14:30". */
 object HebrewWhen {
@@ -52,7 +67,31 @@ object HebrewWhen {
 
     data class Parsed(val date: LocalDate?, val time: LocalTime?, val rest: String)
 
-    fun parse(text: String, today: LocalDate): Parsed {
+    private val HOUR_WORDS = listOf(
+        "אחת עשרה" to 11, "שתים עשרה" to 12, "שתיים עשרה" to 12, "אחת" to 1, "שתיים" to 2, "שתים" to 2, "שלוש" to 3, "ארבע" to 4,
+        "חמש" to 5, "שש" to 6, "שבע" to 7, "שמונה" to 8, "תשע" to 9, "עשר" to 10,
+    )
+
+    /** "בשמונה", "בשמונה וחצי בערב", "ב-8 בבוקר", "ב8", "בצהריים". Returns the time and the matched text. */
+    private fun spokenTime(rest: String): Pair<LocalTime, String>? {
+        val words = HOUR_WORDS.joinToString("|") { it.first }
+        val r = Regex("""\s(?:ב|ל)(?:־|-)?\s?(?:שעה\s)?($words|\d{1,2})(?=\s)(?!\s(?:שקל|שקלים|ש״ח|ש"ח|₪|ימים|יום|דקות|שעות|אחוז|קילו|ק"ג|יחידות|פעמים))(\s(?:ו)?(?:חצי|רבע))?(\s(?:בבוקר|בצהריים|בצהרים|אחר הצהריים|אחה״צ|בערב|בלילה))?""")
+        val m = r.find(rest) ?: return Regex("""\s(?:ב)?צהריים(?=\s)""").find(rest)?.let { LocalTime.NOON to it.value }
+        val raw = m.groupValues[1]
+        var h = HOUR_WORDS.firstOrNull { it.first == raw }?.second ?: raw.toIntOrNull() ?: return null
+        if (h > 23) return null
+        // Digits with no part-of-day word could be a quantity ("ב-3 ימים" is handled elsewhere); require a cue for digits > 12 only.
+        val min = when { m.groupValues[2].contains("חצי") -> 30; m.groupValues[2].contains("רבע") -> 15; else -> 0 }
+        val part = m.groupValues[3]
+        if (h in 1..11 && (part.contains("ערב") || part.contains("לילה") || part.contains("צהר") || part.contains("אחה"))) h += 12
+        if (h == 12 && part.contains("לילה")) h = 0
+        // No part of day: 1–6 is almost always afternoon in everyday speech.
+        if (part.isBlank() && h in 1..6) h += 12
+        return LocalTime.of(h, min) to m.value
+    }
+
+    /** [now] is used for "בעוד שעה". */
+    fun parse(text: String, today: LocalDate, now: LocalTime? = null): Parsed {
         var rest = " $text "
         var date: LocalDate? = null
         var time: LocalTime? = null
@@ -63,6 +102,19 @@ object HebrewWhen {
         }
         if (time == null) Regex("""\s(?:ב|ל)(?:־|-)?(\d{1,2}):(\d{2})""").find(rest)?.let {
             time = LocalTime.of(it.groupValues[1].toInt().coerceIn(0, 23), it.groupValues[2].toInt().coerceIn(0, 59))
+            rest = rest.replace(it.value, " ")
+        }
+        if (time == null) spokenTime(rest)?.let { (t, matched) -> time = t; rest = rest.replace(matched, " ") }
+        Regex("""\sבעוד\s(חצי שעה|שעה|שעתיים|(\d+)\s(?:דקות|דק׳|שעות))(?=\s)""").find(rest)?.let {
+            val mins = when {
+                it.groupValues[1] == "חצי שעה" -> 30L
+                it.groupValues[1] == "שעה" -> 60L
+                it.groupValues[1] == "שעתיים" -> 120L
+                it.value.contains("דק") -> it.groupValues[2].toLong()
+                else -> it.groupValues[2].toLong() * 60
+            }
+            val at = LocalDateTime.of(today, now ?: LocalTime.NOON).plusMinutes(mins)
+            if (time == null) { time = at.toLocalTime().withSecond(0).withNano(0); if (date == null && at.toLocalDate() != today) date = at.toLocalDate() }
             rest = rest.replace(it.value, " ")
         }
         Regex("""\s(?:ל|ב)?(?:־|-)?(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?=\s)""").find(rest)?.let {
@@ -89,7 +141,7 @@ object HebrewWhen {
             }
         }
         if (date == null) for ((word, dow) in days) {
-            val r = Regex("""\s(?:ב|ל)יום\s$word(?=\s)""")
+            val r = Regex("""\s(?:(?:ב|ל)יום\s|ב(?=$word\s))$word(?=\s)""")
             r.find(rest)?.let {
                 date = today.with(TemporalAdjusters.next(dow)).let { d -> if (today.dayOfWeek == dow) today.plusWeeks(1) else d }
                 rest = rest.replace(it.value, " ")
@@ -111,6 +163,15 @@ object Assistant {
     fun respond(input: String, s: Snapshot): AssistantReply {
         val t = normalize(input)
         return when {
+            Regex("^(תודה|תודה רבה|תודות|יופי|מעולה|אחלה|סבבה|מצוין)( לך)?$").matches(t) -> AssistantReply(THANKS.random())
+            Regex("^(היי|הי|שלום|מה שלומך|מה נשמע|מה קורה|בוקר טוב|ערב טוב|צהריים טובים|לילה טוב)$").matches(t) -> AssistantReply(greeting(s))
+            LIST_CUE.containsMatchIn(t) -> addToList(input, s)
+            EXPENSE_CUE.containsMatchIn(t) && SpokenMoney.find(t).let { it != null && (it.second.any { c -> !c.isDigit() && c != '.' && c != ',' } || !t.startsWith("קניתי")) } ->
+                addMoney(t, s, income = false)
+            INCOME_CUE.containsMatchIn(t) && SpokenMoney.find(t) != null -> addMoney(t, s, income = true)
+            Regex("^(מה|אילו)\\s+(המשימות|משימות)|^משימות פתוחות|^מה (אני צריך|צריך) לעשות$").containsMatchIn(t) -> openTasks(s)
+            Regex("^מה (יש לי|מתוכנן|קורה|יש)\\s").containsMatchIn(t) && HebrewWhen.parse(t, s.today, s.localTime).date.let { it != null && it != s.today } ->
+                agenda(HebrewWhen.parse(t, s.today, s.localTime).date!!, s)
             t.startsWith("תוסיף משימה") || t.startsWith("הוסף משימה") || t.startsWith("תוסיפי משימה") || t.startsWith("צור משימה") ->
                 addTask(t.substringAfter("משימה").trim(), s)
             t.startsWith("תזכיר לי") || t.startsWith("תזכירי לי") || t.startsWith("הזכר לי") ->
@@ -128,6 +189,13 @@ object Assistant {
             // "לקנות חלב מחר", "צריך להתקשר לאמא": an infinitive is almost always a to-do.
             NEED.containsMatchIn(t) -> addTask(NEED.replace(t, ""), s)
             Regex("^ל(קנות|התקשר|שלם|סדר|הזמין|שלוח|כתוב|בדוק|נקות|תקן|הביא|קחת|אסוף|החזיר|הכין)(?=\\s|$)").containsMatchIn(t) -> addTask(t, s)
+            // "תור לרופא מחר ב-10", "פגישה עם דני בשלישי בשמונה"
+            Regex("^(פגישה|תור|אירוע|ישיבה|שיחה|חתונה|בר מצווה|בת מצווה|ברית|אסיפה|שיעור)(?=\\s)").containsMatchIn(t) -> {
+                val p = HebrewWhen.parse(t, s.today, s.localTime)
+                if (p.date != null && p.time != null) addEvent(t, s) else addTask(t, s)
+            }
+            // Anything with a day or a time in it is most likely something to do then.
+            HebrewWhen.parse(t, s.today, s.localTime).let { (it.date != null || it.time != null) && it.rest.length >= 3 } -> addTask(t, s)
             else -> AssistantReply(HELP, understood = false)
         }
     }
@@ -149,17 +217,101 @@ object Assistant {
         return t.replace(Regex("\\s+"), " ").trim()
     }
 
+    private val THANKS = listOf("בשמחה!", "תמיד כאן.", "בכיף. עוד משהו?")
+    private val LIST_CUE = Regex("(ל|ב)רשימ(ת|ה)(\\s+ה)?\\s?קניות|לקניות|לרשימה|לסל")
+    private val EXPENSE_CUE = Regex("^(הוצאתי|שילמתי|קניתי|הוצאה|עלה לי|עלתה לי|עלו לי|תרשום הוצאה|תוסיף הוצאה)")
+    private val INCOME_CUE = Regex("^(קיבלתי|הכנסתי|נכנסו|נכנס לי|הכנסה|הרווחתי|תרשום הכנסה|תוסיף הכנסה)")
+
+    private fun greeting(s: Snapshot): String {
+        val h = s.localTime.hour
+        val hello = when (h) { in 5..11 -> "בוקר טוב"; in 12..16 -> "צהריים טובים"; in 17..21 -> "ערב טוב"; else -> "לילה טוב" }
+        val today = s.tasks.count { !it.done && it.dueDate != null && it.dueDate <= s.today.toEpochDay() }
+        val extra = if (today > 0) " יש לך $today משימות להיום." else ""
+        return "$hello!$extra אפשר להגיד לי למשל \"הוצאתי 50 שקל על פיצה\" או \"תוסיף חלב לרשימת הקניות\"."
+    }
+
+    /** "תוסיף חלב, לחם וביצים לרשימת הקניות" → one list action. Uses the raw input to keep commas. */
+    private fun addToList(raw: String, s: Snapshot): AssistantReply {
+        var body = normalize(raw.replace(",", " ¦ ").replace("،", " ¦ "))
+        body = body.replace(LIST_CUE, " ")
+            .replaceFirst(Regex("^(תוסיף|תוסיפי|תרשום|תכניס|שים|תשים|צריך|צריכה|לקנות|אני צריך|אני צריכה)(\\s+לי)?(\\s+לקנות)?\\s*"), "")
+            .replace(Regex("^(את|גם)\\s+"), "")
+        val items = body.split(Regex("\\s*¦\\s*|\\s+ו(?=\\S)|\\s+וגם\\s+"))
+            .map { it.trim().removePrefix("ו").trim() }.filter { it.length >= 2 }
+        if (items.isEmpty()) return AssistantReply("מה להוסיף לרשימה? למשל: תוסיף חלב ולחם לרשימת הקניות.", understood = false)
+        return AssistantReply(
+            "הכנתי ${if (items.size == 1) "פריט" else "${items.size} פריטים"} לרשימת הקניות.",
+            listOf(ProposedAction("add_to_list", "לרשימת הקניות: ${items.joinToString(", ")}", mapOf("items" to items.joinToString("|"), "list" to "קניות"))),
+        )
+    }
+
+    private val CATEGORY_WORDS = listOf(
+        "בריאות" to "סופר.?פארם|ניו.?פארם|בית מרקחת",
+        "מזון" to "שופרסל|רמי לוי|יוחננוף|ויקטורי|אושר עד|יינות ביתן|טיב טעם|חצי חינם|קרפור|מחסני השוק|am:?pm|סופר|מכולת|אוכל|פיצה|מסעדה|קפה|שוק|ירקות|לחם|חלב|בשר|שווארמה|פלאפל|המבורגר|סושי|ארוחה|משלוח אוכל",
+        "תחבורה" to "דלק|סונול|דור אלון|פז |yellow|gett|גט טקסי|בנזין|חניה|חנייה|רכבת|אוטובוס|מונית|רב.?קו|טסט|מוסך|צמיגים|כביש 6",
+        "חשבונות" to "חשמל|מים|ארנונה|גז|אינטרנט|טלפון|סלולר|ועד בית|ביטוח",
+        "דיור" to "שכירות|שכר דירה|משכנתא|תיקון|אינסטלטור|חשמלאי|רהיט",
+        "בריאות" to "רופא|תרופות|בית מרקחת|סופר.?פארם|קופת חולים|שיניים|משקפיים|טיפול",
+        "ביגוד" to "בגד|בגדים|נעליים|חולצה|מכנסיים|שמלה|מעיל",
+        "חינוך" to "שכר לימוד|ספרים|קורס|חוג|מורה|גן|בית ספר|ישיבה",
+        "ילדים" to "טיטולים|חיתולים|צעצוע|בייביסיטר|מטפלת",
+        "בילוי" to "סרט|קולנוע|הופעה|טיול|חופשה|מלון|נטפליקס",
+        "מתנות" to "מתנה|מתנות|שי",
+        "תרומות" to "צדקה|תרומה|מעשר|גמ\"ח",
+    )
+    /** The finance category that a free-text description fits ("אחר" if none). */
+    fun categoryOf(text: String): String = CATEGORY_WORDS.firstOrNull { (_, w) -> Regex(w).containsMatchIn(text) }?.first ?: "אחר"
+
+    private val INCOME_WORDS = listOf("משכורת" to "משכורת|שכר|תלוש", "עסק" to "לקוח|הזמנה|עסק|מכירה|עבודה", "החזרים" to "החזר|זיכוי", "מתנות" to "מתנה")
+
+    private fun addMoney(t: String, s: Snapshot, income: Boolean): AssistantReply {
+        val m = SpokenMoney.find(t)!!
+        val rest0 = t.replace(m.second, " ").replace(if (income) INCOME_CUE else EXPENSE_CUE, " ")
+        val p = HebrewWhen.parse(rest0, s.today, s.localTime)
+        val note = p.rest.replace(Regex("^(על|ב|עבור|מ|מה|את)\\s+"), "").replace(Regex("\\s+(על|ב|עבור)$"), "").trim()
+        val words = if (income) INCOME_WORDS else CATEGORY_WORDS
+        val category = words.firstOrNull { (_, w) -> Regex(w).containsMatchIn(t) }?.first ?: if (income) "אחר" else "אחר"
+        val date = p.date?.takeIf { !it.isAfter(s.today) } ?: s.today
+        val shekels = Money.format(m.first)
+        val kind = if (income) "הכנסה" else "הוצאה"
+        return AssistantReply(
+            "הכנתי $kind של $shekels. ${if (category == "אחר" && !income) "לא זיהיתי קטגוריה, אפשר לשנות אחרי האישור בכספים." else ""}".trim(),
+            listOf(ProposedAction(if (income) "create_income" else "create_expense",
+                "$kind: $shekels · $category${if (note.isNotBlank()) " · $note" else ""}${if (date != s.today) " · ${describeDate(date, s.today)}" else ""}",
+                mapOf("amount" to m.first.toString(), "category" to category, "note" to note, "date" to date.toString()))),
+        )
+    }
+
+    private fun openTasks(s: Snapshot): AssistantReply {
+        val open = s.tasks.filter { !it.done }.sortedWith(compareBy<app.lifeos.data.TaskEntity> { it.dueDate ?: Long.MAX_VALUE }.thenByDescending { it.priority })
+        if (open.isEmpty()) return AssistantReply("אין משימות פתוחות. כל הכבוד!")
+        val lines = open.take(8).joinToString("\n") { t ->
+            "• ${t.title}" + (t.dueDate?.let { d -> " (${describeDate(LocalDate.ofEpochDay(d), s.today)})" } ?: "")
+        }
+        return AssistantReply("יש ${open.size} משימות פתוחות:\n$lines" + if (open.size > 8) "\nועוד ${open.size - 8}." else "")
+    }
+
+    private fun agenda(day: LocalDate, s: Snapshot): AssistantReply {
+        val from = dayStart(day, s.zone); val to = dayStart(day.plusDays(1), s.zone)
+        val ev = s.events.filter { it.startMillis < to && it.endMillis > from }.sortedBy { it.startMillis }
+        val tasks = s.tasks.filter { !it.done && it.dueDate == day.toEpochDay() }
+        if (ev.isEmpty() && tasks.isEmpty()) return AssistantReply("${describeDate(day, s.today).replaceFirstChar { it }} אין כלום ביומן. יום פנוי.")
+        val lines = ev.map { "• ${if (it.allDay) "כל היום" else java.time.Instant.ofEpochMilli(it.startMillis).atZone(s.zone).toLocalTime().format(hhmm)} ${it.title}" } +
+            tasks.map { "☐ ${it.title}" }
+        return AssistantReply("${describeDate(day, s.today)}:\n" + lines.joinToString("\n"))
+    }
+
     private val NEED = Regex("^((אני|אנחנו)\\s+)?(צריך|צריכה|צריכים|חייב|חייבת|לא לשכוח)\\s+(?=ל)")
 
-    const val HELP = "אני עוזר מקומי שעובד על המידע שבטלפון. אפשר לבקש למשל:\n" +
-        "• תכנן לי את היום\n• כמה הוצאתי החודש?\n• איפה אפשר לחסוך?\n• תמצא לי זמן פנוי מחר\n" +
-        "• תוסיף משימה להתקשר לרואה החשבון ביום חמישי בשעה 10\n• תזכיר לי מחר להתקשר ללקוח\n" +
-        "• מה חשוב השבוע?\n• תסכם לי את מצב העסק"
+    const val HELP = "אני העוזר החינמי שעובד בטלפון, בלי אינטרנט. אפשר להגיד או לכתוב למשל:\n" +
+        "• תור לרופא מחר ב-10\n• לשלם ארנונה ביום חמישי\n• תזכיר לי בשמונה בערב להתקשר לאמא\n" +
+        "• הוצאתי 50 שקל על פיצה\n• קיבלתי 3000 שקל משכורת\n• תוסיף חלב ולחם לרשימת הקניות\n" +
+        "• מה יש לי מחר? · מה המשימות שלי? · כמה הוצאתי החודש? · איפה אפשר לחסוך?"
 
     private fun dayStart(d: LocalDate, z: ZoneId) = d.atStartOfDay(z).toInstant().toEpochMilli()
 
     private fun addTask(text: String, s: Snapshot): AssistantReply {
-        val p = HebrewWhen.parse(text, s.today)
+        val p = HebrewWhen.parse(text, s.today, s.localTime)
         val title = p.rest
         if (title.isBlank()) return AssistantReply("מה המשימה? למשל: תוסיף משימה לשלם חשבון חשמל מחר.", understood = false)
         val payload = buildMap {
@@ -173,7 +325,7 @@ object Assistant {
     }
 
     private fun addReminder(text: String, s: Snapshot): AssistantReply {
-        val p = HebrewWhen.parse(text, s.today)
+        val p = HebrewWhen.parse(text, s.today, s.localTime)
         if (p.rest.isBlank()) return AssistantReply("על מה להזכיר? למשל: תזכיר לי מחר בשעה 9 להתקשר ללקוח.", understood = false)
         val date = p.date ?: s.today
         var time = p.time ?: LocalTime.of(9, 0)
@@ -193,7 +345,7 @@ object Assistant {
     }
 
     private fun addEvent(text: String, s: Snapshot): AssistantReply {
-        val p = HebrewWhen.parse(text, s.today)
+        val p = HebrewWhen.parse(text, s.today, s.localTime)
         if (p.date == null || p.time == null || p.rest.isBlank())
             return AssistantReply("כדי לקבוע אירוע צריך שם, יום ושעה. למשל: תקבע פגישה עם דני ביום שלישי בשעה 11.", understood = false)
         val start = LocalDateTime.of(p.date, p.time).atZone(s.zone).toInstant().toEpochMilli()
@@ -256,7 +408,7 @@ object Assistant {
     }
 
     private fun freeTime(t: String, s: Snapshot): AssistantReply {
-        val p = HebrewWhen.parse(t, s.today)
+        val p = HebrewWhen.parse(t, s.today, s.localTime)
         val day = p.date ?: s.today
         val minutes = Regex("""(\d+)\s?דק""").find(t)?.groupValues?.get(1)?.toInt() ?: if (t.contains("שעתיים")) 120 else 60
         val start = maxOf(day.atTime(8, 0).atZone(s.zone).toInstant().toEpochMilli(), if (day == s.today) s.now.toEpochMilli() else 0)

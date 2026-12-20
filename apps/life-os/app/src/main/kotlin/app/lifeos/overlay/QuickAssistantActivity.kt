@@ -20,15 +20,17 @@ import app.lifeos.ui.LifeTheme
 
 /** Transparent window over any app: the quick assistant sheet, opened from the floating bubble. */
 class QuickAssistantActivity : FragmentActivity() {
-    companion object { const val EXTRA_VOICE = "voice" }
+    companion object { const val EXTRA_VOICE = "voice"; const val EXTRA_SHARED = "shared_text" }
 
     private var voice by mutableStateOf(false)
     private var voiceRequest by mutableStateOf(0)
+    private var shared by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         voice = intent?.getBooleanExtra(EXTRA_VOICE, false) == true
+        shared = intent?.getStringExtra(EXTRA_SHARED)
         val container = lifeApp.container
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
@@ -43,6 +45,7 @@ class QuickAssistantActivity : FragmentActivity() {
                 androidx.compose.runtime.key(voiceRequest) {
                     QuickAssistant(
                         startVoice = voice,
+                        sharedText = shared,
                         onDismiss = { finish() },
                         onOpenFull = {
                             startActivity(Intent(this, MainActivity::class.java)
@@ -59,5 +62,6 @@ class QuickAssistantActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra(EXTRA_VOICE, false)) { voice = true; voiceRequest++ }
+        intent.getStringExtra(EXTRA_SHARED)?.let { shared = it; voice = false; voiceRequest++ }
     }
 }
