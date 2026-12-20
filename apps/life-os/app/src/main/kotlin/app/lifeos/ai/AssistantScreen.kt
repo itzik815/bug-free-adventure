@@ -22,6 +22,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -74,9 +75,10 @@ fun AssistantScreen(back: () -> Unit, open: (String) -> Unit) {
 
     fun send(t: String) {
         val v = t.trim(); if (v.isEmpty() || busy) return
-        text = ""; busy = true
+        text = ""; busy = true; note = null
         scope.launch { note = AssistantEngine.send(c, v); busy = false }
     }
+    val listen = rememberVoiceInput(onText = { send(it) }, onError = { note = it })
 
     ScreenScaffold("העוזר", onBack = back, actions = {
         if (messages.isNotEmpty()) IconButton(onClick = { clear = true }) { Icon(Icons.Default.DeleteSweep, contentDescription = "ניקוי השיחה") }
@@ -103,6 +105,7 @@ fun AssistantScreen(back: () -> Unit, open: (String) -> Unit) {
                 items(SUGGESTIONS) { q -> AssistChip(onClick = { send(q) }, label = { Text(q) }) }
             }
             Row(Modifier.fillMaxWidth().padding(12.dp).navigationBarsPadding(), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = listen, enabled = !busy) { Icon(Icons.Default.Mic, contentDescription = "הקלטה", tint = MaterialTheme.colorScheme.secondary) }
                 OutlinedTextField(text, { text = it }, Modifier.weight(1f), placeholder = { Text("מה לעשות?") }, shape = RoundedCornerShape(24.dp),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { send(text) }), maxLines = 4)
                 IconButton(onClick = { send(text) }, enabled = text.isNotBlank() && !busy) { Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "שליחה", tint = MaterialTheme.colorScheme.primary) }
@@ -114,7 +117,7 @@ fun AssistantScreen(back: () -> Unit, open: (String) -> Unit) {
 }
 
 @Composable
-private fun Bubble(m: AiMessageEntity) {
+internal fun Bubble(m: AiMessageEntity) {
     val mine = m.role == ChatRole.USER
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
         Box(
@@ -129,7 +132,7 @@ private fun Bubble(m: AiMessageEntity) {
 }
 
 @Composable
-private fun ActionCard(a: AiActionEntity, onApprove: () -> Unit, onReject: () -> Unit) {
+internal fun ActionCard(a: AiActionEntity, onApprove: () -> Unit, onReject: () -> Unit) {
     val x = LocalExtra.current
     Column(
         Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.08f), RoundedCornerShape(14.dp)).padding(12.dp),

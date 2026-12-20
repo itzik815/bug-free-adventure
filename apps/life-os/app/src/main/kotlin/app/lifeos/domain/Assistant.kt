@@ -109,7 +109,7 @@ object Assistant {
     private val dm = DateTimeFormatter.ofPattern("d.M")
 
     fun respond(input: String, s: Snapshot): AssistantReply {
-        val t = input.trim().replace('?', ' ').replace('!', ' ').trim()
+        val t = normalize(input)
         return when {
             t.startsWith("תוסיף משימה") || t.startsWith("הוסף משימה") || t.startsWith("תוסיפי משימה") || t.startsWith("צור משימה") ->
                 addTask(t.substringAfter("משימה").trim(), s)
@@ -127,6 +127,23 @@ object Assistant {
             Regex("מטר(ה|ות)|יעד").containsMatchIn(t) -> goals(s)
             else -> AssistantReply(HELP, understood = false)
         }
+    }
+
+    /** Turns spoken / casual phrasing ("תוכל בבקשה לרשום לי משימה…") into the forms [respond] understands. */
+    fun normalize(input: String): String {
+        var t = input.replace('?', ' ').replace('!', ' ').replace(',', ' ').replace(Regex("\\s+"), " ").trim()
+        t = t.replaceFirst(Regex("^(היי|הי|שלום)\\s+"), "")
+        t = t.replaceFirst(Regex("^(תוכל|תוכלי|אתה יכול|את יכולה|אפשר)\\s+(בבקשה\\s+)?(ל)?"), "")
+        t = t.replaceFirst(Regex("^בבקשה\\s+"), "").replace(Regex("\\s+בבקשה$"), "")
+        // "לרשום משימה" after "תוכל" → imperative
+        t = t.replaceFirst(Regex("^(הוסיף|רשום|לרשום|להוסיף|להכניס|הכניס)\\s"), "תוסיף ")
+        t = t.replaceFirst(Regex("^(תוסיף|תוסיפי|תרשום|תרשמי|תכניס|תכניסי|צור|תיצור|תפתח)\\s+(לי\\s+)?(עוד\\s+)?משימה(\\s+חדשה)?"), "תוסיף משימה")
+        t = t.replaceFirst(Regex("^משימה חדשה"), "תוסיף משימה")
+        t = t.replaceFirst(Regex("^(תוסיף|תוסיפי|תעשה|תעשי|תרשום|תכניס|תקבע|קבע|צור)\\s+(לי\\s+)?תזכורת(\\s+ש|\\s+ל|\\s+)?"), "תזכיר לי ")
+        t = t.replaceFirst(Regex("^(להזכיר|תזכור)\\s+לי"), "תזכיר לי")
+        t = t.replaceFirst(Regex("^(תרשום|תכניס|תוסיף|תוסיפי)\\s+(לי\\s+)?(פגישה|אירוע)"), "תקבע פגישה")
+        t = t.replaceFirst(Regex("^(לקבוע|תקבעי)"), "תקבע")
+        return t.replace(Regex("\\s+"), " ").trim()
     }
 
     const val HELP = "אני עוזר מקומי שעובד על המידע שבטלפון. אפשר לבקש למשל:\n" +

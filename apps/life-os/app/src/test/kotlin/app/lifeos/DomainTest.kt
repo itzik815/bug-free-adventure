@@ -192,6 +192,7 @@ class AssistantTest {
 
     @Test fun unknownFallsBackToHelp() {
         val r = Assistant.respond("מה מזג האוויר", snap())
+        assertEquals("מה מזג האוויר", Assistant.normalize("מה מזג האוויר?"))
         assertFalse(r.understood)
         assertTrue(r.actions.isEmpty())
     }
@@ -200,6 +201,15 @@ class AssistantTest {
         assertTrue(Insights.build(snap()).isEmpty())
         val late = TaskEntity(title = "x", dueDate = today.minusDays(2).toEpochDay())
         assertTrue(Insights.build(snap(tasks = listOf(late))).any { it.text.contains("באיחור") })
+    }
+
+    @Test fun spokenPhrasing() {
+        assertEquals("תוסיף משימה לקנות חלב מחר", Assistant.normalize("תוכל בבקשה לרשום לי משימה לקנות חלב מחר"))
+        assertEquals("תוסיף משימה להתקשר לאבא", Assistant.normalize("תרשום לי משימה חדשה להתקשר לאבא"))
+        assertEquals("תזכיר לי מחר להתקשר ללקוח", Assistant.normalize("תעשה לי תזכורת מחר להתקשר ללקוח"))
+        assertEquals("תקבע פגישה עם דני מחר", Assistant.normalize("היי, תכניס לי פגישה עם דני מחר"))
+        assertEquals("create_task", Assistant.respond("תרשום לי משימה לקנות חלב מחר", snap()).actions.single().type)
+        assertEquals("create_reminder", Assistant.respond("תוסיף תזכורת מחר בשעה 9 להתקשר לרופא", snap()).actions.single().type)
     }
 }
 

@@ -29,6 +29,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.lifeos.ai.AssistantScreen
+import app.lifeos.ai.FloatingAssistant
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.ui.unit.dp
 import app.lifeos.business.BusinessScreen
 import app.lifeos.calendar.CalendarScreen
 import app.lifeos.dashboard.DashboardScreen
@@ -133,6 +138,10 @@ fun LifeNavigation(activity: MainActivity) {
                 composable(Routes.SUMMARY) { SummaryScreen(back) }
                 composable(Routes.SETTINGS) { SettingsScreen(back, open) }
                 composable(Routes.SETTINGS_CALENDAR) { LanguageCalendarSettingsScreen(back) }
+            }
+            if (current != null && current != Routes.ASSISTANT) {
+                val navBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                FloatingAssistant(bottomInset = if (showBar) 0.dp else navBar) { nav.navigate(Routes.ASSISTANT) { launchSingleTop = true } }
             }
         }
     }
