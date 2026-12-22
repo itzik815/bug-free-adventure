@@ -11,3 +11,7 @@
 -dontwarn java.lang.reflect.AnnotatedType
 -dontwarn java.lang.reflect.AnnotatedParameterizedType
 -dontwarn java.beans.**
+
+# Tesseract / Leptonica: native code reads these classes' fields and calls their methods by name.
+-keep class com.googlecode.tesseract.android.** { *; }
+-keep class com.googlecode.leptonica.android.** { *; }

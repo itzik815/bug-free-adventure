@@ -68,6 +68,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val SETTINGS_CALENDAR = "settings_calendar"
     const val CONNECTIONS = "connections"
+    const val STATEMENT = "statement"
 }
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
@@ -91,6 +92,7 @@ private fun mapRoute(r: String) = when (r) {
     "calendar" -> Routes.CALENDAR
     "assistant" -> Routes.ASSISTANT
     "tasks" -> Routes.TASKS
+    "statement" -> Routes.STATEMENT
     else -> Routes.HOME
 }
 
@@ -127,7 +129,7 @@ fun LifeNavigation(activity: MainActivity) {
                 composable(Routes.HOME) { DashboardScreen(open) }
                 composable(Routes.CALENDAR) { CalendarScreen(open) }
                 composable(Routes.TASKS) { TasksScreen() }
-                composable(Routes.FINANCE) { FinanceScreen() }
+                composable(Routes.FINANCE) { FinanceScreen(open) }
                 composable(Routes.MORE) { MoreScreen(open) }
                 composable(Routes.BUSINESS) { BusinessScreen(back) }
                 composable(Routes.GOALS) { GoalsScreen(back) }
@@ -141,6 +143,7 @@ fun LifeNavigation(activity: MainActivity) {
                 composable(Routes.SETTINGS) { SettingsScreen(back, open) }
                 composable(Routes.SETTINGS_CALENDAR) { LanguageCalendarSettingsScreen(back) }
                 composable(Routes.CONNECTIONS) { app.lifeos.settings.ConnectionsScreen(back) }
+                composable(Routes.STATEMENT) { app.lifeos.finance.StatementScreen(back) }
             }
             if (current != null && current != Routes.ASSISTANT) {
                 val navBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()

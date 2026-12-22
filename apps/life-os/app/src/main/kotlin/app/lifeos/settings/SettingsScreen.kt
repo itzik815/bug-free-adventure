@@ -161,7 +161,7 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
             LifeCard {
                 val info = remember { context.packageManager.getPackageInfo(context.packageName, 0) }
                 Text("LIFE OS ${info.versionName}", style = MaterialTheme.typography.titleMedium)
-                Hint("חישובי לוח עברי וזמנים: KosherJava Zmanim (LGPL 2.1). גופנים: Heebo ו־Rubik (OFL).")
+                Hint("חישובי לוח עברי וזמנים: KosherJava Zmanim (LGPL 2.1). גופנים: Heebo ו־Rubik (OFL). זיהוי טקסט: Tesseract (Apache 2.0).")
                 Text("הגדרות האפליקציה בטלפון", color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth().clickable {
                     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")))
                 }.padding(vertical = 8.dp))

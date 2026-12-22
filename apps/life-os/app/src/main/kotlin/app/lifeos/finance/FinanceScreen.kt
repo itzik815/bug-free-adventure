@@ -68,7 +68,7 @@ val EXPENSE_CATEGORIES = listOf("מזון", "דיור", "חשבונות", "תח�
 val INCOME_CATEGORIES = listOf("משכורת", "עסק", "החזרים", "מתנות", "אחר")
 
 @Composable
-fun FinanceScreen() {
+fun FinanceScreen(open: (String) -> Unit = {}) {
     val c = container()
     var tab by rememberSaveable { mutableStateOf(Tab.OVERVIEW) }
     var monthKey by rememberSaveable { mutableStateOf(YearMonth.now().toString()) }
@@ -84,7 +84,9 @@ fun FinanceScreen() {
     var editBudget by remember { mutableStateOf<BudgetEntity?>(null) }
     var editRec by remember { mutableStateOf<RecurringEntity?>(null) }
 
-    ScreenScaffold("כספים", fab = {
+    ScreenScaffold("כספים", actions = {
+        androidx.compose.material3.TextButton(onClick = { open(app.lifeos.Routes.STATEMENT) }) { Text("ייבוא דף חשבון") }
+    }, fab = {
         ExtendedFloatingActionButton(onClick = {
             when (tab) {
                 Tab.BUDGET -> editBudget = BudgetEntity("", 0)

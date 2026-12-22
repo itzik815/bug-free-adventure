@@ -55,6 +55,7 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         pendingRoute.value = intent?.getStringExtra(EXTRA_ROUTE)
+        if (intent?.getBooleanExtra(app.lifeos.finance.SharedStatement.EXTRA, false) == true) app.lifeos.finance.SharedStatement.pending.value = true
         val container = lifeApp.container
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
@@ -74,6 +75,7 @@ class MainActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(EXTRA_ROUTE)?.let { pendingRoute.value = it }
+        if (intent.getBooleanExtra(app.lifeos.finance.SharedStatement.EXTRA, false)) app.lifeos.finance.SharedStatement.pending.value = true
     }
 }
 

@@ -14,8 +14,10 @@ android {
         applicationId = "app.lifeos"
         minSdk = 29
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.4.0"
+        versionCode = 7
+        versionName = "1.5.0"
+        // Phones only: keeps the OCR engine's native code from doubling the APK size.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     signingConfigs {
@@ -37,6 +39,9 @@ android {
             matchingFallbacks += listOf("release")
         }
     }
+
+    // Compressed native libs: a smaller download (the OCR engine is most of the size), unpacked once at install.
+    packaging { jniLibs { useLegacyPackaging = true } }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -77,6 +82,7 @@ dependencies {
     implementation(libs.datastore.preferences)
     implementation(libs.biometric)
     implementation(libs.anthropic)
+    implementation(libs.tesseract) // on-device OCR for bank statements (Hebrew + English)
     implementation(libs.fragment.ktx) // biometric pulls fragment 1.2.5, which crashes ActivityResult permission requests
 
     testImplementation(libs.junit.jupiter)

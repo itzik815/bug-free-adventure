@@ -36,6 +36,33 @@ class ClaudeDirectTest {
         .put("stop_reason", "end_turn").put("stop_sequence", JSONObject.NULL)
         .put("usage", JSONObject().put("input_tokens", 10).put("output_tokens", 10)).toString()
 
+    /** A statement photo goes to Claude as an image block; the JSON lines come back as income and expenses. */
+    @Test fun statementPhotoIsReadByClaude() = runBlocking {
+        val answer = """{"lines":[{"date":"2026-11-02","description":"שופרסל","amount":"325.40","direction":"expense"},
+            {"date":"2026-11-03","description":"משכורת","amount":"12,500.00","direction":"income"},
+            {"date":"x","description":"","amount":"abc","direction":"expense"}],"reported_income":"12500","reported_expenses":""}"""
+        server.enqueue(MockResponse().setHeader("Content-Type", "application/json").setBody(reply(answer)))
+        val r = ClaudeDirect.readStatement("sk-ant-test-key-000000000000", listOf(byteArrayOf(1, 2, 3)), null, server.url("/").toString())!!
+        assertEquals(2, r.lines.size) // the unreadable line is dropped
+        assertEquals(1250000L, r.income); assertEquals(32540L, r.expenses)
+        assertEquals(1250000L, r.reportedIncome); assertEquals(null, r.reportedExpenses)
+        val body = JSONObject(server.takeRequest().body.readUtf8())
+        val content = body.getJSONArray("messages").getJSONObject(0).getJSONArray("content")
+        assertEquals("image", content.getJSONObject(0).getString("type"))
+        assertEquals("image/jpeg", content.getJSONObject(0).getJSONObject("source").getString("media_type"))
+        assertEquals("AQID", content.getJSONObject(0).getJSONObject("source").getString("data"))
+        assertEquals("json_schema", body.getJSONObject("output_config").getJSONObject("format").getString("type"))
+    }
+
+    @Test fun statementPdfIsSentAsDocument() = runBlocking {
+        server.enqueue(MockResponse().setHeader("Content-Type", "application/json").setBody(reply("""{"lines":[],"reported_income":"","reported_expenses":""}""")))
+        val r = ClaudeDirect.readStatement("sk-ant-test-key-000000000000", emptyList(), "%PDF-1.4".toByteArray(), server.url("/").toString())
+        assertEquals(null, r) // nothing found
+        val content = JSONObject(server.takeRequest().body.readUtf8()).getJSONArray("messages").getJSONObject(0).getJSONArray("content")
+        assertEquals("document", content.getJSONObject(0).getString("type"))
+        assertEquals("application/pdf", content.getJSONObject(0).getJSONObject("source").getString("media_type"))
+    }
+
     @Test fun freeHebrewBecomesAProposedTask() = runBlocking {
         val answer = """{"reply":"רשמתי הצעה: לקנות מתנה לאמא מחר בבוקר.","actions":[{"type":"create_task","summary":"משימה: לקנות מתנה לאמא, מחר 09:00","title":"לקנות מתנה לאמא","date":"2026-12-21","time":"09:00","start":"","end":""},{"type":"delete_everything","summary":"x","title":"x","date":"","time":"","start":"","end":""}]}"""
         server.enqueue(MockResponse().setHeader("Content-Type", "application/json").setBody(reply(answer)))

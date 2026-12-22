@@ -52,6 +52,13 @@ class AppLaunchTest {
             rule.onAllNodesWithText(tab)[0].performClick()
             rule.waitForIdle()
         }
+        // Finance → statement import screen
+        rule.onAllNodesWithText("כספים")[0].performClick(); rule.waitForIdle()
+        rule.onNodeWithText("ייבוא דף חשבון").performClick(); rule.waitForIdle()
+        assertEquals(1, rule.onAllNodesWithText("מה היה החודש?").fetchSemanticsNodes().size)
+        rule.onNodeWithText("בחירת קובץ").assertExists()
+        rule.activity.onBackPressedDispatcher.onBackPressed(); rule.waitForIdle()
+        rule.onAllNodesWithText("בית")[0].performClick(); rule.waitForIdle()
         val more = listOf("העוזר", "העסק", "יעדים", "קניות וסידורים", "מסמכים", "תזכורות", "סיכומים",
             "זמני היום", "תאריכים עבריים", "שפה ולוח שנה", "חיבורים", "הגדרות")
         for (title in more) {
