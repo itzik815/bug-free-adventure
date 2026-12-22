@@ -45,3 +45,14 @@ Before coding, briefly state in 3 lines:
 3. **Key Visual Signature** (what makes this site look different)
 
 Then deliver clean, production-ready, self-contained code.
+
+## 7. Ready-to-Use Tailwind & CSS Effects Library
+Use and adapt these signature patterns instead of flat default utilities:
+
+### A. Subtle Film Grain / Noise Overlay
+Adds organic tactile depth over flat dark or warm editorial backgrounds.
+```html
+<div class="pointer-events-none fixed inset-0 z-50 opacity-[0.035] mix-blend-overlay"
+  style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);">
+</div>
+```
