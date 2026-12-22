@@ -1,0 +1,47 @@
+---
+name: studio-web-design
+description: Design and build extraordinary, non-generic, studio-grade websites with full Hebrew RTL support, editorial typography, custom motion, and high visual craft. Use whenever designing, building, or refactoring landing pages, web apps, portfolios, or UI components.
+---
+
+# Studio-Grade Web Design (Anti-Generic Protocol)
+
+When building any website or UI, your goal is to create something visually striking, memorable, and indistinguishable from a bespoke agency build. NEVER produce generic "AI template" layouts.
+
+## 1. Visual Direction & Anti-Slop Rules
+- **No default AI aesthetics:** Strictly avoid generic purple-to-blue gradients on dark backgrounds, endless uniform rounded-xl card grids, and flat white-and-gray SaaS templates.
+- **Pick a bold, cohesive aesthetic direction** tailored to the brand before writing code (e.g., *Editorial Luxury*, *Brutalist Minimal*, *Warm Tactile*, *High-Contrast Monochrome*, *Kinetic Dark Mode*).
+- **Depth & Texture:** Use subtle atmospheric layering—soft radial mesh glows, faint SVG noise/grain overlays, razor-thin hairline borders (`1px solid rgba(..., 0.08)`), and intentional negative space.
+- **Asymmetry over monotony:** Break repetitive grids with editorial asymmetric splits, bento layouts with varied spans, overlapping typographic elements, and generous vertical rhythm.
+
+## 2. Hebrew & RTL Mastery
+- Always set `<html dir="rtl" lang="he">` and use logical CSS properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`) instead of `left`/`right`.
+- **Typography Pairing:** Never fall back to Arial or system defaults. Import Google Fonts suited for modern Hebrew design:
+  - *Headlines (Character & Presence):* **Heebo** (Black/ExtraBold), **Rubik**, **Karantina** (display), or **Frank Ruhl Libre** (editorial/luxury serif).
+  - *Body & UI:* **Assistant** or **Heebo** (Regular/Medium) with tight line-height for headlines (`1.05–1.15`) and comfortable reading height for body (`1.6–1.7`).
+- Keep numeric counters, prices, and Latin brand names cleanly aligned using `dir="ltr"` / `tabular-nums` where appropriate.
+- Mirror directional icons (arrows, chevrons) automatically for RTL flow.
+
+## 3. Color System & Contrast
+- Define strict CSS variables (`--bg`, `--surface`, `--surface-elevated`, `--ink`, `--ink-muted`, `--accent`).
+- Follow the **60-30-10 rule**: 60% dominant background canvas, 30% structural surface/secondary tone, 10% sharp, intentional accent color.
+- Maintain WCAG AA+ contrast on all readable text, especially muted subtitles and buttons.
+
+## 4. Micro-Interactions & Motion
+- Add purposeful, smooth motion (CSS transitions or Framer Motion when in React):
+  - **Staggered hero entrance** (opacity + subtle translateY).
+  - **Tactile hover states** on buttons and cards (subtle scale, border glow shift, arrow slide).
+  - **Scroll-triggered reveals** with crisp easing (`cubic-bezier(0.22, 1, 0.36, 1)`).
+- Respect `prefers-reduced-motion` and keep animations lightweight so the page feels fast and responsive.
+
+## 5. Layout & Media Craft
+- **Hero Section:** Must immediately grab attention within the first viewport (`100svh` max or balanced split). Strong headline, sharp value proposition, single clear primary CTA, and a compelling visual anchor.
+- **Mobile-First Precision:** Ensure crisp spacing, readable font clamps (`clamp()`), thumb-friendly touch targets, and zero horizontal overflow on mobile screens (`375px–430px`).
+- Avoid placeholder boxes or broken image links—use crisp inline SVG art, CSS visual compositions, or clearly structured visual frames.
+
+## 6. Execution Workflow
+Before coding, briefly state in 3 lines:
+1. **Aesthetic Direction & Mood**
+2. **Color Palette & Hebrew Font Pairing**
+3. **Key Visual Signature** (what makes this site look different)
+
+Then deliver clean, production-ready, self-contained code.
