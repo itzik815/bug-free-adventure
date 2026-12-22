@@ -30,7 +30,7 @@ async function store(mode, fn) {
 let warned = false;
 const put = p => { const { url, ...row } = p; return store('readwrite', s => s.put(row)).catch(() => { if (!warned) { warned = true; toast('אין מקום או הרשאה לשמור בדפדפן הזה. כדאי להוריד את התמונות לפני הסגירה.'); } }); };
 const thumbUrl = p => p.url ??= URL.createObjectURL(p.thumb);
-const optsOf = p => ({ look: p.look, amount: p.amount, light: p.light, warm: p.warm, ratio: p.ratio, pos: p.pos });
+const optsOf = p => ({ look: p.look, amount: p.amount, light: p.light, warm: p.warm, ratio: p.ratio, pos: p.pos, crisp: !!(p.hq && p.master) });
 
 /* ---------- העלאה ועריכה אוטומטית ---------- */
 let queue = Promise.resolve(), total = 0, done = 0, bad = 0, lastAdded, noGl = false;
@@ -50,7 +50,7 @@ function add(files) {
     const ok = total - bad; total = done = 0;
     const failMsg = noGl ? 'העיבוד נכשל. כדאי לסגור יישומים אחרים ולנסות שוב.' : 'הדפדפן לא הצליח לפתוח את הקובץ. JPEG, PNG ו־WebP תמיד עובדים.';
     if (bad) toast(ok ? `${ok} תמונות מוכנות, ${bad} לא נפתחו` : failMsg); else toast(ok === 1 ? 'התמונה מוכנה' : `${ok} תמונות מוכנות`);
-    bad = 0; if (single && ok) openEditor(lastAdded.id);
+    bad = 0; if (single && ok) { openEditor(lastAdded.id); enhance([lastAdded]); }
   });
 }
 async function process(file) {
@@ -61,16 +61,54 @@ async function process(file) {
     await makeThumb(p, img); photos.unshift(p); await put(p); return p;
   } finally { img.free(); }
 }
+const source = p => p.hq && p.master ? p.master : p.file;
+async function load(p, max, compare) {
+  const c = await Engine.decode(source(p), max), o = compare && source(p) !== p.file ? await Engine.decode(p.file, 2048) : null;
+  return Engine.load(c, o);
+}
 async function makeThumb(p, img) {
-  const t = Engine.render(img, { ...optsOf(p), max: 900 });
-  p.a = t.width / t.height; p.thumb = await Engine.toBlob(t, .84);
+  const t = Engine.render(img, { ...optsOf(p), max: 1200 });
+  p.v = 2; p.a = t.width / t.height; p.thumb = await Engine.toBlob(t, .9);
   if (p.url) URL.revokeObjectURL(p.url); p.url = null;
 }
 async function renderFull(p) {
-  const c = await Engine.decode(p.file, 4096), img = Engine.load(c);
-  c.width = c.height = 0;
-  try { return await Engine.toBlob(Engine.render(img, optsOf(p)), .94); } finally { img.free(); }
+  const img = await load(p, 8192, p.amount < 1);
+  try { return await Engine.toBlob(Engine.render(img, { ...optsOf(p), full: true }), .97); } finally { img.free(); }
 }
+
+/* ---------- שיפור איכות ברשת נוירונים ---------- */
+let job = null;   // {p, frac, stop}
+async function enhance(list) {
+  if (job) return toast('שיפור אחר עוד רץ. אפשר להמשיך כשיסתיים.');
+  list = list.filter(p => !p.master); if (!list.length) return toast('כל התמונות כבר שופרו');
+  job = {}; let ok = 0, err = 0, i = 0; $('hqAll').disabled = true;
+  const wake = await navigator.wakeLock?.request('screen').catch(() => {});
+  for (const p of list) {
+    if (job.stop) break; if (!photos.includes(p)) continue;
+    job.p = p; job.frac = 0; job.left = 0; job.n = ++i; job.of = list.length; hqUi();
+    try {
+      const m = await Enhance.run(p.file, (f, left) => { job.frac = f; job.left = left; hqUi(); return !job.stop && photos.includes(p); });
+      if (!m) continue;
+      p.master = m; p.hq = true; const im = await load(p, 1600); await makeThumb(p, im); im.free();
+      if (photos.includes(p)) await put(p); ok++;
+      if (cur === p && ed.open) openEditor(p.id); draw();
+    } catch (e) { console.warn('enhance', e); err++; }
+  }
+  const stopped = job.stop; job = null; wake?.release?.(); hqUi(); draw();
+  if (err) toast('שיפור האיכות לא הצליח במכשיר הזה. העריכה הרגילה נשמרה.'); else if (ok) toast(ok === 1 ? 'האיכות שופרה' : `האיכות שופרה ב־${ok} תמונות`); else if (stopped) toast('השיפור הופסק');
+}
+function hqUi() {
+  const b = $('eHq'), mine = job && job.p === cur, pc = job ? Math.round(job.frac * 100) : 0, left = job?.left > 3 ? `, עוד כ־${Math.ceil(job.left)} שניות` : '';
+  b.style.setProperty('--p', mine ? pc + '%' : '0%'); b.setAttribute('aria-pressed', !!(cur?.hq && cur.master) && !mine);
+  b.textContent = mine ? `משפר איכות ${pc}%${left}` : cur?.master ? (cur.hq ? 'איכות משופרת: פועל' : 'איכות משופרת: כבוי') : 'שיפור איכות';
+  $('hqBar').hidden = !job; $('hqText').textContent = job ? `משפר תמונה ${job.n || 1} מתוך ${job.of || 1}, ${pc}%${left}` : ''; $('hqBar').style.setProperty('--p', pc + '%');
+}
+$('eHq').onclick = async () => {
+  if (job?.p === cur) { job.stop = true; return; }
+  if (!cur.master) return enhance([cur]);
+  const p = cur; await flush(); p.hq = !p.hq; const im = await load(p, 1600); await makeThumb(p, im); im.free(); await put(p); draw(); if (cur === p && ed.open) openEditor(p.id);
+};
+$('hqAll').onclick = () => enhance([...visible()]); $('hqStop').onclick = () => { if (job) job.stop = true; };
 
 /* ---------- הורדה ושיתוף ---------- */
 const outName = p => p.name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '-') + '-frame.jpg';
@@ -118,8 +156,8 @@ function draw() {
   const none = !list.length && !(waiting.length && !fav); $('empty').hidden = !none;
   $('emptyT').textContent = fav && photos.length ? 'עוד אין מועדפות' : 'האולם ריק';
   $('emptyP').textContent = fav && photos.length ? 'לחיצה על הכוכב בפינת תמונה תוסיף אותה לכאן.' : 'בוחרים תמונה אחת או הרבה יחד, וכל אחת נערכת לבד. אפשר גם לגרור לכאן.';
-  $('play').disabled = $('zip').disabled = !list.length;
-  const mb = photos.reduce((s, p) => s + p.file.size + p.thumb.size, 0) / 1e6;
+  $('play').disabled = $('zip').disabled = !list.length; $('hqAll').disabled = !!job || !list.some(p => !p.master); hqUi();
+  const mb = photos.reduce((s, p) => s + p.file.size + p.thumb.size + (p.master?.size || 0), 0) / 1e6;
   $('store').textContent = photos.length ? `הספרייה שמורה רק בדפדפן הזה (${mb < 1 ? 'פחות מ־1' : Math.round(mb)} מגה־בייט). ניקוי נתוני הדפדפן מוחק אותה, אז כדאי להוריד את מה שחשוב.` : '';
 }
 const setFav = v => { fav = v; $('fAll').setAttribute('aria-pressed', !v); $('fFav').setAttribute('aria-pressed', v); draw(); };
@@ -139,9 +177,9 @@ async function openEditor(id) {
   if (!ed.open) ed.showModal();
   sync(); eCv.getContext('2d').clearRect(0, 0, eCv.width, eCv.height);
   try {
-    const c = await Engine.decode(p.file, Math.min(2048, Math.max(1280, innerWidth * devicePixelRatio)));
-    if (my !== token) return; img = Engine.load(c); paint();
-    for (const b of $('eLooks').children) Engine.render(img, { look: b.dataset.k, max: 200 }, b.firstChild);
+    const im = await load(p, Math.min(2560, Math.max(1600, Math.max(innerWidth, innerHeight) * devicePixelRatio)), true);
+    if (my !== token) return im.free(); img = im; paint();
+    for (const b of $('eLooks').children) Engine.render(img, { ...optsOf(p), look: b.dataset.k, ratio: 0, max: 240 }, b.firstChild);
   } catch { if (my === token) toast('לא הצלחנו לפתוח את התמונה'); }
 }
 $('eLooks').append(...LK.map(k => { const b = document.createElement('button'); b.dataset.k = k; b.append(document.createElement('canvas'), LOOKS[k].name); b.onclick = () => change({ look: k }); return b; }));
@@ -153,7 +191,7 @@ function sync() {
   for (const b of $('ratios').children) b.setAttribute('aria-pressed', +b.dataset.v === p.ratio);
   for (const [k, o] of [['amount', 'oAmount'], ['light', 'oLight'], ['warm', 'oWarm']]) { const v = Math.round(p[k] * 100); $(k).value = v; $(o).textContent = k !== 'amount' && v > 0 ? '+' + v : v; }
   $('eFav').setAttribute('aria-pressed', p.fav); $('ePrev').hidden = i <= 0; $('eNext').hidden = i < 0 || i >= list.length - 1;
-  $('stage').classList.toggle('crop', !!p.ratio);
+  hqUi(); $('stage').classList.toggle('crop', !!p.ratio);
 }
 function paint(orig) {
   if (!img) return;
@@ -200,8 +238,8 @@ let sList, sI, sT, sTok = 0;
 async function slide(d) {
   clearTimeout(sT); const my = ++sTok; sI = (sI + d + sList.length) % sList.length; const p = sList[sI], cv = $('sCv');
   try {
-    const c = await Engine.decode(p.file, 2048); if (my !== sTok || !$('show').open) return;
-    const im = Engine.load(c); cv.classList.remove('in'); Engine.render(im, optsOf(p), cv); im.free(); void cv.offsetWidth; cv.classList.add('in');
+    const im = await load(p, 2560); if (my !== sTok || !$('show').open) return im.free();
+    cv.classList.remove('in'); Engine.render(im, optsOf(p), cv); im.free(); void cv.offsetWidth; cv.classList.add('in');
   } catch {}
   if (sList.length > 1 && motion) sT = setTimeout(() => slide(1), 4500);
 }
@@ -229,12 +267,12 @@ addEventListener('paste', e => { if (e.clipboardData?.files.length) add(e.clipbo
 const SAMPLES = [['castle', 'טירה'], ['street', 'רחוב'], ['sea', 'ים'], ['forest', 'יער'], ['berries', 'פטל']];
 const screen = $('screen'), setX = v => screen.style.setProperty('--x', v + '%');
 $('wipe').oninput = e => setX(e.target.value);
-$('samples').append(...SAMPLES.map(([k, n], i) => { const b = document.createElement('button'), im = new Image(); im.src = `img/${k}.jpg`; im.alt = n; b.append(im); b.setAttribute('aria-pressed', !i); b.onclick = () => sample(k, n); b.dataset.k = k; return b; }));
+$('samples').append(...SAMPLES.map(([k, n], i) => { const b = document.createElement('button'), im = new Image(); im.src = `img/${k}-s.jpg`; im.alt = n; b.append(im); b.setAttribute('aria-pressed', !i); b.onclick = () => sample(k, n); b.dataset.k = k; return b; }));
 let sampTok = 0;
 async function sample(k, n) {
   const my = ++sampTok, path = `img/${k}.jpg`;
   for (const b of $('samples').children) b.setAttribute('aria-pressed', b.dataset.k === k);
-  const c = await Engine.decode(await (await fetch(path)).blob(), 1400); if (my !== sampTok) return;
+  const c = await Engine.decode(await (await fetch(path)).blob(), 2400); if (my !== sampTok) return;
   const im = Engine.load(c); $('heroImg').src = path; $('heroImg').alt = n + ', לפני העריכה'; Engine.render(im, { ratio: 0 }, $('heroCv')); screen.classList.add('on');
   return im;
 }
@@ -251,7 +289,10 @@ async function landing() {
 $('reel').onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); $('reel').scrollBy({ left: d * 400, behavior: motion ? 'smooth' : 'instant' }); } };
 
 route();
-store('readonly', s => s.getAll()).then(r => { const ids = new Set(photos.map(p => p.id)); photos = [...photos, ...r.filter(p => !ids.has(p.id)).sort((a, b) => b.date - a.date)]; draw(); }).catch(() => draw());
+store('readonly', s => s.getAll()).then(r => { const ids = new Set(photos.map(p => p.id)); photos = [...photos, ...r.filter(p => !ids.has(p.id)).sort((a, b) => b.date - a.date)]; draw();
+  // תמונות שנשמרו לפני שיפור המנוע: מרעננים להן את התצוגה ברקע
+  for (const p of photos.filter(p => p.v !== 2)) queue = queue.then(async () => { try { const im = await load(p, 1600); await makeThumb(p, im); im.free(); await put(p); draw(); } catch {} });
+}).catch(() => draw());
 if (Engine.init()) landing().catch(e => console.warn('landing', e));
 if (!inClaude && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

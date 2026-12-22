@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>פריים עורך תמונות</title>
-<meta name="claude:search" content="אפליקציה בעברית לעריכת תמונות קולנועית אוטומטית. מעלים תמונה, והיא מקבלת תיקון אור, צבע ועומק במכשיר עצמו. כוללת דף נחיתה עם השוואת לפני ואחרי, ספרייה, מועדפות, הקרנה, שבעה מראות והורדה. עיצוב כהה וחם של אולם קולנוע. Photo editor, cinematic color grading, filters, gallery.">
+<meta name="claude:search" content="אפליקציה בעברית לעריכת תמונות קולנועית אוטומטית. מעלים תמונה, והיא מקבלת תיקון אור, צבע ועומק ושיפור חדות ורזולוציה במכשיר עצמו. כוללת דף נחיתה עם השוואת לפני ואחרי, ספרייה, מועדפות, הקרנה, שבעה מראות והורדה. עיצוב כהה וחם של אולם קולנוע. Photo editor, cinematic color grading, filters, gallery.">
 <meta name="theme-color" content="#120e0b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
@@ -63,6 +63,11 @@
     </ol>
   </section>
 
+  <section class="quality">
+    <div class="head"><h2>גם קובץ קטן ורועש יוצא חד</h2><p>רשת נוירונים קטנה רצה על המכשיר, מנקה רעש ודחיסה ומשחזרת קווים ומרקם. התוצאה מוגדלת עד פי ארבעה.</p></div>
+    <div class="pair"><figure><img src="img/q-before.jpg" alt="קטע מוגדל מתמונה קטנה ורועשת"><figcaption>קובץ קטן ורועש, מוגדל</figcaption></figure><figure><img src="img/q-after.jpg" alt="אותו קטע אחרי שיפור האיכות והעריכה"><figcaption>אותו קובץ אחרי פריים</figcaption></figure></div>
+  </section>
+
   <section class="looks">
     <div class="head"><h2>שבעה מראות, אחד נבחר לבד</h2><p>המראה נקבע לפי התוכן: נוף, לילה, אנשים או שמש נמוכה. אפשר להחליף בלחיצה.</p></div>
     <div class="reel" id="reel" tabindex="0" role="group" aria-label="המראות"></div>
@@ -72,11 +77,12 @@
     <p class="big">התמונות לא עוזבות את המכשיר.</p>
     <div>
       <p>העיבוד נעשה על המעבד הגרפי של הטלפון או המחשב. אין הרשמה, אין שרת ואין המתנה בתור.</p>
-      <p>המקור נשמר תמיד, כך שאפשר לשנות מראה או לחזור אחורה מתי שרוצים. ההורדה היא באיכות מלאה, עד 4096 פיקסלים בצלע הארוכה.</p>
+      <p>המקור נשמר תמיד, כך שאפשר לשנות מראה או לחזור אחורה מתי שרוצים. ההורדה היא ברזולוציה מלאה, ותמונות קטנות גדלות.</p>
       <label class="btn" for="file"><svg><use href="#i-plus"/></svg>העלאת תמונות</label>
     </div>
   </section>
   <footer><span class="logo">פריים</span>
+    <p>שיפור האיכות מבוסס על <a href="https://github.com/xinntao/Real-ESRGAN" dir="ltr">Real-ESRGAN</a> ו־<a href="https://github.com/tensorflow/tfjs" dir="ltr">TensorFlow.js</a>.</p>
     <p>צילומי הדוגמה מ־Unsplash: <a href="https://unsplash.com/photos/KSyemQIWwP8" dir="ltr">Vadim Sherbakov</a>, <a href="https://unsplash.com/photos/Y5uyOoct2pg" dir="ltr">Bonnie Meisels</a>, <a href="https://unsplash.com/photos/YhZbnxqtooM" dir="ltr">Isaak Dury</a>, <a href="https://unsplash.com/photos/_WiFMBRT7Aw" dir="ltr">Jerry Adney</a>, <a href="https://unsplash.com/photos/FjjUVn_KHLU" dir="ltr">Glen Carrie</a></p>
   </footer>
 </main>
@@ -87,9 +93,11 @@
     <div class="tools">
       <div class="seg" role="group" aria-label="סינון"><button id="fAll" aria-pressed="true">הכול</button><button id="fFav" aria-pressed="false">מועדפות</button></div>
       <button class="ghost" id="play"><svg><use href="#i-play"/></svg>הקרנה</button>
+      <button class="ghost" id="hqAll">שיפור איכות לכולן</button>
       <button class="ghost" id="zip"><svg><use href="#i-down"/></svg>הורדת הכול</button>
     </div>
   </div>
+  <div class="hqbar" id="hqBar" hidden><span id="hqText"></span><button class="ghost" id="hqStop">עצירה</button></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
     <div class="frame" aria-hidden="true"></div>
@@ -116,6 +124,7 @@
   </div>
   <div class="panel">
     <div class="lookrow" id="eLooks" role="group" aria-label="מראה"></div>
+    <button class="hq" id="eHq" aria-pressed="false">שיפור איכות</button>
     <div class="ctl">
       <label>עוצמה <output id="oAmount"></output><input id="amount" type="range" min="0" max="100"></label>
       <label>אור <output id="oLight"></output><input id="light" type="range" min="-100" max="100"></label>
@@ -136,6 +145,7 @@
 <div class="drop" id="drop" hidden><b>משחררים כאן</b></div>
 <div class="toast" id="toast" role="status" hidden><span></span><button hidden>ביטול</button><i></i></div>
 <script src="engine.js"></script>
+<script src="enhance.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
