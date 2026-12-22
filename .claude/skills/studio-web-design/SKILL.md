@@ -56,3 +56,22 @@ Adds organic tactile depth over flat dark or warm editorial backgrounds.
   style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);">
 </div>
 ```
+
+### B. Asymmetric Bento Grid
+Varied column spans instead of uniform cards. The white-alpha borders and fills assume a dark background; swap them for ink-alpha values on light ones.
+```html
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6">
+  <!-- Main feature card -->
+  <article class="md:col-span-7 rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md">...</article>
+  <!-- Tall or compact secondary card -->
+  <article class="md:col-span-5 rounded-3xl border border-white/10 bg-white/[0.03] p-8">...</article>
+  <!-- Full-bleed horizontal accent strip -->
+  <article class="md:col-span-12 rounded-3xl border border-white/10 bg-gradient-to-l from-white/[0.06] to-transparent p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">...</article>
+</div>
+```
+
+### C. Ambient Radial Glow
+Soft light behind a hero or section. Place it inside a `relative overflow-hidden` parent so it never causes horizontal scroll on mobile. `rtl:translate-x-1/2` keeps it centered in RTL, because `start-1/2` flips sides but transforms do not.
+```html
+<div class="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 h-[420px] w-[720px] rounded-full bg-amber-400/15 blur-[120px]"></div>
+```
