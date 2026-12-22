@@ -75,3 +75,31 @@ Soft light behind a hero or section. Place it inside a `relative overflow-hidden
 ```html
 <div class="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 h-[420px] w-[720px] rounded-full bg-amber-400/15 blur-[120px]"></div>
 ```
+
+### D. Tactile Hover Card
+Lifts slightly on hover while a hairline highlight fades in along the top edge. Assumes a dark background, like the bento grid.
+```html
+<div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.04] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+  <!-- Top hairline highlight -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"></div>
+  <!-- Content -->
+</div>
+```
+
+### E. Staggered Entrance
+Put `animate-rise` on each hero element and add `delay-1` to `delay-3` in reading order. Keep the delay rules after `.animate-rise`, because its `animation` shorthand resets the delay.
+```css
+@keyframes studio-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: studio-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 180ms; }
+.delay-3 { animation-delay: 280ms; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise { animation: none; opacity: 1; transform: none; }
+}
+```
