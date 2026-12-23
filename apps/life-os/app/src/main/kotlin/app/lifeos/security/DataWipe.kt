@@ -13,6 +13,8 @@ object DataWipe {
         c.db.clearAllTables()
         File(context.filesDir, "documents").deleteRecursively()
         File(context.cacheDir, "exports").deleteRecursively()
+        File(context.filesDir, "last-crash.txt").delete()
+        File(context.filesDir, "ocr-running").delete()
         c.settings.clear()
         // Re-plan with the empty database: cancels every alarm that was scheduled from the deleted data.
         app.lifeos.notifications.ReminderScheduler.reschedule(context)

@@ -96,6 +96,10 @@ fun StatementScreen(back: () -> Unit) {
         if (ok) run { key -> StatementReader.read(context, photoUri, key) { busy = it }.also { photoFile.delete() } }
     }
 
+    LaunchedEffect(Unit) {
+        if (StatementReader.interruptedLastTime(context)) error = "בפעם הקודמת הטלפון סגר את האפליקציה באמצע הקריאה (חסר זיכרון). " +
+            "כדאי לנסות פחות עמודים בכל פעם, או קובץ אקסל/CSV מהבנק."
+    }
     val shared by SharedStatement.pending.collectAsState()
     LaunchedEffect(shared) {
         if (shared) {

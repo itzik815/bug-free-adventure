@@ -33,6 +33,9 @@ class StatementError(message: String) : Exception(message)
 object StatementReader {
     private const val MAX_BYTES = 30 * 1024 * 1024
     private const val MAX_PAGES = 8
+    /** ~6 megapixels per page sent to OCR: plenty for a statement, and safe for the phone's memory. */
+    private const val MAX_OCR_PIXELS = 6_000_000.0
+    private const val OCR_MARKER = "ocr-running"
 
     suspend fun read(context: Context, uri: Uri, claudeKey: String?, progress: (String) -> Unit = {}): StatementResult = withContext(Dispatchers.IO) {
         val mime = context.contentResolver.getType(uri).orEmpty()
@@ -54,10 +57,15 @@ object StatementReader {
         }
         if (files.size > 12) throw StatementError("אפשר עד 12 קבצים בפעם אחת")
         if (files.all { (b, m) -> m.startsWith("image/") || isImage(b) }) {
-            val bmps = files.mapNotNull { decode(it.first) }
-            if (claudeKey != null) { progress("Claude קורא ${bmps.size} תמונות…"); return@withContext claude(claudeKey, bmps.map(::jpeg), null) }
-            val texts = bmps.mapIndexed { i, bmp -> progress("קורא תמונה ${i + 1} מתוך ${bmps.size}…"); ocr(context, listOf(bmp)) }
-            return@withContext Statement.fromText(texts.joinToString("\n"), "${bmps.size} צילומים") ?: throw notFound()
+            // One image in memory at a time.
+            if (claudeKey != null) {
+                progress("Claude קורא ${files.size} תמונות…")
+                return@withContext claude(claudeKey, files.mapNotNull { (b, _) -> decode(b)?.let { bmp -> jpeg(bmp).also { bmp.recycle() } } }, null)
+            }
+            val text = ocrPages(context, files.size) { i ->
+                progress("קורא תמונה ${i + 1} מתוך ${files.size}…"); decode(files[i].first)
+            }
+            return@withContext Statement.fromText(text, "${files.size} צילומים") ?: throw notFound()
         }
         val parts = files.mapIndexed { i, (b, m) -> progress("קורא קובץ ${i + 1} מתוך ${files.size}…"); fromBytes(context, b, m, claudeKey) {} }
         val seen = HashSet<Triple<java.time.LocalDate?, Long, Boolean>>()
@@ -67,7 +75,7 @@ object StatementReader {
     suspend fun fromBitmap(context: Context, bmp: Bitmap, claudeKey: String?, progress: (String) -> Unit = {}): StatementResult = withContext(Dispatchers.IO) {
         if (claudeKey != null) { progress("Claude קורא את התמונה…"); return@withContext claude(claudeKey, listOf(jpeg(bmp)), null) }
         progress("קורא את התמונה בטלפון…")
-        Statement.fromText(ocr(context, listOf(bmp)), "צילום") ?: throw notFound()
+        Statement.fromText(ocrPages(context, 1) { bmp }, "צילום") ?: throw notFound()
     }
 
     private fun notFound() = StatementError("לא מצאתי תנועות במסמך. כדאי לנסות קובץ אקסל מאתר הבנק, או צילום ישר וחד יותר.")
@@ -110,10 +118,19 @@ object StatementReader {
             progress("Claude קורא את ה־PDF…")
             return claude(claudeKey, emptyList(), b)
         }
-        val pages = renderPdf(context, b)
-        if (pages.isEmpty()) throw StatementError("לא הצלחתי לפתוח את ה־PDF (אולי הוא מוגן בסיסמה)")
-        progress("קורא ${pages.size} עמודים בטלפון…")
-        return Statement.fromText(ocr(context, pages), "PDF") ?: throw notFound()
+        val f = File(context.cacheDir, "statement.pdf").apply { writeBytes(b) }
+        try {
+            val fd = runCatching { ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY) }.getOrNull()
+                ?: throw StatementError("לא הצלחתי לפתוח את ה־PDF")
+            val renderer = runCatching { PdfRenderer(fd) }.getOrElse { fd.close(); throw StatementError("לא הצלחתי לפתוח את ה־PDF (אולי הוא מוגן בסיסמה)") }
+            return renderer.use { r ->
+                val n = minOf(r.pageCount, MAX_PAGES)
+                if (n == 0) throw StatementError("ה־PDF ריק")
+                // Rendered and read one page at a time: a few pages at full size do not fit in a phone's memory together.
+                val text = ocrPages(context, n) { i -> progress("קורא עמוד ${i + 1} מתוך $n…"); r.openPage(i).use(::renderPage) }
+                Statement.fromText(text, "PDF") ?: throw notFound()
+            }
+        } finally { f.delete() }
     }
 
     private suspend fun claude(key: String, jpegs: List<ByteArray>, pdf: ByteArray?): StatementResult =
@@ -135,40 +152,36 @@ object StatementReader {
         return ByteArrayOutputStream().also { s.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
     }
 
-    private fun renderPdf(context: Context, b: ByteArray): List<Bitmap> {
-        val f = File(context.cacheDir, "statement.pdf").apply { writeBytes(b) }
-        return try {
-            ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                PdfRenderer(fd).use { r ->
-                    (0 until minOf(r.pageCount, MAX_PAGES)).map { i ->
-                        r.openPage(i).use { p ->
-                            val scale = 2200f / maxOf(p.width, p.height).coerceAtLeast(1)
-                            val bmp = Bitmap.createBitmap((p.width * scale).toInt(), (p.height * scale).toInt(), Bitmap.Config.ARGB_8888)
-                            bmp.eraseColor(Color.WHITE)
-                            p.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
-                            bmp
-                        }
-                    }
-                }
-            }
-        } catch (e: Exception) { emptyList() } finally { f.delete() }
+    private fun renderPage(p: PdfRenderer.Page): Bitmap {
+        val scale = 2000f / maxOf(p.width, p.height).coerceAtLeast(1)
+        val bmp = Bitmap.createBitmap((p.width * scale).toInt(), (p.height * scale).toInt(), Bitmap.Config.ARGB_8888)
+        bmp.eraseColor(Color.WHITE)
+        p.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+        return bmp
     }
+
+    /** An 8-bit grayscale page for Tesseract: a quarter of the memory of a colour bitmap. */
+    private class Gray(val bytes: ByteArray, val w: Int, val h: Int)
 
     /**
      * Ready for OCR: each pixel takes its darkest colour channel, so red and green digits turn as dark as black
-     * text, and small screenshots are enlarged (Tesseract reads digits poorly below ~30px line height).
+     * text, and small screenshots are enlarged to 1.5× (enough for every digit; more only costs memory).
+     * Built row by row so no full-size copy is held besides the result.
      */
-    private fun prepare(src: Bitmap): Bitmap {
-        val scale = if (maxOf(src.width, src.height) < 2600) 2f else 1f
-        val w = (src.width * scale).toInt(); val h = (src.height * scale).toInt()
-        val scaled = if (scale != 1f) Bitmap.createScaledBitmap(src, w, h, true) else src
-        val px = IntArray(w * h); scaled.getPixels(px, 0, w, 0, 0, w, h)
-        for (k in px.indices) {
-            val c = px[k]; val m = minOf((c shr 16) and 0xFF, (c shr 8) and 0xFF, c and 0xFF)
-            px[k] = (0xFF shl 24) or (m shl 16) or (m shl 8) or m
+    private fun prepare(src: Bitmap): Gray {
+        val pixels = src.width.toLong() * src.height
+        val scale = minOf(1.5, Math.sqrt(MAX_OCR_PIXELS / pixels.toDouble())).coerceAtLeast(0.3)
+        val w = (src.width * scale).toInt().coerceAtLeast(1); val h = (src.height * scale).toInt().coerceAtLeast(1)
+        val out = ByteArray(w * h); val row = IntArray(src.width)
+        for (y in 0 until h) {
+            src.getPixels(row, 0, src.width, 0, minOf(src.height - 1, (y / scale).toInt()), src.width, 1)
+            val base = y * w
+            for (x in 0 until w) {
+                val c = row[minOf(src.width - 1, (x / scale).toInt())]
+                out[base + x] = minOf((c shr 16) and 0xFF, (c shr 8) and 0xFF, c and 0xFF).toByte()
+            }
         }
-        if (scaled !== src) scaled.recycle()
-        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+        return Gray(out, w, h)
     }
 
     // ---------- OCR ----------
@@ -182,9 +195,14 @@ object StatementReader {
         return root
     }
 
+    /**
+     * Reads [count] pages; [page] supplies each one only when its turn comes, and it is freed right after.
+     * A marker file stays behind if the phone kills the app mid-way, so the next visit can say what happened.
+     */
     @Synchronized
-    private fun ocr(context: Context, pages: List<Bitmap>): String {
+    private fun ocrPages(context: Context, count: Int, page: (Int) -> Bitmap?): String {
         val dir = tessDir(context).absolutePath
+        val marker = File(context.filesDir, OCR_MARKER).apply { writeText("$count") }
         val eng = TessBaseAPI(); val heb = TessBaseAPI()
         try {
             if (!eng.init(dir, "eng") || !heb.init(dir, "heb")) throw StatementError("מנוע זיהוי הטקסט לא נטען")
@@ -193,21 +211,30 @@ object StatementReader {
                 api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_SINGLE_BLOCK)
                 api.setVariable("preserve_interword_spaces", "1")
             }
-            return pages.joinToString("\n") { p ->
-                val img = prepare(p)
-                try {
-                    // Numbers from the English pass, Hebrew descriptions from the Hebrew pass (see OcrLayout).
-                    val merged = OcrLayout.merge(words(eng, img), words(heb, img))
-                    merged.ifBlank { heb.setImage(img); heb.getUTF8Text().orEmpty() }
-                } finally { img.recycle() }
+            val sb = StringBuilder()
+            for (i in 0 until count) {
+                val bmp = page(i) ?: continue
+                val img = try { prepare(bmp) } finally { bmp.recycle() }
+                // Numbers from the English pass, Hebrew descriptions from the Hebrew pass (see OcrLayout).
+                val merged = OcrLayout.merge(words(eng, img), words(heb, img))
+                sb.append(merged.ifBlank { heb.setImage(img.bytes, img.w, img.h, 1, img.w); heb.getUTF8Text().orEmpty().also { heb.clear() } }).append('\n')
             }
+            marker.delete()
+            return sb.toString()
         } finally {
             eng.recycle(); heb.recycle()
+            marker.delete()
         }
     }
 
-    private fun words(api: TessBaseAPI, img: Bitmap): List<OcrWord> {
-        api.setImage(img)
+    /** True once if the previous reading never finished (the phone closed the app). */
+    fun interruptedLastTime(context: Context): Boolean {
+        val f = File(context.filesDir, OCR_MARKER)
+        return f.exists().also { if (it) f.delete() }
+    }
+
+    private fun words(api: TessBaseAPI, img: Gray): List<OcrWord> {
+        api.setImage(img.bytes, img.w, img.h, 1, img.w)
         api.getUTF8Text() // runs recognition
         val out = ArrayList<OcrWord>()
         val it = api.resultIterator ?: return out
@@ -218,7 +245,7 @@ object StatementReader {
                 val r = it.getBoundingRect(TessBaseAPI.PageIteratorLevel.RIL_WORD)
                 out += OcrWord(t, r.left, r.top, r.right, r.bottom, it.isAtBeginningOf(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE))
             } while (it.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
-        } finally { it.delete() }
+        } finally { it.delete(); api.clear() }
         return out
     }
 }

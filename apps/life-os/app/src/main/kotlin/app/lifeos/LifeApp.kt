@@ -36,6 +36,7 @@ class LifeApp : Application(), androidx.work.Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        CrashLog.install(this)
         container = AppContainer(this)
         Notifier.createChannels(this)
         ReminderScheduler.ensurePeriodic(this)

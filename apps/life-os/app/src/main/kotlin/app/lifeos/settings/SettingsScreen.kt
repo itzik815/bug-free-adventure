@@ -157,6 +157,22 @@ fun SettingsScreen(back: () -> Unit, open: (String) -> Unit) {
                 OutlinedButton(onClick = { wipe = true }, modifier = Modifier.padding(top = 8.dp)) { Text("מחיקת כל הנתונים", color = MaterialTheme.colorScheme.error) }
             }
 
+            var crash by remember { mutableStateOf(app.lifeos.CrashLog.last(context)) }
+            crash?.let { text ->
+                SectionTitle("קריסה אחרונה")
+                LifeCard {
+                    Text("האפליקציה נסגרה בגלל שגיאה: ${text.lineSequence().firstOrNull().orEmpty().substringAfter("· ")}")
+                    Hint("אפשר לשלוח את פרטי השגיאה למי שמתחזק את האפליקציה. נשלחים רק פרטי השגיאה, בלי הנתונים שלך.")
+                    Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                        OutlinedButton(onClick = {
+                            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
+                                .putExtra(Intent.EXTRA_SUBJECT, "LIFE OS – פרטי קריסה").putExtra(Intent.EXTRA_TEXT, text), "שליחת פרטי השגיאה"))
+                        }) { Text("שליחת הפרטים") }
+                        OutlinedButton(onClick = { app.lifeos.CrashLog.clear(context); crash = null }) { Text("ניקוי") }
+                    }
+                }
+            }
+
             SectionTitle("אודות")
             LifeCard {
                 val info = remember { context.packageManager.getPackageInfo(context.packageName, 0) }
