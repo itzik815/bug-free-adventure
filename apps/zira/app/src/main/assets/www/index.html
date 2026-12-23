@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- Nothing leaves the phone except to the game's host. This also blocks the vision library's usage reports. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff4a1c">
+<title>זירה</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+<video id="cam" playsinline muted></video>
+<canvas id="gun"></canvas>
+
+<main id="home" class="screen">
+  <div class="poster">
+    <h1>זירה</h1>
+    <p>הבית הוא השדה. המצלמה היא הכוונת.</p>
+    <img id="hero" alt="">
+  </div>
+  <form id="who" class="side" autocomplete="off">
+    <label for="name">איך קוראים לך?</label>
+    <input id="name" maxlength="14" enterkeyhint="done" placeholder="השם שיופיע למשחק">
+    <button id="create" type="button" class="big app-only">פתיחת משחק</button>
+    <button id="toJoin" type="button" class="big second app-only">הצטרפות למשחק</button>
+    <button id="practice" type="button" class="plain app-only">אימון לבד</button>
+    <button id="webJoin" type="submit" class="big web-only">כניסה למשחק</button>
+    <p id="homeNote" class="note" role="alert"></p>
+  </form>
+</main>
+
+<section id="join" class="screen">
+  <header><button class="back" data-back aria-label="חזרה"></button><h2>הצטרפות למשחק</h2></header>
+  <div class="two">
+    <div><h3>משחקים ברשת שלך</h3><div id="found" class="list"></div><p id="searching" class="note">מחפשים… ודאו שכל הטלפונים על אותו Wi-Fi או על הנקודה החמה של המארח.</p></div>
+    <form id="codeForm"><label for="code">לא מופיע? הקלידו את הקוד שמוצג אצל המארח</label><input id="code" inputmode="decimal" dir="ltr" maxlength="15" autocomplete="off"><button class="big">הצטרפות</button><p id="joinNote" class="note" role="alert"></p></form>
+  </div>
+</section>
+
+<section id="lobby" class="screen">
+  <header><button class="back" data-back aria-label="יציאה"></button><h2 id="lobbyTitle">ממתינים לשחקנים</h2><button id="start" class="big">מתחילים</button></header>
+  <div class="two">
+    <div class="players"><div id="players" class="list"></div><p id="lobbyNote" class="note" role="alert"></p></div>
+    <div class="setup">
+      <div id="invite"><div id="qr"></div><div><b>אייפון או טלפון בלי האפליקציה</b><p>סורקים, ובאזהרת האבטחה בוחרים להמשיך לאתר.</p><b>קוד לאפליקציה: <bdi id="inviteCode"></bdi></b></div></div>
+      <div id="arsenal" role="radiogroup" aria-label="נשק"></div>
+      <div id="cfg"></div>
+    </div>
+  </div>
+</section>
+
+<section id="scan" class="screen">
+  <header><button class="back" data-back aria-label="חזרה"></button><h2 id="scanTitle"></h2></header>
+  <div id="frame"></div>
+  <footer><p id="scanNote"></p><button id="snap" class="big">סריקה</button></footer>
+</section>
+
+<section id="hud" class="screen" dir="ltr">
+  <div id="hurt"></div><div id="scope"></div>
+  <button id="menu" aria-label="תפריט"><i></i><i></i></button><time id="clock"></time><div id="score"></div>
+  <div id="hp"><b></b><span><i></i></span></div>
+  <div id="ammo"><b></b><span id="ticks"></span></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div>
+  <div id="marks"></div>
+  <p id="tip" dir="rtl"></p><div id="feed" dir="rtl"></div>
+  <button id="aim" class="round">כוונת</button><button id="fire" class="round">אש</button><button id="reload" class="round small">טעינה</button><button id="swap" class="round small">נשק</button>
+  <div id="big" dir="rtl"><b></b><p></p></div>
+  <div id="pause" dir="rtl"><div><h2>תפריט</h2><button id="resume" class="big">חזרה למשחק</button><button id="sound" class="big second"></button><button id="finish" class="big second">סיום לכולם</button><button id="quit" class="plain">יציאה מהמשחק</button></div></div>
+</section>
+
+<section id="end" class="screen">
+  <header><h2 id="winner"></h2><button id="again" class="big">משחק נוסף</button><button id="endQuit" class="plain">יציאה</button></header>
+  <div id="table" class="list"></div>
+</section>
+
+<div id="wait" role="status"><b></b><span><i></i></span><p></p><button class="big" id="waitBtn"></button></div>
+<div id="rotate"><b>סובבו את הטלפון לרוחב</b><p>אם המסך לא מסתובב, בטלו את נעילת הסיבוב.</p></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
