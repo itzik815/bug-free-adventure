@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">MY VIBE</string>
+    <string name="widget_description">האווירה של הרגע: מזג האוויר, משפט ושיר</string>
+    <string name="open_song">לפתוח את השיר %1$s של %2$s</string>
+</resources>

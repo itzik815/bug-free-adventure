@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitXY" />
+
+    <!-- Invisible: only make the song line at the bottom tappable. The tall one covers the glass button of large widgets. -->
+    <FrameLayout
+        android:id="@+id/widget_song"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="24dp"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/widget_song_tall"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="24dp"
+        android:visibility="gone" />
+</FrameLayout>
