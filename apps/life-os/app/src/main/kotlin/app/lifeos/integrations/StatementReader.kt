@@ -3,15 +3,13 @@ package app.lifeos.integrations
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.ColorMatrix
-import android.graphics.ColorMatrixColorFilter
-import android.graphics.Paint
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import app.lifeos.ai.ClaudeDirect
+import app.lifeos.domain.OcrLayout
+import app.lifeos.domain.OcrWord
 import app.lifeos.domain.Statement
 import app.lifeos.domain.StatementResult
 import app.lifeos.domain.Xlsx
@@ -41,6 +39,29 @@ object StatementReader {
         val bytes = context.contentResolver.openInputStream(uri)?.use { Xlsx.readCapped(it, MAX_BYTES + 1) } ?: throw StatementError("לא הצלחתי לפתוח את הקובץ")
         if (bytes.size > MAX_BYTES) throw StatementError("הקובץ גדול מדי (מעל 30MB)")
         fromBytes(context, bytes, mime, claudeKey, progress)
+    }
+
+    /**
+     * Several files at once (e.g. six screenshots of one statement). Images are read together so rows repeated
+     * where screenshots overlap are counted once; other files are read one by one and their rows joined.
+     */
+    suspend fun readAll(context: Context, uris: List<Uri>, claudeKey: String?, progress: (String) -> Unit = {}): StatementResult = withContext(Dispatchers.IO) {
+        if (uris.size == 1) return@withContext read(context, uris[0], claudeKey, progress)
+        val files = uris.map { u ->
+            val b = context.contentResolver.openInputStream(u)?.use { Xlsx.readCapped(it, MAX_BYTES + 1) } ?: throw StatementError("לא הצלחתי לפתוח את אחד הקבצים")
+            if (b.size > MAX_BYTES) throw StatementError("אחד הקבצים גדול מדי (מעל 30MB)")
+            b to context.contentResolver.getType(u).orEmpty()
+        }
+        if (files.size > 12) throw StatementError("אפשר עד 12 קבצים בפעם אחת")
+        if (files.all { (b, m) -> m.startsWith("image/") || isImage(b) }) {
+            val bmps = files.mapNotNull { decode(it.first) }
+            if (claudeKey != null) { progress("Claude קורא ${bmps.size} תמונות…"); return@withContext claude(claudeKey, bmps.map(::jpeg), null) }
+            val texts = bmps.mapIndexed { i, bmp -> progress("קורא תמונה ${i + 1} מתוך ${bmps.size}…"); ocr(context, listOf(bmp)) }
+            return@withContext Statement.fromText(texts.joinToString("\n"), "${bmps.size} צילומים") ?: throw notFound()
+        }
+        val parts = files.mapIndexed { i, (b, m) -> progress("קורא קובץ ${i + 1} מתוך ${files.size}…"); fromBytes(context, b, m, claudeKey) {} }
+        val seen = HashSet<Triple<java.time.LocalDate?, Long, Boolean>>()
+        StatementResult(parts.flatMap { it.lines }.filter { seen.add(Triple(it.date, it.agorot, it.income)) }, source = "${files.size} קבצים")
     }
 
     suspend fun fromBitmap(context: Context, bmp: Bitmap, claudeKey: String?, progress: (String) -> Unit = {}): StatementResult = withContext(Dispatchers.IO) {
@@ -133,10 +154,21 @@ object StatementReader {
         } catch (e: Exception) { emptyList() } finally { f.delete() }
     }
 
-    private fun gray(src: Bitmap): Bitmap {
-        val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
-        Canvas(out).drawBitmap(src, 0f, 0f, Paint().apply { colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) }) })
-        return out
+    /**
+     * Ready for OCR: each pixel takes its darkest colour channel, so red and green digits turn as dark as black
+     * text, and small screenshots are enlarged (Tesseract reads digits poorly below ~30px line height).
+     */
+    private fun prepare(src: Bitmap): Bitmap {
+        val scale = if (maxOf(src.width, src.height) < 2600) 2f else 1f
+        val w = (src.width * scale).toInt(); val h = (src.height * scale).toInt()
+        val scaled = if (scale != 1f) Bitmap.createScaledBitmap(src, w, h, true) else src
+        val px = IntArray(w * h); scaled.getPixels(px, 0, w, 0, 0, w, h)
+        for (k in px.indices) {
+            val c = px[k]; val m = minOf((c shr 16) and 0xFF, (c shr 8) and 0xFF, c and 0xFF)
+            px[k] = (0xFF shl 24) or (m shl 16) or (m shl 8) or m
+        }
+        if (scaled !== src) scaled.recycle()
+        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
     }
 
     // ---------- OCR ----------
@@ -152,15 +184,41 @@ object StatementReader {
 
     @Synchronized
     private fun ocr(context: Context, pages: List<Bitmap>): String {
-        val api = TessBaseAPI()
+        val dir = tessDir(context).absolutePath
+        val eng = TessBaseAPI(); val heb = TessBaseAPI()
         try {
-            if (!api.init(tessDir(context).absolutePath, "heb+eng")) throw StatementError("מנוע זיהוי הטקסט לא נטען")
-            // One block of text, so each table row stays on one line (date, description and amounts together).
-            api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_SINGLE_BLOCK)
-            api.setVariable("preserve_interword_spaces", "1")
-            return pages.joinToString("\n") { p -> api.setImage(gray(p)); api.getUTF8Text().orEmpty() }
+            if (!eng.init(dir, "eng") || !heb.init(dir, "heb")) throw StatementError("מנוע זיהוי הטקסט לא נטען")
+            for (api in listOf(eng, heb)) {
+                // One block of text, so each table row stays on one line (date, description and amounts together).
+                api.setPageSegMode(TessBaseAPI.PageSegMode.PSM_SINGLE_BLOCK)
+                api.setVariable("preserve_interword_spaces", "1")
+            }
+            return pages.joinToString("\n") { p ->
+                val img = prepare(p)
+                try {
+                    // Numbers from the English pass, Hebrew descriptions from the Hebrew pass (see OcrLayout).
+                    val merged = OcrLayout.merge(words(eng, img), words(heb, img))
+                    merged.ifBlank { heb.setImage(img); heb.getUTF8Text().orEmpty() }
+                } finally { img.recycle() }
+            }
         } finally {
-            api.recycle()
+            eng.recycle(); heb.recycle()
         }
+    }
+
+    private fun words(api: TessBaseAPI, img: Bitmap): List<OcrWord> {
+        api.setImage(img)
+        api.getUTF8Text() // runs recognition
+        val out = ArrayList<OcrWord>()
+        val it = api.resultIterator ?: return out
+        try {
+            it.begin()
+            do {
+                val t = it.getUTF8Text(TessBaseAPI.PageIteratorLevel.RIL_WORD) ?: continue
+                val r = it.getBoundingRect(TessBaseAPI.PageIteratorLevel.RIL_WORD)
+                out += OcrWord(t, r.left, r.top, r.right, r.bottom, it.isAtBeginningOf(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE))
+            } while (it.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
+        } finally { it.delete() }
+        return out
     }
 }

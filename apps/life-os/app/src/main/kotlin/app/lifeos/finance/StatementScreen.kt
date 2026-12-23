@@ -55,8 +55,10 @@ import java.time.LocalDate
 
 /** A statement shared into LIFE OS from another app ("שיתוף ← LIFE OS"), waiting in the cache folder. */
 object SharedStatement {
-    const val FILE_NAME = "shared-statement.bin"
+    const val FILE_PREFIX = "shared-statement-"
     const val EXTRA = "shared_statement"
+    fun files(context: android.content.Context): List<File> =
+        File(context.cacheDir, "exports").listFiles { f -> f.name.startsWith(FILE_PREFIX) }.orEmpty().sortedBy { it.name }
     val pending = kotlinx.coroutines.flow.MutableStateFlow(false)
 }
 
@@ -85,8 +87,8 @@ fun StatementScreen(back: () -> Unit) {
         }.getOrNull()
         busy = null
     }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-        if (uri != null) run { key -> StatementReader.read(context, uri, key) { busy = it } }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris: List<Uri> ->
+        if (uris.isNotEmpty()) run { key -> StatementReader.readAll(context, uris, key) { busy = it } }
     }
     val photoFile = remember { File(context.cacheDir, "exports/statement-photo.jpg") }
     val photoUri = remember { photoFile.parentFile?.mkdirs(); FileProvider.getUriForFile(context, context.packageName + ".files", photoFile) }
@@ -98,8 +100,10 @@ fun StatementScreen(back: () -> Unit) {
     LaunchedEffect(shared) {
         if (shared) {
             SharedStatement.pending.value = false
-            val f = File(context.cacheDir, "exports/${SharedStatement.FILE_NAME}")
-            if (f.exists()) run { key -> try { StatementReader.read(context, Uri.fromFile(f), key) { busy = it } } finally { f.delete() } }
+            val fs = SharedStatement.files(context)
+            if (fs.isNotEmpty()) run { key ->
+                try { StatementReader.readAll(context, fs.map(Uri::fromFile), key) { busy = it } } finally { fs.forEach { it.delete() } }
+            }
         }
     }
 
@@ -108,12 +112,12 @@ fun StatementScreen(back: () -> Unit) {
             LifeCard {
                 Text("מה היה החודש?", style = MaterialTheme.typography.titleMedium)
                 Hint("מעלים את הפירוט החודשי של הבנק או של כרטיס האשראי, ומקבלים כמה נכנס, כמה יצא ועל מה.")
-                Hint("הכי מדויק: קובץ אקסל או CSV מאתר הבנק (\"ייצוא לאקסל\"). אפשר גם PDF, צילום מסך או צילום של הדף.")
+                Hint("הכי מדויק: קובץ אקסל או CSV מאתר הבנק (\"ייצוא לאקסל\"). אפשר גם PDF, צילום של הדף או כמה צילומי מסך יחד.")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
                     Button(onClick = {
                         pick.launch(arrayOf("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel",
                             "text/csv", "text/comma-separated-values", "text/plain", "text/html", "application/pdf", "image/*", "application/octet-stream"))
-                    }, enabled = busy == null) { Text("בחירת קובץ") }
+                    }, enabled = busy == null) { Text("בחירת קבצים") }
                     OutlinedButton(onClick = { camera.launch(photoUri) }, enabled = busy == null) { Text("צילום הדף") }
                 }
                 if (hasKey) SwitchRow("קריאה עם Claude (לתמונות ו־PDF)", useClaude, { useClaude = it },
@@ -136,7 +140,9 @@ fun StatementScreen(back: () -> Unit) {
                         c.changed()
                         saved = "נשמרו $added תנועות בכספים." + if (skipped > 0) " $skipped כבר היו ודולגו." else ""
                     }
-                }, enabled = saved == null && r.lines.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("שמירה בכספים (${r.lines.size} תנועות)") }
+                }, enabled = saved == null && r.lines.any { !it.internal }, modifier = Modifier.fillMaxWidth()) {
+                    Text("שמירה בכספים (${r.lines.count { !it.internal }} תנועות)")
+                }
                 saved?.let { Hint(it) }
             }
         }
@@ -150,6 +156,7 @@ private suspend fun save(c: app.lifeos.AppContainer, r: StatementResult): Pair<I
         .map { Triple(it.date, it.amount, it.kind) }.toMutableList()
     var added = 0; var skipped = 0
     for (l in r.lines) {
+        if (l.internal) continue // money between the user's own accounts is not income or spending
         val kind = if (l.income) TxKind.INCOME else TxKind.EXPENSE
         val day = l.date?.toEpochDay() ?: fallback
         val key = Triple(day, l.agorot, kind)
@@ -164,7 +171,13 @@ private suspend fun save(c: app.lifeos.AppContainer, r: StatementResult): Pair<I
 @Composable
 private fun Results(r: StatementResult, onChange: (StatementResult) -> Unit) {
     val x = LocalExtra.current
-    SectionTitle(r.month?.let { "סיכום ${Fmt.month(it)}" } ?: "סיכום")
+    val multi = r.months.size > 1
+    val first = r.firstDate; val last = r.lastDate
+    SectionTitle(when {
+        multi && first != null && last != null -> "סיכום ${Fmt.short(first)} – ${Fmt.short(last)}"
+        r.month != null -> "סיכום ${Fmt.month(r.month!!)}"
+        else -> "סיכום"
+    })
     LifeCard {
         Row(Modifier.fillMaxWidth()) {
             Stat("הכנסות", Money.format(r.income), Modifier.weight(1f), x.income)
@@ -172,13 +185,37 @@ private fun Results(r: StatementResult, onChange: (StatementResult) -> Unit) {
             Stat("נשאר", Money.format(r.net), Modifier.weight(1f), if (r.net >= 0) x.income else x.expense)
         }
         Hint("${r.lines.size} תנועות · נקרא מ${r.source}")
-        val checks = buildList {
-            r.reportedIncome?.let { if (kotlin.math.abs(it - r.income) > 100) add("בדף כתוב סה״כ זכות ${ltr(Money.format(it))}") }
-            r.reportedExpenses?.let { if (kotlin.math.abs(it - r.expenses) > 100) add("בדף כתוב סה״כ חובה ${ltr(Money.format(it))}") }
-        }
+        if (r.internalIn + r.internalOut > 0) Hint("לא נספרו: העברות לחיסכון ${ltr(Money.format(r.internalOut))}, משיכות מחיסכון ${ltr(Money.format(r.internalIn))}. " +
+            "זה כסף שעובר בין החשבונות שלך, לא הכנסה ולא הוצאה.")
+        val checks = if (r.matchesReported()) emptyList() else listOfNotNull(
+            r.reportedIncome?.let { "בדף כתוב סה״כ זכות ${ltr(Money.format(it))}" },
+            r.reportedExpenses?.let { "בדף כתוב סה״כ חובה ${ltr(Money.format(it))}" },
+        )
         if (checks.isNotEmpty()) Text(checks.joinToString(" · ") + ". כנראה חלק מהשורות לא נקראו, כדאי לבדוק את הרשימה.",
             color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
         else if (r.reportedIncome != null || r.reportedExpenses != null) Hint("תואם לסיכום שמודפס בדף ✓")
+    }
+
+    if (multi) {
+        SectionTitle("לפי חודשים")
+        LifeCard {
+            Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+                Text("חודש", Modifier.weight(1.3f), style = MaterialTheme.typography.labelMedium)
+                Text("נכנס", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium)
+                Text("יצא", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium)
+                Text("נשאר", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium)
+            }
+            r.months.forEach { m ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                    Text(Fmt.month(m.month), Modifier.weight(1.3f))
+                    Text(ltr(Money.format(m.income)), Modifier.weight(1f), color = x.income)
+                    Text(ltr(Money.format(m.expenses)), Modifier.weight(1f), color = x.expense)
+                    Text(ltr(Money.format(m.net)), Modifier.weight(1f), color = if (m.net >= 0) x.income else x.expense)
+                }
+            }
+            if (first != null && first.dayOfMonth > 1 || last != null && last.dayOfMonth < last.lengthOfMonth())
+                Hint("החודש הראשון והאחרון חלקיים: הדף מתחיל ב־${first?.let(Fmt::short)} ונגמר ב־${last?.let(Fmt::short)}.")
+        }
     }
 
     if (r.expectedNext.isNotEmpty()) {
@@ -207,14 +244,21 @@ private fun Results(r: StatementResult, onChange: (StatementResult) -> Unit) {
     }
 
     SectionTitle("התנועות")
-    Hint("טעות בכיוון? לחיצה על שורה מחליפה בין הכנסה להוצאה. ✕ מוחק שורה.")
+    Hint("לחיצה על שורה מחליפה: הוצאה ← הכנסה ← העברה בין החשבונות שלך (לא נספרת). ✕ מוחק שורה.")
     LifeCard {
         r.lines.forEachIndexed { i, l ->
             LineRow(l, onToggle = {
-                onChange(r.copy(lines = r.lines.toMutableList().also { it[i] = StatementLine(l.date, l.description, l.agorot, !l.income) }))
+                onChange(r.copy(lines = r.lines.toMutableList().also { it[i] = next(l) }))
             }, onRemove = { onChange(r.copy(lines = r.lines.filterIndexed { j, _ -> j != i })) })
         }
     }
+}
+
+/** Tap cycle: expense → income → own-account transfer → expense. */
+private fun next(l: StatementLine): StatementLine = when {
+    l.internal -> StatementLine(l.date, l.description, l.agorot, income = false, internal = false)
+    l.income -> l.copy(internal = true)
+    else -> StatementLine(l.date, l.description, l.agorot, income = true, internal = false)
 }
 
 @Composable
@@ -223,10 +267,11 @@ private fun LineRow(l: StatementLine, onToggle: () -> Unit, onRemove: () -> Unit
     Row(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(l.description, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
-            Text(listOfNotNull(l.date?.let(Fmt::short), l.category).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+            Text(listOfNotNull(l.date?.let(Fmt::short), if (l.internal) "בין החשבונות שלך" else l.category).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Text(ltr((if (l.income) "+" else "−") + Money.format(l.agorot)), color = if (l.income) x.income else x.expense)
+        Text(ltr((if (l.income) "+" else "−") + Money.format(l.agorot)),
+            color = if (l.internal) MaterialTheme.colorScheme.onSurfaceVariant else if (l.income) x.income else x.expense)
         IconButton(onClick = onRemove) { Icon(Icons.Default.Close, contentDescription = "מחיקת השורה") }
     }
 }

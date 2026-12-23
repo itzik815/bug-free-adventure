@@ -1,0 +1,2 @@
+app-page.png: invented statement (fake names and amounts) drawn in a phone bank app's layout.
+app-page-eng.tsv / app-page-heb.tsv: Tesseract 5 word boxes for it (eng / heb, PSM 6, darkest-channel + 2x).

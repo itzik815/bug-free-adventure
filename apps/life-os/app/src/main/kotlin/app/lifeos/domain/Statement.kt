@@ -10,7 +10,12 @@ data class StatementLine(
     val agorot: Long,
     val income: Boolean,
     val category: String = if (income) Statement.incomeCategory(description) else Assistant.categoryOf(description),
+    /** Money moved between the user's own accounts (savings deposit / withdrawal): neither income nor expense. */
+    val internal: Boolean = Statement.isInternal(description),
 )
+
+/** Income and expenses of one calendar month inside a longer statement. */
+data class MonthTotals(val month: YearMonth, val income: Long, val expenses: Long) { val net get() = income - expenses }
 
 data class StatementResult(
     val lines: List<StatementLine>,
@@ -19,16 +24,35 @@ data class StatementResult(
     val reportedExpenses: Long? = null,
     val source: String = "",
 ) {
-    val income get() = lines.filter { it.income }.sumOf { it.agorot }
-    val expenses get() = lines.filter { !it.income }.sumOf { it.agorot }
+    private val counted get() = lines.filter { !it.internal }
+    val income get() = counted.filter { it.income }.sumOf { it.agorot }
+    val expenses get() = counted.filter { !it.income }.sumOf { it.agorot }
+    /** Savings deposits and withdrawals, shown apart and left out of the totals. */
+    val internalIn get() = lines.filter { it.internal && it.income }.sumOf { it.agorot }
+    val internalOut get() = lines.filter { it.internal && !it.income }.sumOf { it.agorot }
+    /**
+     * Whether the totals printed on the statement agree with the lines read (within ₪1). A card statement's
+     * "סה״כ לחיוב" is after refunds, so it may match expenses minus income instead.
+     */
+    fun matchesReported(): Boolean {
+        fun near(a: Long, b: Long) = kotlin.math.abs(a - b) <= 100
+        val inOk = reportedIncome?.let { near(it, income) } ?: true
+        val outOk = reportedExpenses?.let { near(it, expenses) || near(it, expenses - income) } ?: true
+        return inOk && outOk
+    }
+    val firstDate get() = lines.mapNotNull { it.date }.minOrNull()
+    val lastDate get() = lines.mapNotNull { it.date }.maxOrNull()
+    /** One entry per calendar month, oldest first; more than one means a statement covering several months. */
+    val months: List<MonthTotals> get() = counted.filter { it.date != null }.groupBy { YearMonth.from(it.date!!) }.toSortedMap()
+        .map { (m, ls) -> MonthTotals(m, ls.filter { it.income }.sumOf { it.agorot }, ls.filter { !it.income }.sumOf { it.agorot }) }
     val net get() = income - expenses
     /** The month most lines belong to. */
     val month: YearMonth? get() = lines.mapNotNull { it.date?.let(YearMonth::from) }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
     val byCategory: List<Pair<String, Long>> get() =
-        lines.filter { !it.income }.groupBy { it.category }.map { (k, v) -> k to v.sumOf { it.agorot } }.sortedByDescending { it.second }
+        counted.filter { !it.income }.groupBy { it.category }.map { (k, v) -> k to v.sumOf { it.agorot } }.sortedByDescending { it.second }
 
     /** Fixed movements that will most likely repeat next month: salary, standing orders, bills, subscriptions. */
-    val expectedNext: List<StatementLine> get() = lines.filter { Statement.RECURRING.containsMatchIn(it.description) }
+    val expectedNext: List<StatementLine> get() = counted.filter { Statement.RECURRING.containsMatchIn(it.description) }
     val expectedIncome get() = expectedNext.filter { it.income }.sumOf { it.agorot }
     val expectedExpenses get() = expectedNext.filter { !it.income }.sumOf { it.agorot }
 }
@@ -41,6 +65,10 @@ object Statement {
     internal val RECURRING = Regex("""הוראת קבע|הו"ק|הו״ק|משכורת|שכר עבודה|ביטוח|משכנתא|הלוואה|ארנונה|חברת החשמל|חשמל|תאגיד מים|מי |גז|פרטנר|סלקום|פלאפון|הוט|HOT|yes|בזק|ועד בית|שכר דירה|שכירות|קצבה|ביטוח לאומי|קופת חולים|מכבי|כללית|מאוחדת|לאומית|נטפליקס|netflix|spotify|ספוטיפיי|גן |חוג|שכר לימוד|מנוי""", RegexOption.IGNORE_CASE)
 
     private val INCOME_HINT = Regex("""משכורת|שכר|זיכוי|הפקדה|העברה מ|העברה נכנסת|החזר|ביטוח לאומי|קצבה|מענק|ריבית זכות|דיבידנד|bit מ|ביט מ|פייבוקס מ|קבלה מ""", RegexOption.IGNORE_CASE)
+
+    // "נטו חסכון" is a supermarket, so the word alone is not enough.
+    private val INTERNAL = Regex("""(?:ל|מ|הפקדה ל|משיכה מ|העברה ל|העברה מ)(?:חיסכון|חסכון|פיקדון|פקדון)|פק"ם|פיקדון|פקדון|חיסכון חודשי|קופת חיסכון""")
+    fun isInternal(d: String) = INTERNAL.containsMatchIn(d)
 
     fun incomeCategory(d: String): String = when {
         Regex("משכורת|שכר").containsMatchIn(d) -> "משכורת"
@@ -209,7 +237,7 @@ object Statement {
         for (line0 in text.lines()) {
             val line = clean(line0)
             if (line.isEmpty()) continue
-            val amounts = MONEY_IN_TEXT.findAll(line).mapNotNull { amount(it.value) }.toList()
+            val amounts = MONEY_IN_TEXT.findAll(line.replace(DATE, " ")).mapNotNull { amount(it.value) }.toList()
             if (TOTAL.containsMatchIn(line) && amounts.isNotEmpty()) {
                 if (TOTAL_IN.containsMatchIn(line)) repIn = kotlin.math.abs(amounts.first())
                 else if (TOTAL_OUT.containsMatchIn(line)) repOut = kotlin.math.abs(amounts.first())
@@ -221,10 +249,14 @@ object Statement {
                 // Not a movement, but its balance is the starting point for the next line.
                 raws += Raw(d ?: LocalDate.MIN, "", listOf(amounts.last(), amounts.last()), balanceOnly = true); continue
             }
-            if (d == null) continue
+            // A row whose date OCR mangled still has its amount and balance: it belongs to the date above it.
+            val prev = raws.lastOrNull { !it.balanceOnly && it.date != LocalDate.MIN }
+            val day = d ?: prev?.date?.takeIf { amounts.size >= 2 } ?: continue
             val desc = line.replace(DATE, " ").replace(MONEY_IN_TEXT, " ").replace(Regex("""\b\d{4,}\b"""), " ")
                 .replace(Regex("""[|_~=*•]+"""), " ").replace(Regex("\\s+"), " ").trim().take(60)
-            raws += Raw(d, desc, amounts)
+            // Overlapping screenshots repeat rows; the running balance makes a repeat certain.
+            if (amounts.size >= 2 && raws.any { !it.balanceOnly && it.date == day && it.amounts == amounts }) continue
+            raws += Raw(day, desc, amounts)
         }
         if (raws.none { !it.balanceOnly }) return null
 
@@ -244,7 +276,16 @@ object Statement {
             }
             val idx = raws.indices.toList()
             val (okA, mA) = score(idx); val (okB, mB) = score(idx.reversed())
-            val m = if (okA >= okB) mA else mB
+            val m = HashMap(if (okA >= okB) mA else mB)
+            // Rows where only the balance was read: the amount is the change from the row before.
+            val order = if (okA >= okB) idx else idx.reversed()
+            for (k in 1 until order.size) {
+                val cur = raws[order[k]]; val prev = raws[order[k - 1]]
+                if (cur.balanceOnly || cur.amounts.size < 2 || cur.amounts.first() != 0L || prev.amounts.size < 2) continue
+                val delta = cur.amounts.last() - prev.amounts.last()
+                if (delta == 0L) continue
+                raws[order[k]] = cur.copy(amounts = listOf(kotlin.math.abs(delta), cur.amounts.last())); m[order[k]] = delta > 0
+            }
             raws.indices.map { m[it] }
         } else raws.map { null }
 

@@ -104,12 +104,13 @@ class StatementTest {
     }
 
     /** OCR of a card statement where one date was misread: the shortfall must be visible against the printed total. */
-    @Test fun cardOcrFlagsMissingLine() {
+    @Test fun cardOcrRecoversLineWithLostDate() {
         val r = Statement.fromText(res("card-ocr.txt"))!!
         assertEquals(85120L, r.reportedExpenses)
-        assertEquals(67120L, r.expenses)                   // 412.30 + 156 + 48 + 54.90; the "סונול" line lost its date
+        assertEquals(97120L, r.expenses)                   // 412.30 + 156 + 48 + 300 (date lost, taken from the row above) + 54.90
         assertEquals(12000L, r.income)                     // "זיכוי"
-        assertTrue(kotlin.math.abs(r.reportedExpenses!! - r.expenses) > 100)
+        assertTrue(r.matchesReported())                    // the card's total is after the refund
+        assertTrue(!r.copy(lines = r.lines.drop(1)).matchesReported())
     }
 
     @Test fun notAStatement() {

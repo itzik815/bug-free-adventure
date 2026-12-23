@@ -56,7 +56,7 @@ class AppLaunchTest {
         rule.onAllNodesWithText("כספים")[0].performClick(); rule.waitForIdle()
         rule.onNodeWithText("ייבוא דף חשבון").performClick(); rule.waitForIdle()
         assertEquals(1, rule.onAllNodesWithText("מה היה החודש?").fetchSemanticsNodes().size)
-        rule.onNodeWithText("בחירת קובץ").assertExists()
+        rule.onNodeWithText("בחירת קבצים").assertExists()
         rule.activity.onBackPressedDispatcher.onBackPressed(); rule.waitForIdle()
         rule.onAllNodesWithText("בית")[0].performClick(); rule.waitForIdle()
         val more = listOf("העוזר", "העסק", "יעדים", "קניות וסידורים", "מסמכים", "תזכורות", "סיכומים",
