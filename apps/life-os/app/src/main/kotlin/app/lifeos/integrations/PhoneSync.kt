@@ -46,8 +46,15 @@ object PhoneCalendarSync {
     fun disable(c: Context) = prefs(c).edit().putBoolean("enabled", false).apply()
 
     /** Phone-calendar event ids that LIFE OS itself wrote (hidden from the "phone events" overlay so nothing shows twice). */
-    fun exportedIds(c: Context): Set<Long> =
-        prefs(c).all.keys.filter { it.startsWith("e") }.mapNotNull { prefs(c).getLong(it, -1).takeIf { v -> v > 0 } }.toSet()
+    fun exportedIds(c: Context): Set<Long> = written(prefs(c).all).values.toSet()
+
+    /**
+     * "e<LIFE OS event id>" → phone calendar event id. Only "e" + digits with a number value: other settings in
+     * the same file ("enabled") also start with "e", and reading one as a number crashed the app (1.4.0–1.5.2).
+     */
+    internal fun written(all: Map<String, *>): Map<String, Long> =
+        all.entries.mapNotNull { (k, v) -> if (EVENT_KEY.matches(k) && v is Long && v > 0) k to v else null }.toMap()
+    private val EVENT_KEY = Regex("""e\d+""")
 
     suspend fun writableCalendars(c: Context): List<WritableCalendar> = withContext(Dispatchers.IO) {
         if (!hasPermission(c)) return@withContext emptyList()
@@ -96,10 +103,11 @@ object PhoneCalendarSync {
             val edit = p.edit()
             var n = 0
             val keep = HashSet<String>()
+            val stored = written(p.all)
             for (e in events) {
                 val key = "e${e.id}"; keep += key
                 val v = values(e, cal)
-                val existing = p.getLong(key, -1)
+                val existing = stored[key] ?: -1L
                 val updated = existing > 0 && runCatching {
                     cr.update(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, existing), v, null, null) > 0
                 }.getOrDefault(false)
@@ -109,8 +117,7 @@ object PhoneCalendarSync {
                 }
             }
             // Events deleted in LIFE OS (or older than the window) are removed from the phone calendar.
-            for (key in p.all.keys.filter { it.startsWith("e") && it !in keep }) {
-                val id = p.getLong(key, -1)
+            for ((key, id) in stored.filterKeys { it !in keep }) {
                 val stillExists = key.drop(1).toLongOrNull()?.let { db.events().get(it) } != null
                 if (!stillExists && id > 0) runCatching { cr.delete(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, id), null, null) }
                 edit.remove(key)
