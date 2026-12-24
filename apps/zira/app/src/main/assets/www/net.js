@@ -34,7 +34,7 @@ export function join(code, who) {
   return false;
 }
 
-function begin(who, place) { close(); name = who; where = place; lostAt = performance.now(); }
+function begin(who, place) { close(); name = who; where = place; heardAt = lostAt = performance.now(); }
 
 function open() {
   heardAt = performance.now();

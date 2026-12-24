@@ -1,0 +1,8 @@
+All of these are CC0 (public domain). Thank you to their makers.
+Pistol, bolt-action rifle, leather and linen: Poly Haven (polyhaven.com)
+M4A1 rifle: opengameart.org/content/m4a1-assault-rifle
+Arms and skeleton: opengameart.org/content/fps-arms-rigged-only
+Gunshots (AR-15, Walther PPQ, Mosin Nagant): The Free Firearm Sound Library, by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
+Reload sounds: opengameart.org/content/gun-reload-sounds and /handgun-reload-sound-effect
+
+Code: three.js (MIT), MediaPipe (Apache 2.0), qrcode-generator (MIT). Font: Rubik (OFL). Licences are in vendor/.

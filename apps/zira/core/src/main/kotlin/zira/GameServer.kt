@@ -194,6 +194,8 @@ class GameServer(
             "css" -> "text/css; charset=utf-8"
             "wasm" -> "application/wasm"
             "woff2" -> "font/woff2"
+            "glb" -> "model/gltf-binary"
+            "mp3" -> "audio/mpeg"
             "svg" -> "image/svg+xml"
             "txt" -> "text/plain; charset=utf-8"
             else -> "application/octet-stream"

@@ -9,7 +9,8 @@ button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 #cam,#gun{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
-#cam{transition:transform .12s;background:#000}
+#cam{background:#000;transition:filter .5s}
+#cam.weak{filter:saturate(.25) contrast(1.15)}
 #gun{pointer-events:none}
 [data-screen=scan] #cam,[data-screen=hud] #cam,[data-screen=hud] #gun{visibility:visible}
 .screen{position:fixed;inset:0;display:none;padding:12px var(--r) var(--b) var(--l)}
@@ -31,7 +32,8 @@ h2{font-size:26px;font-weight:800;line-height:1.1}h3{font-size:16px;font-weight:
 .poster{flex:1.35;position:relative;display:flex;flex-direction:column;justify-content:flex-start}
 .poster h1{font-size:min(34vh,150px);font-weight:900;line-height:.8;padding-top:.08em}
 .poster p{font-size:18px;font-weight:600;margin-top:14px}
-#hero{position:absolute;bottom:-4%;inset-inline-start:-2%;width:104%;max-height:58%;object-fit:contain}
+#hero{position:absolute;bottom:-4%;inset-inline-start:-2%;width:104%;max-height:62%;object-fit:contain;opacity:0;transition:opacity .4s}
+#hero.on{opacity:1}
 .side{flex:1;max-width:340px;display:flex;flex-direction:column;gap:9px;justify-content:center}
 
 header{display:flex;align-items:center;gap:12px;min-height:48px}
@@ -106,6 +108,7 @@ header h2{flex:1}
 #marks b.head{color:#ffd23c;font-size:32px}
 #marks b::before{content:'';position:absolute;}
 @keyframes mark{from{top:-22px;opacity:1}60%{opacity:1}to{top:-74px;opacity:0}}
+#glare{inset:0;pointer-events:none;opacity:0;transition:opacity .09s;mix-blend-mode:screen;background:radial-gradient(ellipse at 52% 55%,#ffd9a0 0,#ff9a3c88 30%,#ff7a1c22 75%)}
 #hurt{inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#d0101000 35%,#d01010dd 100%)}
 #scope{inset:0;display:none;pointer-events:none;background:linear-gradient(#000,#000) center/1.5px 86vh no-repeat,linear-gradient(#000,#000) center/86vh 1.5px no-repeat,radial-gradient(circle at center,#0000 42.6vh,#000 43vh)}
 #scope.on{display:block}

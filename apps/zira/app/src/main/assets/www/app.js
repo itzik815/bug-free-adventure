@@ -11,7 +11,7 @@ const now = () => performance.now();
 const store = { get(k) { try { return localStorage[k]; } catch { return undefined; } }, set(k, v) { try { localStorage[k] = v; } catch { /* private mode */ } } };
 
 document.body.classList.add(net.inApp ? 'app' : 'web');
-const gun = createView($('gun'));
+const gun = createView($('gun'), $('cam'));
 
 let screen = 'home', me = null, isHost = false, S = null, stateAt = 0, invite = null, practice = false, muted = false, note = '';
 let wake = null;
@@ -21,7 +21,7 @@ function go(s) {
   document.body.dataset.screen = s;
   gun.show(s === 'hud');
   if (s === 'hud' || s === 'scan') vision.start(); else vision.stop();
-  if (s === 'scan') zoom(1);
+  if (s !== 'hud') { zoom(1); zoomNow = 1; $('cam').style.transform = ''; $('cam').classList.remove('weak'); }
   if (s !== 'hud') { stopFiring(); setAim(false); $('pause').classList.remove('on'); }
 }
 function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
@@ -49,7 +49,7 @@ const who = () => { const n = $('name').value.trim() || 'שחקן'; store.set('z
 async function prepare() {
   sfx.unlock();
   $('homeNote').textContent = $('joinNote').textContent = '';
-  try { await window.DeviceOrientationEvent?.requestPermission?.(); } catch { /* floor scanning just will not work */ }
+  try { await Promise.all([window.DeviceOrientationEvent, window.DeviceMotionEvent].map(x => x?.requestPermission?.())); } catch { /* floor scanning just will not work */ }
   if (!net.inApp) document.documentElement.requestFullscreen?.().then(() => screen_lock()).catch(() => {});
   try { wake ||= await navigator.wakeLock?.request('screen'); wake?.addEventListener('release', () => { wake = null; }); } catch { /* ignore */ }
   wait('מפעילים מצלמה', 'אשרו גישה למצלמה. התמונה נשארת בטלפון ולא נשלחת לאף אחד.');
@@ -63,7 +63,7 @@ async function prepare() {
   const say = p => wait('מכינים את הכוונת', 'בפעם הראשונה זה לוקח כמה שניות.', { progress: p });
   say(0.05);
   await new Promise(r => setTimeout(r, 60));
-  try { await vision.loadModels(say); } catch (e) {
+  try { await Promise.all([vision.loadModels(say), gun.loaded]); } catch (e) {
     console.error(e);
     wait('זיהוי השחקנים לא נטען', net.inApp ? 'עדכנו את "Android System WebView" בחנות Play ונסו שוב.' : 'עדכנו את הדפדפן ונסו שוב.', { button: 'הבנתי', action: ready });
     return false;
@@ -161,9 +161,12 @@ const handlers = {
 
 let weapon = store.get('ziraWeapon') in WEAPONS ? store.get('ziraWeapon') : 'rifle';
 const PICTURES = {};
-function pictures() {
+async function pictures() {
+  await gun.loaded;
   for (const w in WEAPONS) PICTURES[w] = gun.portrait(w, 420, 150);
   $('hero').src = gun.portrait('rifle', 1100, 420);
+  $('hero').classList.add('on');
+  if (S && screen === 'lobby') drawArsenal();
 }
 
 function choices(label, key, current, list) {
@@ -176,7 +179,7 @@ function choices(label, key, current, list) {
 
 function drawArsenal() {
   $('arsenal').replaceChildren(...Object.entries(WEAPONS).map(([k, w]) => {
-    const b = el('button', { onclick: () => { choose(k); drawArsenal(); } }, el('img', { src: PICTURES[k], alt: '' }), w.name);
+    const b = el('button', { onclick: () => { choose(k); drawArsenal(); } }, el('img', { src: PICTURES[k] ?? 'data:,', alt: '' }), w.name);
     b.title = w.about;
     b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', k === weapon);
     return b;
@@ -247,14 +250,14 @@ $('snap').onclick = () => {
 
 // ---- playing ----
 
-let ammo = {}, spare = START_SPARE, reloading = 0, lastFire = 0, firing = null, aiming = false, pain = 0, killer = '', scanStart = 0, scanRest = 0, tilt = 0, lastBeep = 0;
+let ammo = {}, spare = START_SPARE, reloading = 0, lastFire = 0, firing = null, aiming = false, pain = 0, killer = '', scanStart = 0, scanRest = 0, tilt = 0, lastBeep = 0, zoomTo = 1, zoomNow = 1, punch = 0, twist = 0, beat = 0;
 
 function arm() {
   ammo = Object.fromEntries(Object.entries(WEAPONS).map(([k, w]) => [k, w.mag]));
   spare = START_SPARE; reloading = 0; pain = 0;
   gun.use(weapon);
 }
-function zoom(z) { $('cam').style.transform = z === 1 ? '' : `scale(${z})`; vision.setZoom(z); }
+function zoom(z) { zoomTo = z; vision.setZoom(z); }
 function setAim(v) {
   aiming = v && !reloading;
   $('aim').classList.toggle('on', aiming);
@@ -269,9 +272,11 @@ function shoot() {
   if (!ammo[weapon]) { if (spare) reload(); else { sfx.play('empty'); lastFire = t; tip('נגמרה התחמושת. כוונו את המצלמה לרצפה'); } return; }
   lastFire = t;
   ammo[weapon]--;
-  gun.fire(); sfx.play(weapon);
-  $('cross').classList.add('shot'); setTimeout(() => $('cross').classList.remove('shot'), 80);
   const hit = vision.target();
+  gun.fire(!ammo[weapon], !!hit); sfx.play(weapon); buzz(weapon === 'sniper' ? 60 : 18);
+  punch = Math.min(1.6, punch + w.kick * 0.6); twist = (Math.random() - 0.5) * w.kick;
+  const glare = $('glare'); glare.style.opacity = weapon === 'sniper' ? 0.75 : 0.42; requestAnimationFrame(() => requestAnimationFrame(() => { glare.style.opacity = 0; }));
+  $('cross').classList.add('shot'); setTimeout(() => $('cross').classList.remove('shot'), 80);
   if (hit) net.send({ t: 'shot', weapon, part: hit.part, sig: hit.sig });
   drawAmmo();
   if (!ammo[weapon] && spare) setTimeout(reload, 250);
@@ -284,7 +289,7 @@ function reload() {
   if (!playing() || reloading || ammo[weapon] === w.mag) return;
   if (!spare) return tip('אין מחסניות. כוונו את המצלמה לרצפה');
   setAim(false);
-  gun.reload(w.reload); sfx.play('reload', w.reload);
+  gun.reload(w.reload); sfx.play('reload', { weapon, len: w.reload, empty: !ammo[weapon] });
   const id = reloading = now(), which = weapon;
   setTimeout(() => {
     if (reloading !== id) return; // swapped weapon or went down in the middle
@@ -344,7 +349,29 @@ function drawHud() {
 const clock = ms => { const s = Math.ceil(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 
 // How far the camera points down, the same on Android and iPhone: 1 is straight at the floor.
-addEventListener('deviceorientation', e => { if (e.beta !== null) tilt = Math.cos(e.beta * Math.PI / 180) * Math.cos(e.gamma * Math.PI / 180); });
+// The full direction also goes to the 3D view, which keeps bullet marks where they landed.
+const RAD = Math.PI / 180;
+const turn = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const about = (axis, angle) => { const q = [0, 0, 0, Math.cos(angle / 2)]; q[axis] = Math.sin(angle / 2); return q; };
+const screenAngle = () => window.screen.orientation?.angle ?? window.orientation ?? 0;
+addEventListener('deviceorientation', e => {
+  if (e.beta === null) return;
+  tilt = Math.cos(e.beta * RAD) * Math.cos(e.gamma * RAD);
+  // Device turns are Z-X'-Y''; then z-up becomes y-up, and the picture turns with the screen.
+  const device = turn(turn(about(2, (e.alpha || 0) * RAD), about(0, e.beta * RAD)), about(1, e.gamma * RAD));
+  const [x, y, z, w] = turn(turn(about(0, -Math.PI / 2), device), about(2, -screenAngle() * RAD));
+  gun.look({ x, y, z, w });
+});
+let walking = 0;
+addEventListener('devicemotion', e => {
+  const r = e.rotationRate, a = e.acceleration;
+  if (a?.x != null) walking += (Math.min(1, Math.max(0, Math.hypot(a.x, a.y, a.z) - 0.6) / 3.5) - walking) * 0.08;
+  if (r?.alpha == null) return;
+  // alpha and beta are around the phone's own x and y; held sideways they swap roles.
+  const s = screenAngle() === 90 ? 1 : screenAngle() === 0 ? 0 : -1;
+  const yaw = s ? r.alpha * -s : r.beta, pitch = s ? r.beta * s : r.alpha;
+  gun.move(yaw * RAD, -pitch * RAD, walking);
+});
 
 function floor(t) {
   if (!playing() || spare >= MAX_SPARE || t < scanRest || tilt < 0.78) { scanStart = 0; return; }
@@ -361,6 +388,14 @@ function tick() {
     const p = mine(), since = t - stateAt, left = Math.max(0, S.left - since);
     $('clock').textContent = clock(left);
     pain = Math.max(0, pain - dt * 0.9);
+    // The whole picture kicks with every shot and every hit taken.
+    zoomNow += (zoomTo - zoomNow) * Math.min(1, dt * 14); punch *= Math.exp(-dt * 13); twist *= Math.exp(-dt * 9);
+    const hurtX = Math.sin(t / 23) * pain * pain * 9, hurtY = Math.cos(t / 17) * pain * pain * 7;
+    $('cam').style.transform = `translate(${hurtX.toFixed(1)}px,${(hurtY + punch * 5).toFixed(1)}px) scale(${(zoomNow * (1.035 + punch * 0.012)).toFixed(4)}) rotate(${(twist * 0.5 + hurtX * 0.06).toFixed(2)}deg)`;
+    gun.zoom(zoomNow);
+    const weak = p?.alive && S.phase === 'play' && p.hp <= S.maxHp * 0.3;
+    if ($('hud').classList.contains('weak') !== !!weak) { $('hud').classList.toggle('weak', !!weak); $('cam').classList.toggle('weak', !!weak); }
+    if (weak && t - beat > 850) { beat = t; sfx.play('heart'); }
     $('hurt').style.opacity = Math.max(pain, p && p.alive && p.hp <= S.maxHp * 0.3 ? 0.35 + Math.sin(t / 250) * 0.1 : 0);
     const big = $('big');
     let title = '', text = '';
@@ -408,6 +443,6 @@ document.addEventListener('visibilitychange', async () => {
 addEventListener('contextmenu', e => e.preventDefault());
 
 arm();
-pictures();
+pictures().catch(e => console.error(e));
 requestAnimationFrame(tick);
-window.zira = { vision, get state() { return S; } }; // for tests and tuning
+window.zira = { vision, gun, get state() { return S; } }; // for tests and tuning
