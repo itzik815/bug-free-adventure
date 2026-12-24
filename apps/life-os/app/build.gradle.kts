@@ -14,8 +14,8 @@ android {
         applicationId = "app.lifeos"
         minSdk = 29
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.5.3"
+        versionCode = 11
+        versionName = "1.6.0"
         // Phones only: keeps the OCR engine's native code from doubling the APK size.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }

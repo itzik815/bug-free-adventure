@@ -44,6 +44,7 @@ object Notifier {
     const val CH_JEWISH = "jewish"
     const val CH_SUMMARY = "summary"
     const val CH_BUBBLE = "bubble"
+    const val CH_EXPENSES = "expenses"
 
     fun createChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
@@ -54,6 +55,9 @@ object Notifier {
             description = "הדלקת נרות, הבדלה, ערבי חג, צומות, ראש חודש, ימי הולדת ויארצייט"
         })
         nm.createNotificationChannel(NotificationChannel(CH_SUMMARY, "סיכום יומי", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel(CH_EXPENSES, "הוצאות שנרשמו מהבנק", NotificationManager.IMPORTANCE_LOW).apply {
+            description = "הודעה שקטה על כל הוצאה שנרשמה אוטומטית מהתראה של הבנק, עם אפשרות לבטל"
+        })
         nm.createNotificationChannel(NotificationChannel(CH_BUBBLE, "כפתור העוזר הצף", NotificationManager.IMPORTANCE_MIN).apply {
             description = "הודעה קבועה שאנדרואיד מחייב כל עוד הכפתור הצף פעיל"
             setShowBadge(false)
@@ -63,7 +67,8 @@ object Notifier {
     fun canNotify(context: Context) = Build.VERSION.SDK_INT < 33 ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    fun show(context: Context, key: String, title: String, text: String, channel: String, route: String?) {
+    fun show(context: Context, key: String, title: String, text: String, channel: String, route: String?,
+             action: Pair<String, PendingIntent>? = null) {
         if (!canNotify(context)) return
         val open = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -77,7 +82,8 @@ object Notifier {
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(pi)
             .setAutoCancel(true)
-            .setPriority(if (channel == CH_SUMMARY) NotificationCompat.PRIORITY_DEFAULT else NotificationCompat.PRIORITY_HIGH)
+            .setPriority(when (channel) { CH_SUMMARY -> NotificationCompat.PRIORITY_DEFAULT; CH_EXPENSES -> NotificationCompat.PRIORITY_LOW; else -> NotificationCompat.PRIORITY_HIGH })
+            .apply { action?.let { (label, intent) -> addAction(0, label, intent) } }
             .build()
         try {
             NotificationManagerCompat.from(context).notify(key.hashCode(), n)

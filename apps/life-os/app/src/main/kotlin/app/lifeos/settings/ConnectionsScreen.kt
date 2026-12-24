@@ -147,8 +147,10 @@ fun ConnectionsScreen(back: () -> Unit) {
                 LifeCard {
                     val access = remember(resumed) { BankNotifications.hasAccess(context) }
                     var on by remember { mutableStateOf(BankNotifications.enabled(context)) }
+                    var auto by remember { mutableStateOf(BankNotifications.auto(context)) }
                     Text("הוצאות מהתראות של הבנק", style = MaterialTheme.typography.titleMedium)
-                    Hint("כשמגיעה התראה או SMS על חיוב בכרטיס, העוזר מציע לרשום את ההוצאה, עם סכום, בית עסק וקטגוריה. שום דבר לא נרשם בלי אישור שלך.")
+                    Hint(if (auto) "כשמגיעה התראה או SMS על חיוב בכרטיס, ההוצאה נרשמת בכספים מיד, עם סכום, בית עסק וקטגוריה. בהתראה של LIFE OS יש כפתור \"ביטול\" אם זה לא נכון."
+                        else "כשמגיעה התראה או SMS על חיוב בכרטיס, העוזר מציע לרשום את ההוצאה, וזה נרשם רק אחרי אישור שלך.")
                     Hint("הודעות וואטסאפ, טלגרם ומייל לא נקראות. המידע לא יוצא מהטלפון.")
                     if (!access) {
                         Button(onClick = {
@@ -157,6 +159,8 @@ fun ConnectionsScreen(back: () -> Unit) {
                         Hint("ברשימה שתיפתח: LIFE OS ← הפעלה.")
                     } else {
                         SwitchRow("זיהוי חיובים פעיל", on, { v -> BankNotifications.setEnabled(context, v); on = v })
+                        if (on) SwitchRow("רישום אוטומטי בלי אישור", auto, { v -> BankNotifications.setAuto(context, v); auto = v },
+                            if (auto) "נרשם מיד, עם אפשרות לבטל מההתראה" else "כל חיוב מחכה לאישור שלך אצל העוזר")
                         Text("ביטול הגישה בהגדרות הטלפון", color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth().clickable {
                             context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         }.padding(vertical = 8.dp))

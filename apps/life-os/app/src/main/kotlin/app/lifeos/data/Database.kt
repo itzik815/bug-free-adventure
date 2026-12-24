@@ -62,6 +62,9 @@ interface FinanceDao {
     @Query("SELECT * FROM transactions WHERE date BETWEEN :from AND :to")
     suspend fun betweenNow(from: Long, to: Long): List<TransactionEntity>
 
+    @Query("SELECT * FROM transactions WHERE id = :id")
+    suspend fun get(id: Long): TransactionEntity?
+
     @Insert suspend fun insert(t: TransactionEntity): Long
     @Update suspend fun update(t: TransactionEntity)
     @Delete suspend fun delete(t: TransactionEntity)

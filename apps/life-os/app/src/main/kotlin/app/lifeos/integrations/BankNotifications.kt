@@ -1,6 +1,9 @@
 package app.lifeos.integrations
 
 import android.app.Notification
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Intent
 import android.content.ComponentName
 import android.content.Context
 import android.provider.Settings
@@ -12,16 +15,20 @@ import app.lifeos.data.ActionStatus
 import app.lifeos.data.AiActionEntity
 import app.lifeos.data.AiMessageEntity
 import app.lifeos.data.ChatRole
+import app.lifeos.data.TransactionEntity
+import app.lifeos.data.TxKind
 import app.lifeos.domain.BankNotice
 import app.lifeos.domain.Money
 import app.lifeos.lifeApp
 import app.lifeos.notifications.Notifier
+import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
  * Reads notifications on the phone only to spot card charges (bank apps, credit-card apps, bank SMS) and
- * proposes them as expenses for approval. Nothing is stored except the proposal; nothing leaves the phone.
+ * records them as expenses: right away by default (with "ביטול" on the notification), or as a proposal to
+ * approve when the user turned automatic recording off. Nothing leaves the phone.
  * Chat apps are ignored so personal messages are never read for this.
  */
 class BankNotificationListener : NotificationListenerService() {
@@ -38,7 +45,12 @@ class BankNotificationListener : NotificationListenerService() {
         if (!BankNotifications.firstTime(this, text)) return
         val app = runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(n.packageName, 0)).toString() }.getOrDefault(n.packageName)
         val c = lifeApp.container
-        c.scope.launch { runCatching { BankNotifications.propose(this@BankNotificationListener, c, charge, app) } }
+        c.scope.launch {
+            runCatching {
+                if (BankNotifications.auto(this@BankNotificationListener)) BankNotifications.record(this@BankNotificationListener, c, charge, app)
+                else BankNotifications.propose(this@BankNotificationListener, c, charge, app)
+            }
+        }
     }
 
     companion object {
@@ -55,6 +67,32 @@ object BankNotifications {
 
     fun enabled(c: Context) = prefs(c).getBoolean("enabled", true)
     fun setEnabled(c: Context, v: Boolean) = prefs(c).edit().putBoolean("enabled", v).apply()
+    /** Record charges straight into Finance (default) instead of asking first. */
+    fun auto(c: Context) = prefs(c).getBoolean("auto", true)
+    fun setAuto(c: Context, v: Boolean) = prefs(c).edit().putBoolean("auto", v).apply()
+
+    /** The bank's app and its SMS report the same charge in different words: same amount within this window = once. */
+    internal const val SAME_CHARGE_MS = 15 * 60_000L
+
+    internal fun isRepeat(recent: List<TransactionEntity>, agorot: Long, now: Long) =
+        recent.any { it.kind == TxKind.EXPENSE && it.amount == agorot && now - it.createdAt in 0..SAME_CHARGE_MS }
+
+    /** Saves the charge as an expense now; the notification says so and offers to undo it. */
+    suspend fun record(context: Context, c: app.lifeos.AppContainer, charge: BankNotice.Charge, app: String) {
+        val today = LocalDate.now().toEpochDay()
+        val now = System.currentTimeMillis()
+        if (isRepeat(c.db.finance().betweenNow(today - 1, today), charge.agorot, now)) return
+        val where = charge.merchant.ifBlank { app }
+        val id = c.db.finance().insert(TransactionEntity(kind = TxKind.EXPENSE, amount = charge.agorot, category = charge.category,
+            date = today, note = where.take(80), createdAt = now))
+        c.changed()
+        val undo = PendingIntent.getBroadcast(context, id.toInt(), Intent(context, BankUndoReceiver::class.java).putExtra(BankUndoReceiver.EXTRA_ID, id),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        Notifier.show(context, key(id), "נרשמה הוצאה: ${Money.format(charge.agorot)}", "$where · ${charge.category}",
+            Notifier.CH_EXPENSES, Routes.FINANCE, action = "ביטול" to undo)
+    }
+
+    fun key(txId: Long) = "bank-tx-$txId"
 
     /** False in the "lite" build, where the notification reader isn't part of the app at all. */
     fun available(c: Context): Boolean = runCatching {
@@ -93,4 +131,22 @@ object BankNotifications {
         ))
         Notifier.show(context, "bank-${id}", "זוהתה הוצאה: $amount", "$where · לחצו כדי לאשר ולרשום בכספים", Notifier.CH_REMINDERS, Routes.ASSISTANT)
     }
+}
+
+/** "ביטול" on an automatically recorded expense: deletes it and clears the notification. */
+class BankUndoReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val id = intent.getLongExtra(EXTRA_ID, -1)
+        if (id <= 0) return
+        NotificationManagerCompat.from(context).cancel(BankNotifications.key(id).hashCode())
+        val c = context.lifeApp.container
+        val done = goAsync()
+        c.scope.launch {
+            try {
+                c.db.finance().get(id)?.let { c.db.finance().delete(it); c.changed() }
+            } finally { done.finish() }
+        }
+    }
+
+    companion object { const val EXTRA_ID = "tx_id" }
 }
