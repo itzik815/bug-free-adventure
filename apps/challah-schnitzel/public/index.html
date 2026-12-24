@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חלהשניצל · חלת מיני קלועה עם שניצל פריך, ירושלים</title>
+<meta name="description" content="חלת מיני קלועה עם שניצל פריך, שום קונפי, חצילים, מטבוחה, טחינה ופלפל חריף. משלוחים לרמות ולסביבה ואיסוף עצמי.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/img/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/karantina-hebrew-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="/img/stack-0.webp" fetchpriority="high">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+<a class="skip" href="#menu">דילוג לתפריט</a>
+<header class="top" id="top">
+  <a class="brand wordmark" href="/" data-brand>חלהשניצל</a>
+  <nav aria-label="ראשי"><a href="#menu">התפריט</a><a href="#delivery">משלוחים ואיסוף</a><a href="#faq">שאלות</a><a href="#contact">יצירת קשר</a></nav>
+  <div class="acts">
+    <button class="bag" id="bagBtn" aria-label="הסל, ריק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16l-1.2 13H5.2L4 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><b hidden></b></button>
+    <a class="btn inv" href="#menu">להזמנה</a>
+  </div>
+</header>
+
+<main>
+  <div id="reel"></div>
+  <section class="film" id="film" aria-label="חלת שניצל, שכבה אחר שכבה">
+    <div class="stage">
+      <h1 class="big wordmark" data-brand>חלהשניצל</h1>
+      <div class="stack" role="img" aria-label="חלה קלועה קטנה עם שומשום, ממולאת בשניצל פריך, ירקות, מטבוחה וטחינה">
+        <img src="/img/stack-4.webp" alt="" width="1500" height="812"><img src="/img/stack-3.webp" alt="" width="1500" height="812"><img src="/img/stack-2.webp" alt="" width="1500" height="812"><img src="/img/stack-1.webp" alt="" width="1500" height="812"><img src="/img/stack-0.webp" alt="" width="1500" height="812" fetchpriority="high">
+      </div>
+      <p class="tag display" aria-hidden="true">חלה קלועה</p>
+      <p class="tag display" aria-hidden="true">שניצל פריך</p>
+      <p class="tag display" aria-hidden="true">מטבוחה וטחינה</p>
+      <div class="intro">
+        <p>חלה קלועה, שניצל פריך, וכל מה שביניהם.</p>
+        <a class="btn inv" href="#menu">יאללה, מזמינים</a>
+        <span class="cue">גללו, היא נפתחת</span>
+      </div>
+      <div class="outro">
+        <p class="display">נסגרת, ויוצאת אליכם.</p>
+        <a class="btn inv" href="#menu">יאללה, מזמינים</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" id="inside" hidden>
+    <h2>מה נכנס לחלה</h2>
+    <ul class="display"></ul>
+    <img src="/img/board.webp" alt="חלת שניצל פרוסה לשלוש על קרש עץ" loading="lazy" width="1438" height="958">
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menuT">
+    <h2 class="display" id="menuT">התפריט</h2>
+    <p class="box" id="closedNote" hidden></p>
+    <div id="lead"></div>
+    <div class="grid" id="grid"></div>
+    <p class="err" id="loadErr" role="alert" hidden></p>
+  </section>
+
+  <section class="combos" id="combos" aria-labelledby="comboT" hidden><h2 class="display" id="comboT">קומבו</h2><div id="comboList"></div></section>
+
+  <section class="story">
+    <img src="/img/cut.webp" alt="חלת שניצל חתוכה לשניים, רואים את שכבות השניצל והירקות" loading="lazy" width="1208" height="890">
+    <div class="txt"><h2 class="display">החלה קטנה.<br>הביס לא.</h2>
+    <p>לקחנו את החלה הקלועה, עשינו אותה מיני, ומילאנו אותה בשניצל ובכל מה שהולך איתו. זה כל הסיפור.</p></div>
+  </section>
+
+  <section class="sec" id="delivery" aria-labelledby="delT">
+    <h2 class="display" id="delT">משלוח או איסוף</h2>
+    <div class="two">
+      <div id="checkWrap"><h3>מגיעים אליכם?</h3>
+        <form class="checker" id="checker">
+          <p>משלוחים לרמות ולסביבה הקרובה, בתוך ירושלים בלבד.</p>
+          <div class="field"><label for="ckHood">שכונה</label><select id="ckHood" required></select></div>
+          <div class="field"><label for="ckStreet">רחוב</label><input id="ckStreet" autocomplete="address-line1" maxlength="80"></div>
+          <button class="btn">בדיקה</button>
+          <p class="box" id="ckOut" role="status" hidden></p>
+        </form>
+      </div>
+      <div><h3>איסוף עצמי</h3><p id="pickup"></p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-label="שעות ויצירת קשר" style="padding-block-start:0">
+    <div class="two">
+      <div><h3>מתי פתוח</h3><div id="hours"></div></div>
+      <div><h3>דברו איתנו</h3><div class="contact" id="contactList"></div></div>
+    </div>
+    <div class="kosher" id="kosher" hidden></div>
+  </section>
+
+  <section class="sec faq" id="faq" aria-labelledby="faqT" style="padding-block-start:0" hidden><h2 class="display" id="faqT">שאלות</h2><div id="faqList"></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wordmark" data-brand>חלהשניצל</div>
+  <a class="btn inv" href="#menu">יאללה, מזמינים</a>
+  <ul><li><a href="/accessibility">הצהרת נגישות</a></li><li><a href="/privacy">פרטיות</a></li><li><span>התמונות להמחשה</span></li></ul>
+</footer>
+
+<button class="btn dock" id="dock"><span>לסל</span><span id="dockSum"></span></button>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetT"></dialog>
+<dialog class="bagbox" id="bagbox" aria-labelledby="bagT"></dialog>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>
