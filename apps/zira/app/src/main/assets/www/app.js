@@ -42,7 +42,7 @@ const ready = () => $('wait').classList.remove('on');
 
 // ---- getting in ----
 
-$('name').value = store.get('ziraName') || '';
+$('name').value ||= store.get('ziraName') || '';
 const who = () => { const n = $('name').value.trim() || 'שחקן'; store.set('ziraName', n); return n; };
 
 /** Everything that needs a finger on the screen first: sound, motion sensors, camera, full screen. */
