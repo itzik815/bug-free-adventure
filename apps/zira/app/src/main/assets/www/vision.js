@@ -1,4 +1,5 @@
 import { FilesetResolver, PoseLandmarker, FaceDetector, ObjectDetector } from './vendor/vision_bundle.js';
+import { load, forget } from './files.js';
 import { body, partAt, shirtBox, boxed, confirmed, colours } from './aim.js';
 
 const V = './vendor/';
@@ -22,14 +23,21 @@ export async function openCamera(el) {
   await video.play();
 }
 
+/** Starts the downloads early, while the player is still typing a name. */
+export function prefetch() { for (const p of ['vendor/wasm/vision_wasm_internal.wasm', 'vendor/pose_landmarker_lite.task', 'vendor/blaze_face_short_range.tflite']) load(p).catch(() => {}); }
 export async function loadModels(progress) {
   if (pose) return;
-  const files = await FilesetResolver.forVisionTasks(V + 'wasm');
-  const make = async (Kind, model, options) => {
+  const wasm = 'vendor/wasm/vision_wasm_internal.wasm';
+  // One download shared by all three detectors. On its own, the library fetches this file for each of them.
+  const [binary] = await Promise.all([load(wasm), load('vendor/pose_landmarker_lite.task'), load('vendor/blaze_face_short_range.tflite')]);
+  const files = { ...await FilesetResolver.forVisionTasks(V + 'wasm'), wasmBinaryPath: URL.createObjectURL(new Blob([binary], { type: 'application/wasm' })) };
+  const make = async (Kind, name, options) => {
+    const model = new Uint8Array(await load('vendor/' + name));
     for (const delegate of ['GPU', 'CPU']) {
       try {
-        const t = await Kind.createFromOptions(files, { baseOptions: { modelAssetPath: V + model, delegate }, runningMode: 'IMAGE', ...options });
+        const t = await Kind.createFromOptions(files, { baseOptions: { modelAssetBuffer: model, delegate }, runningMode: 'IMAGE', ...options });
         t.detect(work); // the first run compiles shaders; do it now, not in the middle of a fight
+        forget('vendor/' + name);
         return t;
       } catch (e) { if (delegate === 'CPU') throw e; }
     }
@@ -40,9 +48,11 @@ export async function loadModels(progress) {
   progress(0.5);
   face = await make(FaceDetector, 'blaze_face_short_range.tflite', { minDetectionConfidence: 0.3 });
   progress(0.65);
-  people = await make(ObjectDetector, 'efficientdet_lite0.tflite', { scoreThreshold: 0.4, categoryAllowlist: ['person'], maxResults: 4 });
   pose = p;
   progress(1);
+  // Helps with people the others miss, but is large. The game can start without it.
+  make(ObjectDetector, 'efficientdet_lite0.tflite', { scoreThreshold: 0.4, categoryAllowlist: ['person'], maxResults: 4 })
+    .then(t => { people = t; }).catch(e => console.warn('extra detector', e)).finally(() => { forget(wasm); URL.revokeObjectURL(files.wasmBinaryPath); });
 }
 
 /**
@@ -54,12 +64,12 @@ export function look(source, x, y, side, deep = true) {
   const k = side / SIZE;
   const box = d => ({ x: x + d.boundingBox.originX * k, y: y + d.boundingBox.originY * k, w: d.boundingBox.width * k, h: d.boundingBox.height * k, score: d.categories[0]?.score ?? 0 });
   const poses = pose.detect(work).landmarks.map(l => body(l.map(q => ({ x: x + q.x * side, y: y + q.y * side, v: q.visibility ?? 0 }))));
-  if (!poses.length) return deep ? people.detect(work).detections.map(box).filter(d => d.score >= 0.58).map(boxed) : [];
+  if (!poses.length) return deep && people ? people.detect(work).detections.map(box).filter(d => d.score >= 0.58).map(boxed) : [];
   const faces = face.detect(work).detections.map(box);
   const sure = poses.filter(b => confirmed(b, faces, []));
   if (sure.length === poses.length) return sure;
   // Backs of heads and half-hidden faces need the heavier detector. It only runs for those.
-  const found = people.detect(work).detections.map(box);
+  const found = people ? people.detect(work).detections.map(box) : [];
   return poses.filter(b => sure.includes(b) || confirmed(b, [], found));
 }
 

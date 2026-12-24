@@ -29,10 +29,14 @@ class GameServerTest {
     }
 
     @Test fun appPhoneAndBrowserPhoneMeetInOneRoom() {
-        val server = GameServer({ p -> if (p == "index.html") "hello".byteInputStream() else null }, appPort = 47900, webPort = 47943)
+        val server = GameServer({ p -> if (p == "index.html") "hello".byteInputStream() else if (p == "big.js") "x".repeat(50_000).byteInputStream() else null }, appPort = 47900, webPort = 47943)
         server.listen(byteArrayOf(127, 0, 0, 1))
         try {
             assertEquals("hello", open("/").inputStream.readBytes().decodeToString())
+            val big = open("/big.js").apply { setRequestProperty("Accept-Encoding", "gzip, br") }
+            assertEquals("gzip", big.contentEncoding); assertTrue(big.contentLength < 1000)
+            assertEquals(50_000, java.util.zip.GZIPInputStream(big.inputStream).readBytes().size)
+            assertEquals(50_000, open("/big.js").inputStream.readBytes().size)
             assertEquals(404, open("/nope").responseCode)
             assertEquals(404, open("/../x").responseCode)
 

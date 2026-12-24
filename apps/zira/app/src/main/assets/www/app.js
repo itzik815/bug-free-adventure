@@ -2,6 +2,7 @@ import * as net from './net.js';
 import * as vision from './vision.js';
 import * as sfx from './sfx.js';
 import { WEAPONS, createView } from './weapons.js';
+import { progress as downloaded } from './files.js';
 import qrcode from './vendor/qrcode.js';
 
 const $ = id => document.getElementById(id);
@@ -10,7 +11,6 @@ const MAX_SPARE = 5, START_SPARE = 3;
 const now = () => performance.now();
 const store = { get(k) { try { return localStorage[k]; } catch { return undefined; } }, set(k, v) { try { localStorage[k] = v; } catch { /* private mode */ } } };
 
-document.body.classList.add(net.inApp ? 'app' : 'web');
 const gun = createView($('gun'), $('cam'));
 
 let screen = 'home', me = null, isHost = false, S = null, stateAt = 0, invite = null, practice = false, muted = false, note = '';
@@ -46,7 +46,7 @@ $('name').value = store.get('ziraName') || '';
 const who = () => { const n = $('name').value.trim() || 'שחקן'; store.set('ziraName', n); return n; };
 
 /** Everything that needs a finger on the screen first: sound, motion sensors, camera, full screen. */
-async function prepare() {
+async function prepare(again) {
   sfx.unlock();
   $('homeNote').textContent = $('joinNote').textContent = '';
   try { await Promise.all([window.DeviceOrientationEvent, window.DeviceMotionEvent].map(x => x?.requestPermission?.())); } catch { /* floor scanning just will not work */ }
@@ -60,21 +60,28 @@ async function prepare() {
       { button: denied && net.inApp ? 'פתיחת ההרשאות' : 'הבנתי', action: () => { ready(); if (denied) net.settings(); } });
     return false;
   }
-  const say = p => wait('מכינים את הכוונת', 'בפעם הראשונה זה לוקח כמה שניות.', { progress: p });
-  say(0.05);
+  let step = 0;
+  const say = (p = step) => {
+    step = p; const [n, all] = downloaded(), mb = x => (x / 1e6).toFixed(0);
+    if (net.inApp || n >= all) wait('מכינים את הכוונת', 'בפעם הראשונה זה לוקח כמה שניות.', { progress: net.inApp ? p : 0.8 + p * 0.2 });
+    else wait('מורידים את המשחק מהטלפון המארח', `${mb(n)} מתוך ${mb(all)} MB. השאירו את המשחק פתוח אצל המארח. בפעם הבאה זה יהיה מהיר.`, { progress: n / all * 0.8 });
+  };
+  say(0.05); const ticking = setInterval(say, 300);
   await new Promise(r => setTimeout(r, 60));
   try { await Promise.all([vision.loadModels(say), gun.loaded]); } catch (e) {
     console.error(e);
-    wait('זיהוי השחקנים לא נטען', net.inApp ? 'עדכנו את "Android System WebView" בחנות Play ונסו שוב.' : 'עדכנו את הדפדפן ונסו שוב.', { button: 'הבנתי', action: ready });
+    clearInterval(ticking);
+    if (e?.lost) wait('ההורדה נקטעה', 'התקרבו לטלפון המארח, ודאו ששניכם על אותה רשת ושהמשחק פתוח אצלו. מה שכבר ירד נשמר.', { button: 'ננסה שוב', action: again });
+    else wait('הכוונת לא הופעלה', (net.inApp ? 'עדכנו את "Android System WebView" בחנות Play ונסו שוב.' : 'סגרו לשוניות ואפליקציות אחרות ונסו שוב, או פתחו ב-Chrome מעודכן.') + ` (${String(e?.message ?? e).slice(0, 140)})`, { button: 'ננסה שוב', action: again });
     return false;
-  }
+  } finally { clearInterval(ticking); }
   return true;
 }
 const screen_lock = () => window.screen.orientation?.lock?.('landscape').catch(() => {});
 
 async function create(alone) {
   const name = who();
-  if (!await prepare()) return;
+  if (!await prepare(() => create(alone))) return;
   const r = net.host(alone, name);
   if (r.error) { ready(); $('homeNote').textContent = r.error; return; }
   practice = alone; invite = alone ? null : r;
@@ -82,7 +89,7 @@ async function create(alone) {
 }
 async function enter(code) {
   const name = who();
-  if (!await prepare()) return;
+  if (!await prepare(() => enter(code))) return;
   practice = false; invite = null;
   if (!net.join(code, name)) { ready(); $('joinNote').textContent = 'הקוד לא תקין. הקלידו את המספר שמופיע אצל המארח.'; return; }
   wait('מתחברים', '', { button: 'ביטול', action: home });
@@ -444,5 +451,8 @@ addEventListener('contextmenu', e => e.preventDefault());
 
 arm();
 pictures().catch(e => console.error(e));
+if (!net.inApp) vision.prefetch();
+for (const id of ['create', 'toJoin', 'practice', 'webJoin']) $(id).disabled = false;
+$('webJoin').textContent = 'כניסה למשחק';
 requestAnimationFrame(tick);
 window.zira = { vision, gun, get state() { return S; } }; // for tests and tuning

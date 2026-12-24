@@ -2,8 +2,10 @@ package zira
 
 import org.json.JSONObject
 import java.io.BufferedInputStream
+import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.io.OutputStream
+import java.lang.ref.SoftReference
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
@@ -14,6 +16,7 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.zip.GZIPOutputStream
 import javax.net.ssl.SSLSocket
 import kotlin.concurrent.thread
 
@@ -129,10 +132,11 @@ class GameServer(
         val input = BufferedInputStream(c.getInputStream()); val out = c.getOutputStream()
         while (true) {
             val (method, target) = (readLine(input) ?: return).split(' ').let { if (it.size < 3) return else it[0] to it[1] }
-            var length = 0
+            var length = 0; var zip = false
             while (true) {
                 val h = readLine(input) ?: return
                 if (h.isEmpty()) break
+                if (h.startsWith("accept-encoding:", true)) zip = "gzip" in h.lowercase()
                 if (h.startsWith("content-length:", true)) length = h.substringAfter(':').trim().toIntOrNull() ?: return
             }
             if (length !in 0..MAX_LINE) return
@@ -148,7 +152,7 @@ class GameServer(
                     if (link != null) String(body).lineSequence().filter { it.isNotBlank() }.forEach { incoming(link, it) }
                     respond(out, if (link != null) "204 No Content" else "410 Gone", null, ByteArray(0), false)
                 }
-                method == "GET" || method == "HEAD" -> file(out, path, method == "HEAD")
+                method == "GET" || method == "HEAD" -> file(out, path, method == "HEAD", zip)
                 else -> respond(out, "405 Method Not Allowed", null, ByteArray(0), false)
             }
         }
@@ -165,18 +169,26 @@ class GameServer(
         try { while (c.getInputStream().read() >= 0) { /* ignore */ } } finally { link.close() }
     }
 
-    private fun file(out: OutputStream, path: String, head: Boolean) {
+    // The game is large and Wi-Fi between two phones can be slow. Packed once, then kept while memory allows.
+    private val packed = ConcurrentHashMap<String, SoftReference<ByteArray>>()
+    private fun pack(path: String, data: ByteArray): ByteArray = synchronized(path.intern()) {
+        packed[path]?.get() ?: ByteArrayOutputStream(data.size / 3).also { o -> GZIPOutputStream(o, 16_384).use { it.write(data) } }
+            .toByteArray().also { packed[path] = SoftReference(it) }
+    }
+
+    private fun file(out: OutputStream, path: String, head: Boolean, zip: Boolean) {
         val p = if (path == "/") "index.html" else path.removePrefix("/")
         val data = if (".." in p || "//" in p) null else asset(p)?.use { it.readBytes() }
         if (data == null) respond(out, "404 Not Found", "text/plain", "404".toByteArray(), head)
-        else respond(out, "200 OK", mime(p), data, head, cache = p.startsWith("vendor/"))
+        else if (zip && data.size > 1000 && !p.endsWith(".mp3") && !p.endsWith(".woff2")) respond(out, "200 OK", mime(p), pack(p, data), head, gzip = true)
+        else respond(out, "200 OK", mime(p), data, head)
     }
 
-    private fun respond(out: OutputStream, status: String, type: String?, data: ByteArray, head: Boolean, cache: Boolean = false) {
+    private fun respond(out: OutputStream, status: String, type: String?, data: ByteArray, head: Boolean, gzip: Boolean = false) {
         val h = StringBuilder("HTTP/1.1 $status\r\n")
         if (type != null) h.append("Content-Type: $type\r\n")
         if (!status.startsWith("204")) h.append("Content-Length: ${data.size}\r\n")
-        h.append("Cache-Control: ${if (cache) "max-age=86400" else "no-store"}\r\n\r\n")
+        h.append("Cache-Control: no-store\r\n${if (gzip) "Content-Encoding: gzip\r\n" else ""}\r\n")
         out.write(h.toString().toByteArray())
         if (!head) out.write(data)
         out.flush()

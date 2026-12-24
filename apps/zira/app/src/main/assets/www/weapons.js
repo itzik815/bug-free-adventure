@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { load, forget } from './files.js';
 
 /** Feel of each weapon. Damage and the real speed limit live in Room.kt. */
 export const WEAPONS = {
@@ -233,8 +234,9 @@ export function createView(canvas, video) {
   const holder = new T.Group(); scene.add(holder);
   const models = {}; let arms = null;
 
-  const loader = new GLTFLoader(), get = n => new Promise((ok, no) => loader.load(new URL(`./models/${n}.glb`, import.meta.url).href, ok, undefined, no));
-  const loaded = Promise.all(['rifle', 'pistol', 'sniper', 'arms'].map(get)).then(([r, p, s, a]) => {
+  const loader = new GLTFLoader(), get = async n => { const path = `models/${n}.glb`, g = await loader.parseAsync(await load(path), ''); forget(path); return g; };
+  let ready = null;
+  const start = () => Promise.all(['rifle', 'pistol', 'sniper', 'arms'].map(get)).then(([r, p, s, a]) => {
     for (const [n, g] of Object.entries({ rifle: r, pistol: p, sniper: s })) {
       const m = { g: new T.Group(), hold: HOLD[n] };
       for (const o of [...g.scene.children]) { m[o.name] = o; o.userData.home = o.position.clone(); m.g.add(o); }
@@ -380,7 +382,8 @@ export function createView(canvas, video) {
   requestAnimationFrame(frame);
 
   return {
-    loaded, use,
+    /** Resolves when the models are in. Reading it again after a failure starts over. */
+    get loaded() { return ready ||= start().catch(e => { ready = null; throw e; }); }, use,
     show(x) { show = x; looked = 0; if (!x) renderer.clear(); else resize(); },
     aim(x) { aiming = x; }, down(x) { isDown = x; }, zoom(z) { zoom = z; },
     scoped: () => name === 'sniper' && smooth(aim) > 0.85,

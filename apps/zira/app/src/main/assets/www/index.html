@@ -25,10 +25,10 @@
   <form id="who" class="side" autocomplete="off">
     <label for="name">איך קוראים לך?</label>
     <input id="name" maxlength="14" enterkeyhint="done" placeholder="השם שיופיע למשחק">
-    <button id="create" type="button" class="big app-only">פתיחת משחק</button>
-    <button id="toJoin" type="button" class="big second app-only">הצטרפות למשחק</button>
-    <button id="practice" type="button" class="plain app-only">אימון לבד</button>
-    <button id="webJoin" type="submit" class="big web-only">כניסה למשחק</button>
+    <button id="create" type="button" disabled class="big app-only">פתיחת משחק</button>
+    <button id="toJoin" type="button" disabled class="big second app-only">הצטרפות למשחק</button>
+    <button id="practice" type="button" disabled class="plain app-only">אימון לבד</button>
+    <button id="webJoin" type="submit" class="big web-only" disabled>טוענים…</button>
     <p id="homeNote" class="note" role="alert"></p>
   </form>
 </main>
@@ -79,6 +79,6 @@
 
 <div id="wait" role="status"><b></b><span><i></i></span><p></p><button class="big" id="waitBtn"></button></div>
 <div id="rotate"><b>סובבו את הטלפון לרוחב</b><p>אם המסך לא מסתובב, בטלו את נעילת הסיבוב.</p></div>
-<script type="module" src="app.js"></script>
+<script src="boot.js"></script>
 </body>
 </html>
