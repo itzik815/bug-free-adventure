@@ -187,9 +187,10 @@ function seed(db) {
   const add = (...a) => Number(product.run(...a).lastInsertRowid);
   const main = add('main', 'חלת שניצל', 'חלת מיני קלועה עם שניצל פריך, שום קונפי, חצילים, מטבוחה, טחינה ופלפל חריף.', '/img/main.webp', 'cover', 1);
   const fries = add('side', 'צ׳יפס', 'צ׳יפס זהוב בצד.', '/img/fries.webp', 'cover', 2);
-  const zero = add('drink', 'קוקה קולה זירו', 'פחית קרה.', '/img/cola-zero.webp', 'contain', 3);
-  const classic = add('drink', 'קוקה קולה', 'פחית קרה.', '/img/cola.webp', 'contain', 4);
-  const combo = add('combo', 'חלה, צ׳יפס ושתייה', 'חלת שניצל, צ׳יפס בצד ופחית קרה לבחירה.', null, 'cover', 5);
+  add('side', 'טבעות בצל', 'טבעות בצל בציפוי פריך וזהוב.', '/img/onion-rings.webp', 'cover', 3);
+  const zero = add('drink', 'קוקה קולה זירו', 'פחית קרה.', '/img/cola-zero.webp', 'contain', 4);
+  const classic = add('drink', 'קוקה קולה', 'פחית קרה.', '/img/cola.webp', 'contain', 5);
+  const combo = add('combo', 'חלה, צ׳יפס ושתייה', 'חלת שניצל, צ׳יפס בצד ופחית קרה לבחירה.', null, 'cover', 6);
 
   const group = db.prepare('INSERT INTO option_groups (product_id, name, min, max, sort) VALUES (?,?,?,?,?)');
   const option = db.prepare('INSERT INTO options (group_id, name, price, default_on, linked_product_id, sort) VALUES (?,?,0,?,?,?)');

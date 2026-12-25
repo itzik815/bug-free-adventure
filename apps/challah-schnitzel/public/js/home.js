@@ -1,7 +1,7 @@
 import { $, $$, html, telLink, api, money, DAYS, todayDow, BLOCKED, CLOSED, brand, toast, cart, resolve, describe } from './common.js';
-import { film } from './film.js';
+import { install } from './install.js';
 
-film();
+install($('#install'), 'להתקנת האפליקציה');
 const top = $('#top'), sheet = $('#sheet'), bagbox = $('#bagbox');
 const onScroll = () => top.classList.toggle('solid', scrollY > innerHeight * .7);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -11,7 +11,7 @@ for (const d of [sheet, bagbox]) d.addEventListener('click', (e) => { if (e.targ
 
 let site;
 async function load() {
-  try { site = await api('/api/site'); } catch (e) { $('#loadErr').hidden = false; $('#loadErr').textContent = e.message; return; }
+  try { site = await api('/api/site'); } catch (e) { reel(); $('#loadErr').hidden = false; $('#loadErr').textContent = e.message; return; }
   $('#loadErr').hidden = true;
   render();
 }
@@ -74,21 +74,26 @@ function render() {
   drawBag();
 }
 
+/* The owner's uploaded film wins; otherwise the built-in cut that fits the screen. */
+const reelBox = $('#reel'), film = $('video', reelBox), pauseBtn = $('.pause', reelBox);
+let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tall = matchMedia('(max-aspect-ratio: 1/1)');
+const play = () => { if (!userPaused) film.play().catch(() => {}); }; // blocked autoplay (battery saver): the poster and the play button stay
 function reel() {
-  const box = $('#reel');
-  if (!site.heroVideo || box.firstChild) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  box.innerHTML = html`<section class="reel" aria-label="סרטון הכנת המנה"><video src="${site.heroVideo}" ${site.heroPoster && html`poster="${site.heroPoster}"`} muted loop playsinline ${!still && html`autoplay`} aria-hidden="true"></video>
-    <button class="pause" aria-label="עצירת הסרטון" aria-pressed="false">❚❚</button>
-    <div class="over"><div class="wordmark" data-brand>חלהשניצל</div><a class="btn inv" href="#menu">יאללה, מזמינים</a></div></section>`;
-  const v = $('video', box), b = $('.pause', box);
-  v.muted = true;
-  const sync = () => { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'הפעלת הסרטון' : 'עצירת הסרטון'); };
-  b.onclick = () => (v.paused ? v.play() : v.pause());
-  v.onplay = v.onpause = sync; sync();
-  v.onerror = () => { box.replaceChildren(); };
-  brand(site);
+  const src = site?.heroVideo || `/video/hero-${tall.matches ? 'tall' : 'wide'}.mp4`;
+  if (film.getAttribute('src') === src) return;
+  if (site?.heroPoster) reelBox.style.backgroundImage = `url("${site.heroPoster}")`;
+  film.classList.remove('on');
+  film.muted = true;
+  film.src = src;
+  play();
 }
+const syncFilm = () => { pauseBtn.textContent = film.paused ? '▶' : '❚❚'; pauseBtn.setAttribute('aria-label', film.paused ? 'הפעלת הסרטון' : 'עצירת הסרטון'); };
+film.onplay = film.onpause = syncFilm;
+film.onplaying = () => film.classList.add('on');
+pauseBtn.onclick = () => { userPaused = !film.paused; if (userPaused) film.pause(); else play(); };
+tall.addEventListener('change', reel);
+new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else film.pause(); }).observe(reelBox); // no decoding off screen
 
 // A combo without its own picture borrows the main dish's.
 const thumb = (p) => p && (p.image || site.products.find((x) => x.id === p.parts[0]?.productId)?.image);

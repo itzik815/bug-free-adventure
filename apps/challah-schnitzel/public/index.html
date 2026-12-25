@@ -7,8 +7,12 @@
 <meta name="description" content="חלת מיני קלועה עם שניצל פריך, שום קונפי, חצילים, מטבוחה, טחינה ופלפל חריף. משלוחים לרמות ולסביבה ואיסוף עצמי.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="חלהשניצל">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/karantina-hebrew-700-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="/img/stack-0.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/video/hero-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="/video/hero-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/home.css">
 </head>
@@ -24,26 +28,11 @@
 </header>
 
 <main>
-  <div id="reel"></div>
-  <section class="film" id="film" aria-label="חלת שניצל, שכבה אחר שכבה">
-    <div class="stage">
-      <h1 class="big wordmark" data-brand>חלהשניצל</h1>
-      <div class="stack" role="img" aria-label="חלה קלועה קטנה עם שומשום, ממולאת בשניצל פריך, ירקות, מטבוחה וטחינה">
-        <img src="/img/stack-4.webp" alt="" width="1500" height="812"><img src="/img/stack-3.webp" alt="" width="1500" height="812"><img src="/img/stack-2.webp" alt="" width="1500" height="812"><img src="/img/stack-1.webp" alt="" width="1500" height="812"><img src="/img/stack-0.webp" alt="" width="1500" height="812" fetchpriority="high">
-      </div>
-      <p class="tag display" aria-hidden="true">חלה קלועה</p>
-      <p class="tag display" aria-hidden="true">שניצל פריך</p>
-      <p class="tag display" aria-hidden="true">מטבוחה וטחינה</p>
-      <div class="intro">
-        <p>חלה קלועה, שניצל פריך, וכל מה שביניהם.</p>
-        <a class="btn inv" href="#menu">יאללה, מזמינים</a>
-        <span class="cue">גללו, היא נפתחת</span>
-      </div>
-      <div class="outro">
-        <p class="display">נסגרת, ויוצאת אליכם.</p>
-        <a class="btn inv" href="#menu">יאללה, מזמינים</a>
-      </div>
-    </div>
+  <section class="reel" id="reel" aria-label="חלת שניצל נפתחת ונסגרת">
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <h1 class="wordmark" data-brand>חלהשניצל</h1>
+    <div class="over"><p>חלה קלועה, שניצל פריך, וכל מה שביניהם.</p><a class="btn inv" href="#menu">יאללה, מזמינים</a></div>
+    <button class="pause" aria-label="הפעלת הסרטון">▶</button>
   </section>
 
   <section class="inside" id="inside" hidden>
@@ -98,6 +87,7 @@
 <footer class="foot">
   <div class="wordmark" data-brand>חלהשניצל</div>
   <a class="btn inv" href="#menu">יאללה, מזמינים</a>
+  <div id="install" hidden></div>
   <ul><li><a href="/accessibility">הצהרת נגישות</a></li><li><a href="/privacy">פרטיות</a></li><li><span>התמונות להמחשה</span></li></ul>
 </footer>
 

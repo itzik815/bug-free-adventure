@@ -1,4 +1,5 @@
 import { $, $$, html, telLink, api, money, time, dateTime, day, toast, DAYS, BLOCKED } from './common.js';
+import { install } from './install.js';
 
 const app = $('#app'), dlg = $('#dlg');
 let me, tab = 'orders', known = null, paused = false, poll, audio;
@@ -84,7 +85,8 @@ const orderCard = (o) => html`<article class="panel order ${o.status}" data-orde
 const drawLive = () => { $('#live').innerHTML = active.length ? html`${active.map(orderCard)}` : html`<p>אין הזמנות פתוחות. הזמנה חדשה תופיע כאן לבד, עם צליל.</p>`; };
 
 async function orders(v) {
-  v.innerHTML = html`<div id="setup"></div><h1>הזמנות פתוחות</h1><div class="orders" id="live"></div><div class="head"><h2>כל ההזמנות</h2><form id="find" class="field"><label class="sr" for="q">חיפוש הזמנה</label><input id="q" type="search" placeholder="שם, טלפון או מספר"></form></div><div class="orders" id="hist"></div><button class="btn s o" id="older" hidden>עוד הזמנות</button>`;
+  v.innerHTML = html`<div id="setup"></div><h1>הזמנות פתוחות</h1><div class="orders" id="live"></div><div class="head"><h2>כל ההזמנות</h2><form id="find" class="field"><label class="sr" for="q">חיפוש הזמנה</label><input id="q" type="search" placeholder="שם, טלפון או מספר"></form></div><div class="orders" id="hist"></div><button class="btn s o" id="older" hidden>עוד הזמנות</button><section class="panel" id="install" hidden></section>`;
+  install($('#install'), 'להתקין את הניהול כאפליקציה');
   v.onclick = async (e) => {
     const b = e.target.closest('[data-to]'); if (!b) return;
     const id = b.closest('[data-order]').dataset.order, to = b.dataset.to;

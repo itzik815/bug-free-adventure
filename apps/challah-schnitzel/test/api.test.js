@@ -173,3 +173,22 @@ test('admin API: login, roles, origin check, uploads, reports, backup', async ()
     assert.equal((await call('POST', '/api/admin/login', { username: 'owner', password: 'long-password-1' })).status, 429);
   } finally { srv.closeAllConnections(); srv.close(); }
 });
+
+test('installable: both manifests, their icons, the worker and the offline page are served', async () => {
+  const { db, dir } = fresh();
+  const server = createApp({ db, dataDir: dir }).listen(0);
+  try {
+    await new Promise((r) => server.once('listening', r));
+    const at = (p) => fetch(`http://127.0.0.1:${server.address().port}${p}`);
+    for (const [page, file] of [['/', '/app.webmanifest'], ['/admin', '/admin.webmanifest']]) {
+      assert.match(await (await at(page)).text(), new RegExp(`rel="manifest" href="${file}"`));
+      const res = await at(file), m = await res.json();
+      assert.match(res.headers.get('content-type'), /manifest\+json/);
+      assert.equal(m.start_url, page);
+      for (const i of m.icons) assert.equal((await at(i.src)).status, 200, i.src);
+    }
+    assert.match((await at('/sw.js')).headers.get('content-type'), /javascript/);
+    for (const p of ['/offline', '/video/hero-tall.mp4', '/video/hero-wide.mp4', '/img/onion-rings.webp']) assert.equal((await at(p)).status, 200, p);
+    assert.ok((await (await at('/api/site')).json()).products.some((p) => p.name === 'טבעות בצל' && p.price === null));
+  } finally { server.close(); }
+});
