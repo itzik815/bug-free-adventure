@@ -16,19 +16,25 @@
 .reel { position: relative; height: 100svh; min-height: 520px; background: #000 url(/video/hero-tall.webp) center / cover; color: #fff; overflow: hidden; }
 .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
 .reel video.on { opacity: 1; }
-.reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .35), transparent 26%, transparent 68%, rgb(0 0 0 / .75)); }
-.reel .wordmark { position: absolute; z-index: 1; inset-inline: 0; inset-block-start: max(62px, 8svh); text-align: center; font-size: min(33vw, 15svh); white-space: nowrap; }
-.reel .wordmark img { margin-inline: auto; max-width: 80vw; max-height: 14svh; }
+.reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .3), transparent 13%, transparent 68%, rgb(0 0 0 / .75)); }
+/* The built-in film carries the name itself; the text one is for screen readers, and shows over an uploaded film. */
+.reel:not(.own) .wordmark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reel.own .wordmark { position: absolute; z-index: 1; inset-inline: 0; inset-block-start: max(62px, 8svh); text-align: center; font-size: min(33vw, 15svh); white-space: nowrap; }
+.reel.own .wordmark img { margin-inline: auto; max-width: 80vw; max-height: 14svh; }
+.reel.still:not(.own) { background-image: url(/video/still-tall.webp); }
 .reel .over { position: absolute; z-index: 1; inset-inline: var(--gut); inset-block-end: max(26px, 4svh); display: grid; gap: 14px; justify-items: center; text-align: center; }
 .reel .over p { font-size: clamp(17px, 2vw, 22px); font-weight: 500; }
 .reel .pause { position: absolute; z-index: 2; inset-block-end: max(29px, calc(4svh + 3px)); inset-inline-end: 16px; width: 44px; height: 44px; border: 1.5px solid #fff; border-radius: 50%; font-size: 13px; }
-@media (min-width: 600px) and (max-aspect-ratio: 1/1) { .reel .wordmark { inset-block-start: 58px; font-size: 13svh; } }
-@media (min-aspect-ratio: 1/1) {
-  .reel { min-height: 340px; background-image: url(/video/hero-wide.webp); }
-  .reel::after { background: linear-gradient(rgb(0 0 0 / .3), transparent 26%); }
-  .reel .wordmark { inset-inline: var(--gut) auto; inset-block-start: auto; inset-block-end: 47%; text-align: start; font-size: min(14.6vw, 50svh); }
-  .reel .wordmark img { margin: 0; max-width: 42vw; max-height: 34svh; }
-  .reel .over { inset-inline: var(--gut) auto; inset-block-end: auto; inset-block-start: 57%; justify-items: start; text-align: start; gap: 24px; }
+.reel { background-position: 50% 35%; }
+.reel video { object-position: 50% 35%; }
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 5/4) { .reel { background-size: contain; background-repeat: no-repeat; } .reel video { object-fit: contain; } }
+@media (min-aspect-ratio: 5/4) {
+  .reel { min-height: 340px; background-image: url(/video/hero-wide.webp); background-size: cover; background-position: 50%; }
+  .reel.still:not(.own) { background-image: url(/video/still-wide.webp); }
+  .reel video { object-fit: cover; object-position: 50%; }
+  .reel::after { background: linear-gradient(rgb(0 0 0 / .3), transparent 10%); }
+  .reel .over { inset-inline: var(--gut) auto; inset-block-end: max(28px, 7svh); justify-items: start; text-align: start; gap: 20px; }
+  .reel .over p { max-width: 11em; }
 }
 
 /* ---- menu ---- */

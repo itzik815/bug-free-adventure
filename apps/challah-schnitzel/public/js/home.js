@@ -70,11 +70,15 @@ function render() {
 /* The owner's uploaded film wins; otherwise the built-in cut that fits the screen. */
 const reelBox = $('#reel'), film = $('video', reelBox), pauseBtn = $('.pause', reelBox);
 let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tall = matchMedia('(max-aspect-ratio: 1/1)');
-const play = () => { if (!userPaused) film.play().catch(() => {}); }; // blocked autoplay (battery saver): the poster and the play button stay
+const tall = matchMedia('(max-aspect-ratio: 5/4)');
+// The name is part of the built-in film, so a film that is not running shows a frame that has it.
+const still = (on) => reelBox.classList.toggle('still', on);
+if (userPaused) still(true);
+const play = () => { if (!userPaused) film.play().catch((e) => { if (e.name === 'NotAllowedError') still(true); }); }; // blocked autoplay (battery saver): the poster and the play button stay
 function reel() {
   const src = site?.heroVideo || `/video/hero-${tall.matches ? 'tall' : 'wide'}.mp4`;
   if (film.getAttribute('src') === src) return;
+  reelBox.classList.toggle('own', !!site?.heroVideo);
   if (site?.heroPoster) reelBox.style.backgroundImage = `url("${site.heroPoster}")`;
   film.classList.remove('on');
   film.muted = true;
