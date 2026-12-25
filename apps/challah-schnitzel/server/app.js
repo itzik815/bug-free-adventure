@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { backup, getSettings, setSettings, tx } from './db.js';
 import { AppError, blockedReason, loadCatalog, publicCatalog, text } from './catalog.js';
 import { availability, local } from './time.js';
-import { checkDelivery, createOrder, nextStatuses, orderDetail, phone, setStatus, zones } from './orders.js';
+import { checkDelivery, createOrder, nextStatuses, orderDetail, phone, setStatus, whatsappUrl, zones } from './orders.js';
 import { cookie, createUser, hashPassword, limiter, login, logout, sessionUser, verifyPassword } from './auth.js';
 
 const PUBLIC = new URL('../public/', import.meta.url).pathname;
@@ -67,7 +67,7 @@ export function createApp({ db, dataDir, secureCookies = false, trustProxy = fal
     orderLimiter.check(req.ip);
     const out = createOrder(db, req.body);
     if (!out.duplicate) orderLimiter.hit(req.ip);
-    res.status(out.duplicate ? 200 : 201).json({ token: out.token });
+    res.status(out.duplicate ? 200 : 201).json({ token: out.token, whatsappUrl: whatsappUrl(db, orderDetail(db, db.prepare('SELECT * FROM orders WHERE token = ?').get(out.token))) });
   });
 
   app.get('/api/orders/:token', (req, res) => {
@@ -75,7 +75,7 @@ export function createApp({ db, dataDir, secureCookies = false, trustProxy = fal
     if (!o) throw new AppError(404, 'not_found', 'לא מצאנו את ההזמנה הזאת.');
     const d = orderDetail(db, o);
     // Staff names and internal notes stay internal.
-    res.json({ ...d, events: d.events.map(({ status, at }) => ({ status, at })) });
+    res.json({ ...d, whatsappUrl: whatsappUrl(db, d), events: d.events.map(({ status, at }) => ({ status, at })) });
   });
 
   /* ---------- admin ---------- */

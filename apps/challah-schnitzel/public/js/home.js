@@ -37,13 +37,6 @@ function render() {
     return html`<button class="combo" data-p="${c.id}"><span class="parts">${pics.map((p) => html`<span class="${p.imageFit}"><img src="${p.image}" alt="" loading="lazy"></span>`)}</span><span class="name display">${c.name}</span><span class="desc">${c.description}</span>${buy(c)}</button>`;
   })}`;
 
-  // The ingredient wall is built from the real dish, so it always matches what can be ordered.
-  const inside = mains[0]?.groups[0]?.options.filter((o) => o.on).map((o) => o.name) ?? [];
-  $('#inside').hidden = !inside.length;
-  $('#inside ul').innerHTML = html`${['שניצל פריך', ...inside].map((n) => html`<li>${n}</li>`)}`;
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('lit', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -35% 0px' });
-  $$('#inside li').forEach((li) => io.observe(li));
-
   const av = site.availability;
   $('#closedNote').hidden = av.asap;
   $('#closedNote').textContent = av.asap ? '' : av.reason === 'no_hours' ? 'עוד לא פתחנו להזמנות. בינתיים אפשר להציץ בתפריט.' : CLOSED[av.reason] + (av.slots.length ? '. אפשר להזמין מראש לשעה שנוחה לכם.' : '. אפשר להציץ בתפריט ולמלא את הסל בינתיים.');

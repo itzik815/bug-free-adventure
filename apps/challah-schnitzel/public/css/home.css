@@ -31,13 +31,6 @@
   .reel .over { inset-inline: var(--gut) auto; inset-block-end: auto; inset-block-start: 57%; justify-items: start; text-align: start; gap: 24px; }
 }
 
-/* ---- what goes in ---- */
-.inside { padding: clamp(72px, 12vw, 150px) 0 0; }
-.inside h2 { font-size: 20px; font-weight: 600; padding-inline: var(--gut); margin-block-end: 18px; }
-.inside li { font-size: clamp(76px, 21vw, 230px); line-height: .86; padding: .07em var(--gut) .03em; color: #8f8f8f; transition: color .35s; }
-.inside li.lit { color: #000; }
-.inside img { width: 100%; height: min(86svh, 62vw); min-height: 300px; object-fit: cover; object-position: 45% 45%; margin-block-start: 40px; }
-
 /* ---- menu ---- */
 .menu { padding: clamp(72px, 10vw, 130px) var(--gut); display: grid; gap: clamp(28px, 4vw, 48px); }
 .menu > .display, .sec > .display { font-size: clamp(84px, 20vw, 200px); }

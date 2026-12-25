@@ -36,7 +36,7 @@ async function start(keep, was) {
       <div class="field"><label for="phone">טלפון</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" maxlength="20"></div>
       <div class="field"><label for="notes">הערות להזמנה</label><textarea id="notes" maxlength="400"></textarea></div>
       <p class="note">הפרטים משמשים רק לטיפול בהזמנה. <a href="/privacy">על הפרטיות</a></p></section>
-    <section class="card"><h2>סיכום</h2><ul class="items">${r.lines.map((l) => html`<li><b>${l.qty > 1 && html`<span class="ltr">${l.qty}×</span> `}${l.p.name}</b><span>${money(l.total)}</span><small>${describe(l)}</small></li>`)}</ul><div class="tot" id="tot"></div><p class="note">${site.paymentNote}</p></section>
+    <section class="card"><h2>סיכום</h2><ul class="items">${r.lines.map((l) => html`<li><b>${l.qty > 1 && html`<span class="ltr">${l.qty}×</span> `}${l.p.name}</b><span>${money(l.total)}</span><small>${describe(l)}</small></li>`)}</ul><div class="tot" id="tot"></div><p class="note">${site.paymentNote}</p>${site.whatsapp && html`<p class="note">בלחיצה נפתח וואטסאפ עם כל פרטי ההזמנה. נשאר רק ללחוץ שם על שליחה.</p>`}</section>
     <div style="display:grid;gap:14px"><p class="box bad" id="err" role="alert" hidden></p><button class="btn wide" id="go"></button></div>
   </form>`;
 
@@ -53,7 +53,7 @@ async function start(keep, was) {
     if (zone) $('#zone').innerHTML = !zone.ok ? html`${zone.message}` : short ? html`מינימום הזמנה למשלוח לכאן: ${money(zone.minOrder)}. חסרים ${money(zone.minOrder - r.subtotal)}.` : html`מגיעים אליכם. דמי משלוח: ${zone.fee ? money(zone.fee) : 'חינם'}.`;
     $('#tot').innerHTML = html`<span>סכום ביניים</span><span>${money(r.subtotal)}</span>${del && html`<span>משלוח</span><span>${zone?.ok ? (zone.fee ? money(zone.fee) : 'חינם') : 'לפי השכונה'}</span>`}<span class="big">סה״כ</span><span class="big">${money(total())}</span>`;
     go.disabled = busy || (del && !!zone && (!zone.ok || short));
-    go.innerHTML = busy ? 'שולחים…' : del && zone && !zone.ok ? 'אין משלוחים לכתובת הזאת' : short ? 'לא הגעתם למינימום למשלוח' : html`לשליחת ההזמנה · ${money(total())}`;
+    go.innerHTML = busy ? 'שולחים…' : del && zone && !zone.ok ? 'אין משלוחים לכתובת הזאת' : short ? 'לא הגעתם למינימום למשלוח' : html`${site.whatsapp ? 'להזמנה בוואטסאפ' : 'לשליחת ההזמנה'} · ${money(total())}`;
   };
   let seq = 0;
   const check = async () => {
@@ -85,13 +85,21 @@ async function start(keep, was) {
     if (need) return show(need[1], need[0]);
     show(); busy = true; draw();
     try {
-      const { token } = await api('/api/orders', {
+      const { token, whatsappUrl } = await api('/api/orders', {
         idempotencyKey: idem.get(), fulfillment: how(), neighborhood: v('neighborhood'), street: v('street'), house: v('house'), addressExtra: v('extra'),
         scheduledFor: v('time') || null, name: v('name'), phone: v('phone'), notes: v('notes'), expectedTotal: total(),
         items: r.lines.map(({ productId, optionIds, note, qty }) => ({ productId, optionIds, note, qty })),
       });
       idem.drop(); cart.clear();
-      location.replace('/order/' + token);
+      const page = '/order/' + token;
+      if (!whatsappUrl) return location.replace(page);
+      // Coming back from WhatsApp, by any route, lands on the order page and never on a form that was already sent.
+      history.replaceState(null, '', page);
+      main.innerHTML = html`<h1 class="display">פותחים וואטסאפ</h1><p>ההודעה עם ההזמנה מוכנה. צריך ללחוץ שם על שליחה.</p><p><a class="btn wide" href="${whatsappUrl}">וואטסאפ לא נפתח? לחצו כאן</a></p><p><a href="${page}">לעמוד ההזמנה</a></p>`;
+      let left = false;
+      document.addEventListener('visibilitychange', () => { if (document.hidden) left = true; else if (left) location.replace(page); });
+      addEventListener('pageshow', (ev) => { if (ev.persisted) location.replace(page); });
+      location.href = whatsappUrl;
     } catch (err) {
       busy = false;
       if (err.code === 'price_changed') {

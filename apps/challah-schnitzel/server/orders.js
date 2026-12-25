@@ -132,3 +132,34 @@ export function orderDetail(db, o) {
     events: db.prepare(`SELECT e.status, e.note, e.at, u.username AS by FROM order_events e LEFT JOIN users u ON u.id = e.user_id WHERE order_id = ? ORDER BY e.id`).all(o.id),
   };
 }
+
+const nis = (agorot) => `₪${agorot % 100 ? (agorot / 100).toFixed(2) : agorot / 100}`;
+const when = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+/** The message the customer sends to the shop. Built from the stored order, so the prices are the server's. */
+export function whatsappText(o) {
+  const lines = o.items.flatMap((i) => [
+    `*${i.qty} × ${i.name}* - ${nis(i.unit * i.qty)}`,
+    i.added.length > 0 && `תוספות: ${i.added.map((a) => a.name).join(', ')}`,
+    i.removed.length > 0 && `בלי: ${i.removed.join(', ')}`,
+    !!i.note && `הערה: ${i.note}`,
+  ]);
+  const delivery = o.fulfillment === 'delivery';
+  return [
+    `*הזמנה חדשה מהאתר, מספר ${o.id}*`, '',
+    ...lines, '',
+    delivery && `סכום ביניים: ${nis(o.subtotal)}`,
+    delivery && `משלוח: ${o.deliveryFee ? nis(o.deliveryFee) : 'חינם'}`,
+    `*סה״כ לתשלום: ${nis(o.total)}*`, '',
+    delivery ? `משלוח ל${o.street} ${o.house}, ${o.neighborhood}${o.addressExtra ? `, ${o.addressExtra}` : ''}` : 'איסוף עצמי',
+    `מתי: ${o.scheduledFor ? when.format(new Date(o.scheduledFor)) : 'כמה שיותר מהר'}`,
+    `שם: ${o.name}`, `טלפון: ${o.phone}`,
+    !!o.notes && `הערות: ${o.notes}`,
+  ].filter((l) => l === '' || l).join('\n');
+}
+
+/** null when no WhatsApp number is set, or when the order is no longer waiting for the shop. */
+export function whatsappUrl(db, o) {
+  const { whatsapp } = getSettings(db);
+  return whatsapp && o.status === 'new' ? `https://wa.me/972${whatsapp.slice(1)}?text=${encodeURIComponent(whatsappText(o))}` : null;
+}

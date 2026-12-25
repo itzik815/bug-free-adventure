@@ -117,7 +117,7 @@ async function setup() {
     ['שעות פעילות', s.hours.some((d) => d.length), 'settings'],
     ['כתובת לאיסוף עצמי', !s.pickupEnabled || !!s.address, 'settings'],
     ['דמי משלוח לכל אזור פעיל', !s.deliveryEnabled || (z.some((x) => x.active) && z.filter((x) => x.active).every((x) => x.fee !== null)), 'delivery'],
-    ['טלפון', !!s.phone, 'settings'], ['לוגו', !!s.logo, 'settings'], ['סרטון פתיחה', !!s.heroVideo, 'settings'], ['תעודת כשרות', !!s.kosherCertificate && !!s.kosherAuthority && !!s.kosherValidUntil, 'settings'],
+    ['וואטסאפ לקבלת הזמנות', !!s.whatsapp, 'settings'], ['טלפון', !!s.phone, 'settings'], ['לוגו', !!s.logo, 'settings'], ['סרטון פתיחה', !!s.heroVideo, 'settings'], ['תעודת כשרות', !!s.kosherCertificate && !!s.kosherAuthority && !!s.kosherValidUntil, 'settings'],
   ];
   if (!$('#setup') || steps.every((x) => x[1])) return;
   $('#setup').innerHTML = html`<section class="panel setup"><h2>מה חסר כדי לפתוח</h2><ul>${steps.map(([n, ok, t]) => html`<li class="${ok ? 'ok' : ''}">${ok ? html`${n}<span class="sr">, הוגדר</span>` : html`<button class="link" data-tab2="${t}">${n}</button>`}</li>`)}</ul></section>`;
@@ -281,7 +281,7 @@ async function settings(v) {
     <section class="panel"><h2>שעות פעילות</h2><p class="note">שעת סגירה אחרי חצות? כותבים אותה כרגיל, למשל 18:00 עד 01:00.</p><div id="hrs"></div>
       <h2>ימים סגורים (חגים, חופשה)</h2><div id="cls"></div><div class="win"><label class="sr" for="cd">תאריך סגור</label><input type="date" id="cd"><button type="button" class="btn s o" data-a="addc">הוספה</button></div>
       <div class="field"><label for="preorderDays">הזמנות מראש</label><select id="preorderDays">${[0, 1, 2, 3, 7].map((n) => html`<option value="${n}" ${n === s.preorderDays && html`selected`}>${n === 0 ? 'רק כשפתוח' : n === 1 ? 'עד מחר' : `עד ${n} ימים קדימה`}</option>`)}</select></div></section>
-    <section class="panel"><h2>פרטי העסק</h2>${fld('phone', 'טלפון', s.phone, html`type="tel" dir="ltr"`)}${fld('whatsapp', 'וואטסאפ', s.whatsapp, html`type="tel" dir="ltr"`)}${fld('address', 'כתובת לאיסוף עצמי', s.address, html`maxlength="160"`)}${fld('paymentNote', 'איך משלמים (מוצג בסיום ההזמנה)', s.paymentNote, html`maxlength="200"`)}</section>
+    <section class="panel"><h2>פרטי העסק</h2>${fld('phone', 'טלפון', s.phone, html`type="tel" dir="ltr"`)}${fld('whatsapp', 'וואטסאפ שאליו נשלחות ההזמנות', s.whatsapp, html`type="tel" dir="ltr"`)}${fld('address', 'כתובת לאיסוף עצמי', s.address, html`maxlength="160"`)}${fld('paymentNote', 'איך משלמים (מוצג בסיום ההזמנה)', s.paymentNote, html`maxlength="200"`)}</section>
     <section class="panel"><h2>מיתוג</h2>${fileIn('logo', 'לוגו (לבן על רקע שקוף)', s.logo)}${fileIn('heroVideo', 'סרטון פתיחה, MP4 או WebM עד 80MB', s.heroVideo, 'video')}${fileIn('heroPoster', 'תמונה שמופיעה עד שהסרטון נטען', s.heroPoster)}</section>
     <section class="panel"><h2>כשרות</h2><p class="note">מוצג באתר רק כשיש תעודה, גוף כשרות ותוקף שלא עבר.</p>${fld('kosherAuthority', 'גוף הכשרות, כמו שכתוב בתעודה', s.kosherAuthority, html`maxlength="120"`)}${fld('kosherText', 'פרטים נוספים', s.kosherText, html`maxlength="400"`)}${fld('kosherValidUntil', 'בתוקף עד', s.kosherValidUntil, html`type="date"`)}${fileIn('kosherCertificate', 'צילום התעודה', s.kosherCertificate)}</section>
     <section class="panel"><h2>שאלות נפוצות</h2><div id="fq" style="display:grid;gap:14px"></div><button type="button" class="btn s o" data-a="addf">שאלה חדשה</button></section>

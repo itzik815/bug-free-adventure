@@ -8,7 +8,7 @@ import { openDb, setSettings, getSettings, DEFAULT_SETTINGS } from '../server/db
 import { createApp } from '../server/app.js';
 import { createUser } from '../server/auth.js';
 import { availability, isOpenAt } from '../server/time.js';
-import { checkDelivery, createOrder, phone, setStatus } from '../server/orders.js';
+import { checkDelivery, createOrder, orderDetail, phone, setStatus, whatsappUrl } from '../server/orders.js';
 
 const dirs = [];
 const fresh = () => { const d = mkdtempSync(join(tmpdir(), 'cs-')); dirs.push(d); return { dir: d, db: openDb(join(d, 't.db')) }; };
@@ -191,4 +191,19 @@ test('installable: both manifests, their icons, the worker and the offline page 
     for (const p of ['/offline', '/video/hero-tall.mp4', '/video/hero-wide.mp4', '/img/onion-rings.webp']) assert.equal((await at(p)).status, 200, p);
     assert.ok((await (await at('/api/site')).json()).products.some((p) => p.name === 'טבעות בצל' && p.price === null));
   } finally { server.close(); }
+});
+
+test('WhatsApp message: full order with server prices, only when a number is set and the order is new', () => {
+  const { db, id, opt } = configured();
+  const items = [{ productId: id['חלת שניצל'], qty: 2, optionIds: ['שום קונפי', 'חצילים', 'מטבוחה', 'טחינה'].map((n) => opt[n]), note: 'חתוך & עטוף #1' }, { productId: id['טבעות בצל'], qty: 1 }];
+  const { id: oid } = createOrder(db, body(items, 12700, { fulfillment: 'delivery', neighborhood: 'רמות א׳', street: 'הרחוב', house: '3', addressExtra: 'קומה 2' }));
+  const get = () => orderDetail(db, db.prepare('SELECT * FROM orders WHERE id = ?').get(oid));
+  assert.equal(whatsappUrl(db, get()), null);
+  setSettings(db, { whatsapp: '0501234567' });
+  const u = new URL(whatsappUrl(db, get()));
+  assert.equal(u.origin + u.pathname, 'https://wa.me/972501234567');
+  assert.equal(u.searchParams.get('text'), [`*הזמנה חדשה מהאתר, מספר ${oid}*`, '', '*2 × חלת שניצל* - ₪100', 'בלי: פלפל חריף', 'הערה: חתוך & עטוף #1', '*1 × טבעות בצל* - ₪15', '',
+    'סכום ביניים: ₪115', 'משלוח: ₪12', '*סה״כ לתשלום: ₪127*', '', 'משלוח להרחוב 3, רמות א׳, קומה 2', 'מתי: כמה שיותר מהר', 'שם: בודק', 'טלפון: 0501234567'].join('\n'));
+  setStatus(db, oid, 'confirmed', null);
+  assert.equal(whatsappUrl(db, get()), null);
 });
