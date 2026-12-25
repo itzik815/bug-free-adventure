@@ -207,3 +207,20 @@ test('WhatsApp message: full order with server prices, only when a number is set
   setStatus(db, oid, 'confirmed', null);
   assert.equal(whatsappUrl(db, get()), null);
 });
+
+test('admin board: open orders, plus only what was finished today', async () => {
+  const { db, dir, id } = configured();
+  createUser(db, 'staff', 'long-password-2', 'staff');
+  const mk = (...path) => { const { id: o } = createOrder(db, body([{ productId: id['צ׳יפס'], qty: 1 }], 1500)); path.forEach((s) => setStatus(db, o, s, null)); return o; };
+  const waiting = mk(), out = mk('confirmed', 'preparing', 'ready', 'completed'), old = mk('confirmed', 'preparing', 'ready', 'completed');
+  mk('cancelled');
+  db.prepare("UPDATE orders SET updated_at = ?, local_date = '2020-01-01' WHERE id = ?").run('2020-01-01T10:00:00.000Z', old);
+  const srv = createApp({ db, dataDir: dir }).listen(0);
+  try {
+    await new Promise((r) => srv.once('listening', r));
+    const base = `http://127.0.0.1:${srv.address().port}/api/admin/`;
+    const cookie = (await fetch(base + 'login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'staff', password: 'long-password-2' }) })).headers.get('set-cookie').split(';')[0];
+    const r = await (await fetch(base + 'orders?view=active', { headers: { cookie } })).json();
+    assert.deepEqual([r.orders.map((o) => o.id), r.done.map((o) => o.id), r.today], [[waiting], [out], 2]);
+  } finally { srv.close(); }
+});

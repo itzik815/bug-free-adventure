@@ -123,7 +123,15 @@ export function createApp({ db, dataDir, secureCookies = false, trustProxy = fal
       const like = `%${q.replace(/[%_\\]/g, '\\$&')}%`;
       rows = db.prepare(`SELECT * FROM orders WHERE id < ? AND (customer_name LIKE ? ESCAPE '\\' OR customer_phone LIKE ? ESCAPE '\\' OR id = ?) ORDER BY id DESC LIMIT 30`).all(before, like, phone(q) ?? like, Number(q) || -1);
     } else rows = db.prepare('SELECT * FROM orders WHERE id < ? ORDER BY id DESC LIMIT 30').all(before);
-    res.json({ orders: rows.map(adminOrder), paused: getSettings(db).ordersPaused });
+    const out = { orders: rows.map(adminOrder), paused: getSettings(db).ordersPaused };
+    if (req.query.view === 'active') {
+      // The board also shows what was finished today, by the Jerusalem day it was finished on.
+      const today = local(new Date()).date;
+      out.done = db.prepare("SELECT * FROM orders WHERE status = 'completed' AND updated_at >= ? ORDER BY updated_at DESC").all(new Date(Date.now() - 26 * 3600e3).toISOString())
+        .filter((o) => local(new Date(o.updated_at)).date === today).map(adminOrder);
+      out.today = db.prepare("SELECT count(*) AS n FROM orders WHERE local_date = ? AND status <> 'cancelled'").get(today).n;
+    }
+    res.json(out);
   });
   admin.post('/orders/:id/status', (req, res) => {
     setStatus(db, Number(req.params.id), req.body?.status, req.user.id, req.body?.note);

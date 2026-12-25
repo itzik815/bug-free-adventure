@@ -59,17 +59,26 @@ function ring() {
   if (!audio) return;
   [0, .22, .44].forEach((d, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + d; o.frequency.value = [660, 880, 1100][i]; g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .36); });
 }
-let active = [], sig = '';
+// Where an order stands, in the words of the counter. Every open order is in exactly one stage.
+const STAGES = [
+  ['check', 'בבדיקה', 'מחכות לאישור שלך', (o) => o.status === 'new'],
+  ['pack', 'מכינים ואורזים', 'אושרו או כבר בהכנה', (o) => o.status === 'confirmed' || o.status === 'preparing'],
+  ['courier', 'מחכות לשליח', 'ארוזות, עוד לא יצאו', (o) => o.status === 'ready' && o.fulfillment === 'delivery'],
+  ['pickup', 'מחכות לאיסוף', 'ארוזות, הלקוח בא לקחת', (o) => o.status === 'ready' && o.fulfillment === 'pickup'],
+  ['road', 'במשלוח', 'השליח בדרך', (o) => o.status === 'delivering'],
+  ['done', 'נמסרו היום', 'הגיעו ללקוח', (o) => o.status === 'completed'],
+];
+let active = [], done = [], today = 0, stage = null, sig = '';
 async function watch() {
   let r;
   try { r = await call('orders?view=active'); } catch (e) { if (me) $('#pause').textContent = 'אין חיבור'; return; }
-  active = r.orders; paused = r.paused; drawPause();
+  active = r.orders; done = r.done; today = r.today; paused = r.paused; drawPause();
   const fresh = active.filter((o) => o.status === 'new');
   if (known && fresh.some((o) => !known.has(o.id))) { ring(); navigator.vibrate?.([200, 100, 200]); toast('הזמנה חדשה!'); }
   known = new Set([...(known ?? []), ...active.map((o) => o.id)]);
   const b = $('[data-tab=orders] b'); b.hidden = !fresh.length; b.textContent = fresh.length;
   document.title = fresh.length ? `(${fresh.length}) הזמנות חדשות` : 'ניהול · חלהשניצל';
-  const s = JSON.stringify(active.map((o) => [o.id, o.status]));
+  const s = JSON.stringify([today, ...active, ...done].map((o) => [o.id ?? o, o.status]));
   if (tab === 'orders' && $('#live') && s !== sig) { sig = s; drawLive(); }
 }
 const orderCard = (o) => html`<article class="panel order ${o.status}" data-order="${o.id}">
@@ -82,12 +91,22 @@ const orderCard = (o) => html`<article class="panel order ${o.status}" data-orde
   <p><b>${money(o.total)}</b>${o.deliveryFee > 0 && html` <span class="mute">כולל משלוח ${money(o.deliveryFee)}</span>`}</p>
   ${o.next.length > 0 && html`<div class="acts">${o.next.map((s) => html`<button class="btn s ${s === 'cancelled' ? 'o' : ''}" data-to="${s}">${NEXT[s]}</button>`)}</div>`}
   <details><summary class="mute">מה קרה עם ההזמנה</summary>${o.events.map((e) => html`<p class="mute">${STATUS[e.status]}, ${dateTime(e.at)}${e.by && html`, ${e.by}`}${e.note && html`: ${e.note}`}</p>`)}</details></article>`;
-const drawLive = () => { $('#live').innerHTML = active.length ? html`${active.map(orderCard)}` : html`<p>אין הזמנות פתוחות. הזמנה חדשה תופיע כאן לבד, עם צליל.</p>`; };
+function drawLive() {
+  const all = STAGES.map(([key, name, hint, is]) => ({ key, name, hint, list: (key === 'done' ? done : active).filter(is) }));
+  const focus = document.activeElement?.dataset?.stage;
+  $('#sum').innerHTML = html`<b>${active.length}</b> פתוחות עכשיו, <b>${today}</b> התקבלו היום`;
+  $('#board').innerHTML = html`${all.map((g) => html`<button class="${g.key === 'check' && g.list.length ? 'hot' : ''}" data-stage="${g.key}" aria-pressed="${g.key === stage}"><b>${g.list.length}</b><span>${g.name}</span></button>`)}`;
+  if (focus) $(`[data-stage=${focus}]`).focus();
+  const show = all.filter((g) => (stage ? g.key === stage : g.key !== 'done' && g.list.length));
+  $('#live').innerHTML = show.length ? html`${show.map((g) => html`<section class="stage"><h2>${g.name} <small class="mute">${g.hint}</small></h2>${g.list.length ? html`<div class="orders">${g.list.map(orderCard)}</div>` : html`<p class="mute">אין כרגע הזמנות כאן.</p>`}</section>`)}` : html`<p>אין הזמנות פתוחות. הזמנה חדשה תופיע כאן לבד, עם צליל.</p>`;
+}
 
 async function orders(v) {
-  v.innerHTML = html`<div id="setup"></div><h1>הזמנות פתוחות</h1><div class="orders" id="live"></div><div class="head"><h2>כל ההזמנות</h2><form id="find" class="field"><label class="sr" for="q">חיפוש הזמנה</label><input id="q" type="search" placeholder="שם, טלפון או מספר"></form></div><div class="orders" id="hist"></div><button class="btn s o" id="older" hidden>עוד הזמנות</button><section class="panel" id="install" hidden></section>`;
+  v.innerHTML = html`<div class="head"><h1>מצב ההזמנות</h1><p id="sum"></p></div><div class="board" id="board" role="group" aria-label="סינון לפי שלב"></div><div class="stages" id="live"></div><div id="setup"></div><div class="head"><h2>כל ההזמנות</h2><form id="find" class="field"><label class="sr" for="q">חיפוש הזמנה</label><input id="q" type="search" placeholder="שם, טלפון או מספר"></form></div><div class="orders" id="hist"></div><button class="btn s o" id="older" hidden>עוד הזמנות</button><section class="panel" id="install" hidden></section>`;
   install($('#install'), 'להתקין את הניהול כאפליקציה');
   v.onclick = async (e) => {
+    const s = e.target.closest('[data-stage]');
+    if (s) { stage = stage === s.dataset.stage ? null : s.dataset.stage; return drawLive(); } // a second tap shows everything again
     const b = e.target.closest('[data-to]'); if (!b) return;
     const id = b.closest('[data-order]').dataset.order, to = b.dataset.to;
     let note = '';

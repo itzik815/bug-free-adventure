@@ -21,6 +21,16 @@ body { background: #f4f4f4; font-size: 16px; }
 .btn.o:hover { background: #000; color: #fff; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 14px; align-content: start; }
 .orders { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.board button { background: #fff; border: 1.5px solid #aaa; border-radius: 6px; padding: 12px 6px 10px; display: grid; gap: 2px; justify-items: center; align-content: start; text-align: center; }
+.board b { font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.board span { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.board .hot { border: 3px solid #000; padding: 10.5px 4.5px 8.5px; }
+.board [aria-pressed=true] { background: #000; border-color: #000; color: #fff; }
+.stages, .stage { display: grid; gap: 14px; }
+.stages { gap: 28px; }
+.stage h2 small { font-weight: 400; margin-inline-start: 6px; }
+@media (min-width: 800px) { .board { grid-template-columns: repeat(6, 1fr); } .board b { font-size: 44px; } }
 .order.new { border: 3px solid #000; }
 .order .t { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .order .t b { font-size: 24px; }
