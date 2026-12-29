@@ -48,6 +48,7 @@ const drawPause = () => { const b = $('#pause'); if (!b) return; b.textContent =
 function go(t) {
   tab = t;
   $$('[data-tab]').forEach((b) => (b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  $('#view').className = 'wrap';
   $('#view').innerHTML = html`<p>טוענים…</p>`;
   VIEWS[t]($('#view')).catch((e) => { if (me && tab === t) $('#view').innerHTML = html`<p class="err">${e.message}</p><button class="btn s" data-retry>לנסות שוב</button>`; });
 }
@@ -81,24 +82,43 @@ async function watch() {
   const s = JSON.stringify([today, ...active, ...done].map((o) => [o.id ?? o, o.status]));
   if (tab === 'orders' && $('#live') && s !== sig) { sig = s; drawLive(); }
 }
+const since = (iso) => { const m = Math.max(0, Math.floor((Date.now() - new Date(iso)) / 6e4)); return m < 1 ? 'עכשיו' : m < 60 ? `לפני ${m} דק׳` : m < 1440 ? `לפני ${Math.floor(m / 60)} שע׳` : 'לפני יותר מיום'; };
+setInterval(() => $$('[data-since]').forEach((x) => { x.textContent = since(x.dataset.since); }), 30e3);
 const orderCard = (o) => html`<article class="panel order ${o.status}" data-order="${o.id}">
-  <div class="t"><b class="ltr">#${o.id}</b><span class="badge ${o.status === 'new' ? '' : 'l'}">${STATUS[o.status]}</span></div>
-  <p><b>${o.fulfillment === 'delivery' ? 'משלוח' : 'איסוף עצמי'}</b>, ${o.scheduledFor ? html`<b>ל${dateTime(o.scheduledFor)}</b>` : 'כמה שיותר מהר'} <span class="mute">(התקבלה ${dateTime(o.createdAt)})</span></p>
+  <div class="t"><b class="ltr">#${o.id}</b>${!o.scheduledFor && !['completed', 'cancelled'].includes(o.status) && html`<span class="mute" data-since="${o.createdAt}">${since(o.createdAt)}</span>`}<span class="badge ${o.status === 'new' ? '' : 'l'}">${STATUS[o.status]}</span></div>
+  <p><b>${o.fulfillment === 'delivery' ? 'משלוח' : 'איסוף עצמי'}</b>, ${o.scheduledFor ? html`<b>ל${dateTime(o.scheduledFor)}</b>` : 'כמה שיותר מהר'} <span class="mute">(התקבלה ${day(o.createdAt) === day(new Date()) ? 'ב-' + time(o.createdAt) : dateTime(o.createdAt)})</span></p>
   <ul>${o.items.map((i) => html`<li><b><span class="ltr">${i.qty}×</span> ${i.name}</b>${i.added.length > 0 && html`<small style="display:block">${i.added.map((a) => a.name).join(', ')}</small>`}${i.removed.length > 0 && html`<span class="out">בלי ${i.removed.join(', ')}</span>`}${i.note && html`<span class="out">${i.note}</span>`}</li>`)}</ul>
   ${o.notes && html`<p class="box">${o.notes}</p>`}
   <p>${o.name}, ${telLink(o.phone)}${o.phone.startsWith('05') && html` · <a href="https://wa.me/972${o.phone.slice(1)}" target="_blank" rel="noopener">וואטסאפ</a>`}</p>
   ${o.fulfillment === 'delivery' && html`<p>${o.street} ${o.house}, ${o.neighborhood}${o.addressExtra && html`, ${o.addressExtra}`}</p>`}
   <p><b>${money(o.total)}</b>${o.deliveryFee > 0 && html` <span class="mute">כולל משלוח ${money(o.deliveryFee)}</span>`}</p>
   ${o.next.length > 0 && html`<div class="acts">${o.next.map((s) => html`<button class="btn s ${s === 'cancelled' ? 'o' : ''}" data-to="${s}">${NEXT[s]}</button>`)}</div>`}
+  <button class="link print" data-print="${o.id}">הדפסת פתק</button>
   <details><summary class="mute">מה קרה עם ההזמנה</summary>${o.events.map((e) => html`<p class="mute">${STATUS[e.status]}, ${dateTime(e.at)}${e.by && html`, ${e.by}`}${e.note && html`: ${e.note}`}</p>`)}</details></article>`;
+/* On a computer the stages stand side by side; on a phone they are counters to tap. */
+const wide = matchMedia('(min-width: 1100px)');
+wide.addEventListener('change', () => { if (tab === 'orders' && $('#live')) drawLive(); });
+const seenOrders = new Map();
+const slip = document.body.appendChild(Object.assign(document.createElement('section'), { id: 'slip' }));
+/** The note that goes with the bag. Printed on its own, whatever the printer. */
+function printOrder(o) {
+  slip.innerHTML = html`<h1>הזמנה <span class="ltr">${o.id}</span></h1><p><b>${o.fulfillment === 'delivery' ? 'משלוח' : 'איסוף עצמי'}</b>, ${o.scheduledFor ? dateTime(o.scheduledFor) : 'כמה שיותר מהר'}</p>
+    <ul>${o.items.map((i) => html`<li><b><span class="ltr">${i.qty}×</span> ${i.name}</b>${i.added.length > 0 && html`<br>${i.added.map((a) => a.name).join(', ')}`}${i.removed.length > 0 && html`<br><b>בלי ${i.removed.join(', ')}</b>`}${i.note && html`<br><b>${i.note}</b>`}</li>`)}</ul>
+    ${o.notes && html`<p><b>${o.notes}</b></p>`}<p>${o.name}, <span class="ltr">${o.phone}</span></p>${o.fulfillment === 'delivery' && html`<p>${o.street} ${o.house}, ${o.neighborhood}${o.addressExtra && html`, ${o.addressExtra}`}</p>`}<p><b>סה״כ ${money(o.total)}</b></p>`;
+  print();
+}
 function drawLive() {
   const all = STAGES.map(([key, name, hint, is]) => ({ key, name, hint, list: (key === 'done' ? done : active).filter(is) }));
   const focus = document.activeElement?.dataset?.stage;
   $('#sum').innerHTML = html`<b>${active.length}</b> פתוחות עכשיו, <b>${today}</b> התקבלו היום`;
   $('#board').innerHTML = html`${all.map((g) => html`<button class="${g.key === 'check' && g.list.length ? 'hot' : ''}" data-stage="${g.key}" aria-pressed="${g.key === stage}"><b>${g.list.length}</b><span>${g.name}</span></button>`)}`;
   if (focus) $(`[data-stage=${focus}]`).focus();
-  const show = all.filter((g) => (stage ? g.key === stage : g.key !== 'done' && g.list.length));
-  $('#live').innerHTML = show.length ? html`${show.map((g) => html`<section class="stage"><h2>${g.name} <small class="mute">${g.hint}</small></h2>${g.list.length ? html`<div class="orders">${g.list.map(orderCard)}</div>` : html`<p class="mute">אין כרגע הזמנות כאן.</p>`}</section>`)}` : html`<p>אין הזמנות פתוחות. הזמנה חדשה תופיע כאן לבד, עם צליל.</p>`;
+  if (wide.matches && stage !== 'done') stage = null; // the lanes already show every open stage
+  const cols = wide.matches && !stage;
+  $('#live').classList.toggle('lanes', cols && active.length > 0);
+  for (const o of [...active, ...done]) seenOrders.set(o.id, o);
+  const show = all.filter((g) => (cols ? g.key !== 'done' && active.length : stage ? g.key === stage : g.key !== 'done' && g.list.length));
+  $('#live').innerHTML = show.length ? html`${show.map((g) => html`<section class="stage"><h2>${g.name} <small class="mute">${cols ? g.list.length : g.hint}</small></h2>${g.list.length ? html`<div class="orders">${g.list.map(orderCard)}</div>` : html`<p class="mute none">אין כרגע הזמנות כאן.</p>`}</section>`)}` : html`<p>אין הזמנות פתוחות. הזמנה חדשה תופיע כאן לבד, עם צליל.</p>`;
 }
 
 async function orders(v) {
@@ -107,6 +127,8 @@ async function orders(v) {
   v.onclick = async (e) => {
     const s = e.target.closest('[data-stage]');
     if (s) { stage = stage === s.dataset.stage ? null : s.dataset.stage; return drawLive(); } // a second tap shows everything again
+    const pr = e.target.closest('[data-print]');
+    if (pr) return printOrder(seenOrders.get(+pr.dataset.print));
     const b = e.target.closest('[data-to]'); if (!b) return;
     const id = b.closest('[data-order]').dataset.order, to = b.dataset.to;
     let note = '';
@@ -118,6 +140,7 @@ async function orders(v) {
   const hist = async (more) => {
     const r = await call(`orders?q=${encodeURIComponent($('#q').value)}${more ? `&before=${last}` : ''}`);
     if (!$('#hist')) return;
+    for (const o of r.orders) seenOrders.set(o.id, o);
     const h = html`${r.orders.map(orderCard)}`;
     if (more) $('#hist').insertAdjacentHTML('beforeend', h); else $('#hist').innerHTML = r.orders.length ? h : html`<p class="mute">אין הזמנות להצגה.</p>`;
     last = r.orders.at(-1)?.id; $('#older').hidden = r.orders.length < 30;
@@ -125,6 +148,7 @@ async function orders(v) {
   $('#find').onsubmit = (e) => { e.preventDefault(); quiet(hist()); };
   $('#q').onsearch = () => quiet(hist());
   $('#older').onclick = () => quiet(hist(true));
+  v.classList.add('full');
   sig = ''; await watch(); drawLive(); await hist();
   if (me.role === 'owner') await setup();
 }
@@ -185,7 +209,8 @@ const fileUrl = (id) => $(`[data-file="${id}"]`).dataset.url;
 /* ---------- menu ---------- */
 async function menu(v) {
   const list = await call('products'), owner = me.role === 'owner';
-  v.innerHTML = html`<div class="head"><h1>התפריט</h1>${owner && html`<button class="btn s" data-new>מוצר חדש</button>`}</div><div class="orders">${list.map((p) => html`<article class="panel" data-id="${p.id}"><div class="prod">${p.image ? html`<img class="${p.image_fit}" src="${p.image}" alt="">` : html`<span class="ph"></span>`}<b>${p.name}</b><b>${p.price === null ? html`<span class="err">אין מחיר</span>` : money(p.price)}</b><span class="mute">${KIND[p.kind]}${p.stock !== null && `, במלאי: ${p.stock}`}${p.active && p.blocked === 'out_of_stock' && ', אזל'}</span>
+  const pic = (p) => p.image || list.find((x) => x.id === p.items[0]?.product_id)?.image; // a combo shows its main dish
+  v.innerHTML = html`<div class="head"><h1>התפריט</h1>${owner && html`<button class="btn s" data-new>מוצר חדש</button>`}</div><div class="orders">${list.map((p) => html`<article class="panel" data-id="${p.id}"><div class="prod">${pic(p) ? html`<img class="${p.image_fit}" src="${pic(p)}" alt="">` : html`<span class="ph"></span>`}<b>${p.name}</b><b>${p.price === null ? html`<span class="err">אין מחיר</span>` : money(p.price)}</b><span class="mute">${KIND[p.kind]}${p.stock !== null && `, במלאי: ${p.stock}`}${p.active && p.blocked === 'out_of_stock' && ', אזל'}</span>
     <div class="acts">${sw('on' + p.id, 'מופיע בתפריט', p.active)}<button class="btn s o" data-stock>מלאי</button>${owner && html`<button class="btn s" data-edit>עריכה</button>`}</div></div></article>`)}</div>`;
   const reload = () => tab === 'menu' && menu(v);
   v.onclick = async (e) => {

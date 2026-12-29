@@ -188,7 +188,10 @@ test('installable: both manifests, their icons, the worker and the offline page 
       for (const i of m.icons) assert.equal((await at(i.src)).status, 200, i.src);
     }
     assert.match((await at('/sw.js')).headers.get('content-type'), /javascript/);
-    for (const p of ['/offline', '/video/hero-tall.mp4', '/video/hero-wide.mp4', '/video/still-tall.webp', '/video/still-wide.webp', '/img/onion-rings.webp']) assert.equal((await at(p)).status, 200, p);
+    const home = await (await at('/')).text();
+    assert.match(home, /og:image" content="http:\/\/[^"%]+\/img\/share\.jpg"/);
+    assert.ok(!home.includes('%ORIGIN%'));
+    for (const p of ['/offline', '/video/hero-tall.mp4', '/video/hero-wide.mp4', '/video/still-tall.webp', '/video/still-wide.webp', '/img/onion-rings.webp', '/img/share.jpg']) assert.equal((await at(p)).status, 200, p);
     assert.ok((await (await at('/api/site')).json()).products.some((p) => p.name === 'טבעות בצל' && p.price === null));
   } finally { server.close(); }
 });

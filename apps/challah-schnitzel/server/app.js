@@ -1,5 +1,5 @@
 import express from 'express';
-import { createWriteStream, mkdirSync, openSync, readSync, closeSync, rmSync, renameSync } from 'node:fs';
+import { createWriteStream, mkdirSync, readFileSync, openSync, readSync, closeSync, rmSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { pipeline } from 'node:stream/promises';
@@ -343,6 +343,13 @@ export function createApp({ db, dataDir, secureCookies = false, trustProxy = fal
   /* ---------- pages ---------- */
   app.use('/media', express.static(media, { immutable: true, maxAge: '1y' }));
   app.use('/fonts', express.static(join(PUBLIC, 'fonts'), { immutable: true, maxAge: '1y' }));
+  // WhatsApp and search engines need full addresses in the share tags.
+  const home = readFileSync(join(PUBLIC, 'index.html'), 'utf8');
+  app.get('/', (req, res) => {
+    const host = /^[\w.:-]+$/.test(req.headers.host ?? '') ? req.headers.host : 'localhost';
+    res.set('Cache-Control', 'no-cache').type('html').send(home.replaceAll('%ORIGIN%', `${req.protocol}://${host}`));
+  });
+  app.get('/index.html', (req, res) => res.redirect(301, '/'));
   app.use(express.static(PUBLIC, { extensions: ['html'], maxAge: 0 }));
   app.get('/order/:token', (req, res) => res.set('Referrer-Policy', 'no-referrer').sendFile(join(PUBLIC, 'order.html')));
   app.use((req, res) => res.status(404).sendFile(join(PUBLIC, '404.html')));

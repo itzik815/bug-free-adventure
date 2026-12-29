@@ -6,6 +6,16 @@
 <title>חלהשניצל · חלת מיני קלועה עם שניצל פריך, ירושלים</title>
 <meta name="description" content="חלת מיני קלועה עם שניצל פריך, שום קונפי, חצילים, מטבוחה, טחינה ופלפל חריף. משלוחים לרמות ולסביבה ואיסוף עצמי.">
 <meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="חלהשניצל">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="חלהשניצל · חלה קלועה, שניצל פריך">
+<meta property="og:description" content="מזמינים באתר, במשלוח לרמות ולסביבה או באיסוף עצמי.">
+<meta property="og:url" content="%ORIGIN%/">
+<meta property="og:image" content="%ORIGIN%/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/app.webmanifest">
@@ -22,7 +32,7 @@
   <a class="brand wordmark" href="/" data-brand>חלהשניצל</a>
   <nav aria-label="ראשי"><a href="#menu">התפריט</a><a href="#delivery">משלוחים ואיסוף</a><a href="#faq">שאלות</a><a href="#contact">יצירת קשר</a></nav>
   <div class="acts">
-    <button class="bag" id="bagBtn" aria-label="הסל, ריק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16l-1.2 13H5.2L4 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><b hidden></b></button>
+    <button class="bag" id="bagBtn" aria-label="הסל, ריק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16l-1.2 13H5.2L4 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><b hidden></b><span id="bagSum"></span></button>
     <a class="btn inv" href="#menu">להזמנה</a>
   </div>
 </header>
@@ -67,7 +77,7 @@
     </div>
   </section>
 
-  <section class="sec" id="contact" aria-label="שעות ויצירת קשר" style="padding-block-start:0">
+  <section class="sec" id="contact" aria-label="שעות ויצירת קשר">
     <div class="two">
       <div><h3>מתי פתוח</h3><div id="hours"></div></div>
       <div><h3>דברו איתנו</h3><div class="contact" id="contactList"></div></div>
@@ -75,7 +85,7 @@
     <div class="kosher" id="kosher" hidden></div>
   </section>
 
-  <section class="sec faq" id="faq" aria-labelledby="faqT" style="padding-block-start:0" hidden><h2 class="display" id="faqT">שאלות</h2><div id="faqList"></div></section>
+  <section class="sec faq" id="faq" aria-labelledby="faqT" hidden><h2 class="display" id="faqT">שאלות</h2><div id="faqList"></div></section>
 </main>
 
 <footer class="foot">

@@ -23,14 +23,14 @@ async function load() {
     last = state;
     main.innerHTML = html`<div><h1 class="display">${off ? 'ההזמנה בוטלה' : o.status === 'new' ? (o.whatsappUrl ? 'סוגרים בוואטסאפ' : 'קיבלנו!') : o.status === 'completed' ? 'בתיאבון' : 'בדרך להיות מוכן'}</h1>
       <p style="font-size:20px">הזמנה מספר <b class="ltr">${o.id}</b>${o.scheduledFor && html`, ל${dateTime(o.scheduledFor)}`}</p></div>
-    ${o.whatsappUrl && html`<section class="card"><h2>שלחתם לנו את ההודעה?</h2><p>את ההזמנה והתשלום סוגרים בוואטסאפ. אם עוד לא שלחתם, זה הזמן.</p><a class="btn wide" href="${o.whatsappUrl}">לשליחה בוואטסאפ</a></section>`}
+    <div class="split"><div class="col">${o.whatsappUrl && html`<section class="card"><h2>שלחתם לנו את ההודעה?</h2><p>את ההזמנה והתשלום סוגרים בוואטסאפ. אם עוד לא שלחתם, זה הזמן.</p><a class="btn wide" href="${o.whatsappUrl}">לשליחה בוואטסאפ</a></section>`}
     ${off ? html`<p class="box">ההזמנה הזאת בוטלה. אם זה לא היה מתוכנן, דברו איתנו.</p>` : html`<ol class="steps" aria-label="מצב ההזמנה">${path.map((s, i) => html`<li class="${i <= at ? 'done' : ''} ${i === at ? 'now' : ''}" ${i === at && html`aria-current="step"`}>${i === 0 && at > 0 ? 'ההזמנה נרשמה' : label(s)}${when[s] && html`<time>${time(when[s])}</time>`}</li>`)}</ol>`}
-    ${site?.phone && html`<p>שאלה על ההזמנה? ${telLink(site.phone)}</p>`}
-    <section class="card"><h2>מה הזמנת</h2><ul class="items">${o.items.map((i) => html`<li><b>${i.qty > 1 && html`<span class="ltr">${i.qty}×</span> `}${i.name}</b><span>${money(i.unit * i.qty)}</span><small>${describe({ extra: i.added.map((a) => a.name), without: i.removed, note: i.note })}</small></li>`)}</ul>
+    ${site?.phone && html`<p>שאלה על ההזמנה? ${telLink(site.phone)}</p>`}</div>
+    <div class="col side"><section class="card"><h2>מה הזמנת</h2><ul class="items">${o.items.map((i) => html`<li><b>${i.qty > 1 && html`<span class="ltr">${i.qty}×</span> `}${i.name}</b><span>${money(i.unit * i.qty)}</span><small>${describe({ extra: i.added.map((a) => a.name), without: i.removed, note: i.note })}</small></li>`)}</ul>
       <div class="tot">${o.fulfillment === 'delivery' && html`<span>משלוח</span><span>${o.deliveryFee ? money(o.deliveryFee) : 'חינם'}</span>`}<span class="big">סה״כ</span><span class="big">${money(o.total)}</span></div>
       <p>${o.fulfillment === 'delivery' ? html`משלוח ל${o.street} ${o.house}, ${o.neighborhood}${o.addressExtra && html`, ${o.addressExtra}`}` : html`איסוף עצמי${site?.address && html` מ${site.address}`}`}</p>
       ${o.notes && html`<p>הערות: ${o.notes}</p>`}<p class="note">${site?.paymentNote}</p></section>
-    <p class="note">העמוד מתעדכן לבד. אפשר לשמור את הקישור ולחזור אליו.</p>`;
+    <p class="note">העמוד מתעדכן לבד. אפשר לשמור את הקישור ולחזור אליו.</p></div></div>`;
     document.title = `הזמנה ${o.id} · חלהשניצל`;
   }
   if (!off && o.status !== 'completed') setTimeout(load, 12000);

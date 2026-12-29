@@ -21,7 +21,7 @@ function render() {
   reel();
   const of = (k) => site.products.filter((p) => p.kind === k);
   const pic = (p) => html`<span class="pic ${p.imageFit}">${p.image && html`<img src="${p.image}" alt="" loading="lazy">`}</span>`;
-  const buy = (p) => p.blocked ? html`<span class="buy off">${BLOCKED[p.blocked]}</span>` : html`<span class="buy">${money(p.price)}<span>הוספה לסל +</span></span>`;
+  const buy = (p) => p.blocked ? html`<span class="buy off">${BLOCKED[p.blocked]}</span>` : html`<span class="buy">${money(p.price)}<span class="add">הוספה לסל</span></span>`;
   const card = (p, cls = '') => html`<button class="dish ${cls}" data-p="${p.id}">${pic(p)}<span><span class="name display">${p.name}</span><span class="desc">${p.description}</span></span>${buy(p)}</button>`;
   const mains = of('main');
   $('#lead').innerHTML = html`${mains.map((p) => card(p, 'lead'))}`;
@@ -62,9 +62,22 @@ function render() {
   $('#kosher').hidden = !k;
   if (k) $('#kosher').innerHTML = html`<h3>כשרות</h3><p>${k.authority}${k.text && html`<br>${k.text}`}</p><a href="${k.certificate}" target="_blank" rel="noopener"><img src="${k.certificate}" alt="תעודת הכשרות של ${k.authority}, בתוקף עד ${k.validUntil}" loading="lazy"></a>`;
 
+  seo();
   $('#faq').hidden = !site.faq.length;
   $('#faqList').innerHTML = html`${site.faq.map((f) => html`<details><summary>${f.q}</summary><p>${f.a}</p></details>`)}`;
   drawBag();
+}
+
+/* What a search engine may show about the shop. Only what the owner has actually set. */
+const DAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function seo() {
+  let el = $('#ld');
+  if (!el) { el = document.createElement('script'); el.id = 'ld'; el.type = 'application/ld+json'; document.head.append(el); }
+  el.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'FastFoodRestaurant', name: 'חלהשניצל', url: location.origin, image: location.origin + '/img/share.jpg',
+    telephone: site.phone || undefined, address: site.address ? { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'ירושלים', addressCountry: 'IL' } : undefined,
+    openingHoursSpecification: site.hours.flatMap((d, i) => d.map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAY_EN[i], opens, closes }))),
+  });
 }
 
 /* The owner's uploaded film wins; otherwise the built-in cut that fits the screen. */
@@ -101,7 +114,7 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-p]
 function openSheet(p) {
   let qty = 1;
   const image = thumb(p);
-  sheet.innerHTML = html`${X}<div class="scroll">${image && html`<img class="hero ${p.imageFit}" src="${image}" alt="">`}
+  sheet.innerHTML = html`${X}<div class="scroll ${image && 'pics'}">${image && html`<img class="hero ${p.imageFit}" src="${image}" alt="">`}
     <form class="in" id="pf"><div><h2 class="display" id="sheetT">${p.name}</h2><p class="note">${p.description}</p></div>
     ${p.groups.map((g) => { const one = g.min === 1 && g.max === 1; return html`<fieldset data-g="${g.id}"><legend>${g.name}</legend>${!one && !g.options.some((o) => o.on) && html`<p class="note">אפשר לבחור עד ${g.max}</p>`}
       ${g.options.map((o) => html`<label class="opt ${o.on ? 'was' : ''}"><input type="${one ? 'radio' : 'checkbox'}" name="g${g.id}" value="${o.id}" ${o.on && html`checked`}><span>${o.name}</span>${o.price > 0 && html`<span>+${money(o.price)}</span>`}</label>`)}
@@ -148,6 +161,7 @@ function drawBag() {
   const r = resolve(site);
   const b = $('#bagBtn b');
   b.hidden = !r.count; b.textContent = r.count;
+  $('#bagSum').innerHTML = r.count ? money(r.subtotal) : '';
   $('#bagBtn').setAttribute('aria-label', r.count ? `הסל, ${r.count} פריטים` : 'הסל, ריק');
   $('#dock').classList.toggle('on', r.count > 0);
   $('#dockSum').innerHTML = html`${r.count} · ${money(r.subtotal)}`;

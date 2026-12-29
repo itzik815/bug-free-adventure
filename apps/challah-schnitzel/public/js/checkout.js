@@ -6,6 +6,13 @@ const fail = (msg, link = true) => { main.innerHTML = html`<h1 class="display">�
 // One key per attempt: a double tap or a retry after a dropped connection never makes a second order.
 const idem = { get() { let k = sessionStorage.getItem('cs-idem'); if (!k) { k = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join(''); sessionStorage.setItem('cs-idem', k); } return k; }, drop() { sessionStorage.removeItem('cs-idem'); } };
 
+// Only when the customer ticks the box, and only in this browser.
+const SAVED = ['name', 'phone', 'neighborhood', 'street', 'house', 'extra'];
+const saved = {
+  get() { try { const o = JSON.parse(localStorage.getItem('cs-me')); return o && Object.fromEntries(SAVED.filter((k) => typeof o[k] === 'string').map((k) => [k, o[k]])); } catch { return null; } },
+  set(o) { try { if (o) localStorage.setItem('cs-me', JSON.stringify(o)); else localStorage.removeItem('cs-me'); } catch { /* private mode */ } },
+};
+
 try { site = await api('/api/site'); brand(site); await start(); } catch (e) { fail(e.message, false); }
 
 async function start(keep, was) {
@@ -19,7 +26,7 @@ async function start(keep, was) {
 
   const days = Object.entries(Object.groupBy ? Object.groupBy(av.slots, day) : av.slots.reduce((a, s) => ((a[day(s)] ??= []).push(s), a), {}));
   main.innerHTML = html`<h1 class="display">סוגרים הזמנה</h1>
-  <form id="f" novalidate>
+  <form id="f" class="split" novalidate><div class="col">
     <fieldset class="card"><legend>איך מקבלים?</legend>
       <div class="seg"><label><input type="radio" name="how" value="delivery" ${canDeliver ? html`checked` : html`disabled`}>משלוח</label><label><input type="radio" name="how" value="pickup" ${!site.pickup ? html`disabled` : !canDeliver && html`checked`}>איסוף עצמי</label></div>
       <div id="addr" style="display:grid;gap:16px">
@@ -35,9 +42,10 @@ async function start(keep, was) {
       <div class="field"><label for="name">שם</label><input id="name" autocomplete="name" maxlength="60"></div>
       <div class="field"><label for="phone">טלפון</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" maxlength="20"></div>
       <div class="field"><label for="notes">הערות להזמנה</label><textarea id="notes" maxlength="400"></textarea></div>
-      <p class="note">הפרטים משמשים רק לטיפול בהזמנה. <a href="/privacy">על הפרטיות</a></p></section>
-    <section class="card"><h2>סיכום</h2><ul class="items">${r.lines.map((l) => html`<li><b>${l.qty > 1 && html`<span class="ltr">${l.qty}×</span> `}${l.p.name}</b><span>${money(l.total)}</span><small>${describe(l)}</small></li>`)}</ul><div class="tot" id="tot"></div><p class="note">${site.paymentNote}</p>${site.whatsapp && html`<p class="note">בלחיצה נפתח וואטסאפ עם כל פרטי ההזמנה. נשאר רק ללחוץ שם על שליחה.</p>`}</section>
-    <div style="display:grid;gap:14px"><p class="box bad" id="err" role="alert" hidden></p><button class="btn wide" id="go"></button></div>
+      <p class="note">הפרטים משמשים רק לטיפול בהזמנה. <a href="/privacy">על הפרטיות</a></p>
+      <label class="check"><input type="checkbox" id="remember">לזכור את הפרטים במכשיר הזה לפעם הבאה</label></section></div>
+    <div class="col side"><section class="card"><h2>סיכום</h2><ul class="items">${r.lines.map((l) => html`<li><b>${l.qty > 1 && html`<span class="ltr">${l.qty}×</span> `}${l.p.name}</b><span>${money(l.total)}</span><small>${describe(l)}</small></li>`)}</ul><div class="tot" id="tot"></div><p class="note">${site.paymentNote}</p>${site.whatsapp && html`<p class="note">בלחיצה נפתח וואטסאפ עם כל פרטי ההזמנה. נשאר רק ללחוץ שם על שליחה.</p>`}</section>
+    <div style="display:grid;gap:14px"><p class="box bad" id="err" role="alert" hidden></p><button class="btn wide" id="go"></button></div></div>
   </form>`;
 
   const f = $('#f'), go = $('#go'), v = (id) => $('#' + id).value.trim();
@@ -70,9 +78,12 @@ async function start(keep, was) {
   };
   $('#neighborhood').onchange = check; $('#street').onchange = check;
   $$('[name=how]').forEach((x) => { x.onchange = () => { draw(); }; });
+  const known = keep ? null : saved.get();
+  $('#remember').checked = !!(keep ? was.remember : known);
+  if (known) { keep = known; was = { how: $('[name=how]:checked').value }; }
   if (keep) {
     for (const [id, val] of Object.entries(keep)) { const el = $('#' + id); if (el) { el.value = val; if (el.selectedIndex === -1) el.selectedIndex = 0; } }
-    const radio = $(`[name=how][value=${was}]`); if (!radio.disabled) radio.checked = true;
+    const radio = $(`[name=how][value=${was.how}]`); if (!radio.disabled) radio.checked = true;
     await check();
   }
   draw();
@@ -91,6 +102,7 @@ async function start(keep, was) {
         items: r.lines.map(({ productId, optionIds, note, qty }) => ({ productId, optionIds, note, qty })),
       });
       idem.drop(); cart.clear();
+      if ($('#remember').checked) saved.set(Object.fromEntries(SAVED.map((id) => [id, v(id)]))); else saved.set(null);
       const page = '/order/' + token;
       if (!whatsappUrl) return location.replace(page);
       // Coming back from WhatsApp, by any route, lands on the order page and never on a form that was already sent.
@@ -105,7 +117,7 @@ async function start(keep, was) {
       if (err.code === 'price_changed') {
         const fresh = await api('/api/site').catch(() => null);
         if (fresh) {
-          const keep = Object.fromEntries($$('input:not([type=radio]), select, textarea', f).map((x) => [x.id, x.value])), was = how();
+          const keep = Object.fromEntries($$('input:not([type=radio], [type=checkbox]), select, textarea', f).map((x) => [x.id, x.value])), was = { how: how(), remember: $('#remember').checked };
           site = fresh; await start(keep, was);
           if (!$('#err')) return; // the shop closed or a dish ran out meanwhile; start() already says so
           $('#err').hidden = false; $('#err').textContent = err.message; $('#err').scrollIntoView({ block: 'center' }); return;
